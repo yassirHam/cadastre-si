@@ -1,34 +1,40 @@
 \documentclass[11pt,a4paper]{report}
 
-% --- Encodage & Langue ---
+% --- Encodage, Langue & Typographie académique (Palatino + Helvetica) ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage{lmodern}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
 \usepackage{microtype}
+\usepackage{graphicx}
 
-% --- Mise en page (aérée, style Rapport Cartographie AUAH) ---
-\usepackage[top=2.4cm, bottom=2.3cm, left=2.3cm, right=2.3cm, headheight=16pt]{geometry}
-\usepackage{setspace}
-\setstretch{1.22}
+% --- Mise en page sobre de revue / monographie de recherche ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
+\linespread{1.15}
 \usepackage{parskip}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{5.5pt}
 
-% --- Palette fidèle au Rapport Cartographie de SI AUAH ---
+% --- Palette académique sobre (Monochrome + Bleu Oxford + accents sourds pour graphiques) ---
 \usepackage[table]{xcolor}
-\definecolor{auahblue}{HTML}{1E6FB8}
-\definecolor{auahorange}{HTML}{EA7D24}
-\definecolor{auahmagenta}{HTML}{D81B60}
-\definecolor{auahteal}{HTML}{2E6B6B}
-\definecolor{auahpurple}{HTML}{4A148C}
-\definecolor{auahink}{HTML}{1E293B}
-\definecolor{softbg}{HTML}{F5F8FC}
-\definecolor{linegray}{HTML}{CBD5E1}
-\definecolor{muted}{HTML}{475569}
+\definecolor{acadnavy}{HTML}{1B365D}     % Accent principal unique (Oxford Navy)
+\definecolor{acadink}{HTML}{111827}      % Encre typographique principale
+\definecolor{acadmuted}{HTML}{4B5563}    % Gris secondaire
+\definecolor{acadrule}{HTML}{CBD5E1}     % Filets fins
+\definecolor{softbg}{HTML}{F8FAFC}       % Teinte papier très légère
+\definecolor{headtint}{HTML}{EEF2F6}     % Fond discret d'en-tête
 
-% Alias harmonisés pour les diagrammes TikZ/PGFPlots
-\colorlet{navy}{auahblue}
-\colorlet{slateb}{auahblue!80!black}
+% Alias harmonisés pour compatibilité avec les chapitres & figures TikZ
+\colorlet{auahblue}{acadnavy}
+\colorlet{auahorange}{acadnavy!75!black}
+\colorlet{auahmagenta}{acadnavy!65!red}
+\colorlet{auahteal}{acadnavy!70!teal}
+\colorlet{auahink}{acadink}
+\colorlet{linegray}{acadrule}
+\colorlet{muted}{acadmuted}
+\colorlet{navy}{acadnavy}
+\colorlet{slateb}{acadnavy!85!black}
 \colorlet{tealc}{auahteal}
 \colorlet{amberc}{auahorange}
 \colorlet{crimson}{auahmagenta}
@@ -47,191 +53,184 @@
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
 \usepackage{float}
-\renewcommand{\arraystretch}{1.28}
+\usepackage{caption}
+\captionsetup{font={small}, labelfont={bf,color=acadnavy}, labelsep=period}
+\renewcommand{\arraystretch}{1.24}
 
-% --- En-têtes & Pieds de page (barre bicolore Bleu 75% / Orange 25%) ---
+% --- En-têtes & Pieds de page sobres (style article / monographie scientifique) ---
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{auahblue}Urbanisation du SI \& Schéma Directeur --- Agences Urbaines (Cas AUAH)}
-\fancyhead[R]{\footnotesize\sffamily\color{muted}ENSAH --- TDIA3 (GUSI)}
-\fancyfoot[L]{\footnotesize\sffamily\color{muted}Modélisation MEGA HOPEX \,|\, ArchiMate 3.1 \,|\, BPMN 2.0}
-\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{auahblue}\thepage}
-\renewcommand{\headrule}{%
-  \vspace{2pt}%
-  \noindent{\color{auahblue}\rule{0.75\textwidth}{1.6pt}}{\color{auahorange}\rule{0.25\textwidth}{1.6pt}}%
-}
-\renewcommand{\footrule}{%
-  \noindent{\color{auahblue!60}\rule{\textwidth}{0.6pt}}\vspace{2pt}%
-}
+\fancyhead[L]{\footnotesize\itshape\color{acadmuted}Urbanisation du SI et Schéma Directeur --- Agences Urbaines (Cas AUAH)}
+\fancyhead[R]{\footnotesize\scshape\color{acadmuted}ENSAH --- Filière TDIA3}
+\fancyfoot[L]{\footnotesize\color{acadmuted}Gouvernance \& Urbanisation des SI \,|\, Référentiel MEGA HOPEX}
+\fancyfoot[R]{\footnotesize\bfseries\color{acadnavy}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{acadrule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{acadrule}\leaders\hrule height \footrulewidth\hfill}}
+
 \fancypagestyle{plain}{%
   \fancyhf{}%
-  \fancyhead[L]{\footnotesize\sffamily\color{auahblue}Urbanisation du SI \& Schéma Directeur --- Agences Urbaines (Cas AUAH)}%
-  \fancyhead[R]{\footnotesize\sffamily\color{muted}ENSAH --- TDIA3 (GUSI)}%
-  \fancyfoot[L]{\footnotesize\sffamily\color{muted}Modélisation MEGA HOPEX \,|\, ArchiMate 3.1 \,|\, BPMN 2.0}%
-  \fancyfoot[R]{\footnotesize\sffamily\bfseries\color{auahblue}\thepage}%
-  \renewcommand{\headrule}{\vspace{2pt}\noindent{\color{auahblue}\rule{0.75\textwidth}{1.6pt}}{\color{auahorange}\rule{0.25\textwidth}{1.6pt}}}%
-  \renewcommand{\footrule}{\noindent{\color{auahblue!60}\rule{\textwidth}{0.6pt}}\vspace{2pt}}%
+  \fancyfoot[R]{\footnotesize\bfseries\color{acadnavy}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
 }
 
-% --- Numérotation et titres fidèles au style AUAH (I. Bleu / A. Orange / 1. Magenta / a) Teal) ---
-\renewcommand{\thechapter}{\Roman{chapter}}
-\renewcommand{\thesection}{\Alph{section}}
-\renewcommand{\thesubsection}{\arabic{subsection}}
-\renewcommand{\thesubsubsection}{\alph{subsubsection})}
-
+% --- Titres académiques numérotés (1 / 1.1 / 1.1.1 — zéro couleur criarde) ---
 \usepackage{titlesec}
-\titleformat{\chapter}[hang]
-  {\normalfont\sffamily\LARGE\bfseries\color{auahblue}}
-  {\thechapter.}
-  {0.6em}
-  {}
-  [\vspace{4pt}{\color{auahblue}\rule{0.72\textwidth}{1.5pt}}{\color{auahorange}\rule{0.28\textwidth}{1.5pt}}]
-\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+\titleformat{\chapter}[display]
+  {\normalfont\color{acadnavy}}
+  {\filleft\footnotesize\scshape\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {4pt}
+  {\LARGE\bfseries\color{acadink}}
+  [\vspace{5pt}{\color{acadnavy}\hrule height 0.8pt}]
+\titlespacing*{\chapter}{0pt}{-16pt}{18pt}
 
 \titleformat{\section}
-  {\normalfont\sffamily\Large\bfseries\color{auahorange}}
-  {\thesection.}
-  {0.6em}
+  {\normalfont\large\bfseries\color{acadnavy}}
+  {\thesection}
+  {0.7em}
   {}
-\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
 
 \titleformat{\subsection}
-  {\normalfont\sffamily\large\bfseries\color{auahmagenta}}
-  {\thesubsection.}
-  {0.5em}
+  {\normalfont\normalsize\bfseries\color{acadink}}
+  {\thesubsection}
+  {0.6em}
   {}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
 
 \titleformat{\subsubsection}
-  {\normalfont\sffamily\normalsize\bfseries\color{auahteal}}
+  {\normalfont\normalsize\itshape\bfseries\color{acadmuted}}
   {\thesubsubsection}
   {0.5em}
   {}
-\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
 
 % --- Hyperliens ---
-\usepackage[hidelinks, colorlinks=true, linkcolor=auahblue, urlcolor=auahorange, citecolor=auahteal]{hyperref}
+\usepackage[hidelinks, colorlinks=true, linkcolor=acadnavy, urlcolor=acadnavy, citecolor=acadnavy]{hyperref}
 
-% --- Encadrés style AUAH (bordure teal arrondie, fond blanc/doux) ---
+% --- Encadrés sobres style monographie de recherche (filet latéral gauche 2.5pt) ---
 \newtcolorbox{methodbox}[1]{
-  colback=white, colframe=auahteal, fonttitle=\sffamily\bfseries\color{auahteal},
-  colbacktitle=auahteal!10, title={#1}, arc=5pt, boxrule=1.3pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt, breakable
+  colback=softbg, colframe=acadnavy, fonttitle=\small\bfseries\color{acadnavy},
+  colbacktitle=softbg, title={#1}, sharp corners,
+  boxrule=0pt, leftrule=2.5pt, toprule=0.4pt, bottomrule=0.4pt, rightrule=0.4pt,
+  colframe=acadnavy, borderline east={0.4pt}{0pt}{acadrule},
+  borderline north={0.4pt}{0pt}{acadrule}, borderline south={0.4pt}{0pt}{acadrule},
+  left=10pt, right=10pt, top=6pt, bottom=6pt, breakable
 }
 \newtcolorbox{execbox}[1]{
-  colback=softbg, colframe=auahblue, fonttitle=\sffamily\bfseries\color{white},
-  colbacktitle=auahblue, title={#1}, arc=4pt, boxrule=1.0pt,
+  colback=headtint!60, colframe=acadnavy, fonttitle=\small\bfseries\color{white},
+  colbacktitle=acadnavy, title={#1}, sharp corners, boxrule=0.6pt,
   left=10pt, right=10pt, top=7pt, bottom=7pt, breakable
 }
 \newtcolorbox{warnbox}[1]{
-  colback=auahorange!6, colframe=auahorange, fonttitle=\sffamily\bfseries\color{white},
-  colbacktitle=auahorange, title={#1}, arc=4pt, boxrule=1.0pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt, breakable
+  colback=softbg, colframe=auahmagenta, fonttitle=\small\bfseries\color{auahmagenta},
+  colbacktitle=softbg, title={#1}, sharp corners,
+  boxrule=0pt, leftrule=2.5pt, left=10pt, right=10pt, top=6pt, bottom=6pt, breakable
 }
 \newtcolorbox{principlebox}[1]{
-  colback=auahteal!5, colframe=auahteal, fonttitle=\sffamily\bfseries\color{white},
-  colbacktitle=auahteal, title={#1}, arc=4pt, boxrule=0.9pt,
-  left=9pt, right=9pt, top=6pt, bottom=6pt, breakable
+  colback=softbg, colframe=auahteal, fonttitle=\small\bfseries\color{auahteal},
+  colbacktitle=softbg, title={#1}, sharp corners,
+  boxrule=0pt, leftrule=2.5pt, left=10pt, right=10pt, top=6pt, bottom=6pt, breakable
 }
 
-% --- Mise en forme des termes clés & badges ---
-\newcommand{\keyterm}[1]{\textbf{\color{auahblue}#1}}
+% --- Commandes sémantiques sobres ---
+\newcommand{\keyterm}[1]{\textbf{\color{acadnavy}#1}}
 \newcommand{\warnterm}[1]{\textbf{\color{auahmagenta}#1}}
-\newcommand{\badge}[2]{\colorbox{#1!15}{\textcolor{#1}{\sffamily\bfseries\scriptsize #2}}}
+\newcommand{\badge}[2]{\colorbox{#1!12}{\textcolor{#1}{\sffamily\bfseries\scriptsize #2}}}
 \newcommand{\thead}[1]{\textcolor{white}{\sffamily\bfseries #1}}
 
 \begin{document}
 
 % ====================================================================
-% PAGE DE GARDE (Fond blanc épuré, accents Bleu/Orange, Emblème AUAH)
+% PAGE DE GARDE (Style Mémoire / Article de Recherche Académique)
 % ====================================================================
 \begin{titlepage}
 \thispagestyle{empty}
 
-% Bandeau institutionnel supérieur sobre
+% En-tête institutionnel avec logos officiels UAE (gauche) et ENSAH (droite)
 \noindent
-\begin{minipage}[t]{0.54\textwidth}
-  {\sffamily\small\bfseries\color{auahblue} UNIVERSITÉ ABDELMALEK ESSAÂDI}\\[2pt]
-  {\sffamily\footnotesize\color{auahink} École Nationale des Sciences Appliquées d'Al Hoceima (ENSAH)}
+\begin{minipage}[c]{0.20\textwidth}
+  \includegraphics[height=2.1cm]{assets/logo_uae.png}
 \end{minipage}%
 \hfill
-\begin{minipage}[t]{0.42\textwidth}
+\begin{minipage}[c]{0.56\textwidth}
+  \centering
+  {\footnotesize\scshape\bfseries\color{acadnavy} Royaume du Maroc}\\[2pt]
+  {\small\bfseries\color{acadink} Université Abdelmalek Essaâdi}\\[2pt]
+  {\footnotesize\color{acadink} École Nationale des Sciences Appliquées d'Al Hoceima}\\[4pt]
+  {\footnotesize\itshape\color{acadmuted} Filière : Transformation Digitale et Intelligence Artificielle (TDIA3)}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.20\textwidth}
   \raggedleft
-  {\sffamily\small\bfseries\color{auahorange} Filière TDIA3 --- Semestre 5}\\[2pt]
-  {\sffamily\footnotesize\color{muted} Gouvernance \& Urbanisation des SI (GUSI)}
+  \includegraphics[height=1.9cm]{assets/logo_ensah.png}
 \end{minipage}
 
-\vspace{0.35cm}
-\noindent{\color{auahblue}\rule{0.72\textwidth}{2pt}}{\color{auahorange}\rule{0.28\textwidth}{2pt}}
+\vspace{0.45cm}
+\noindent{\color{acadnavy}\rule{\textwidth}{1.2pt}}\\[-10pt]
+\noindent{\color{acadrule}\rule{\textwidth}{0.4pt}}
 
-\vspace{1.8cm}
+\vspace{1.2cm}
 
 \begin{center}
-  {\sffamily\footnotesize\bfseries\color{auahteal} RAPPORT CONSOLIDÉ DE PROJET D'URBANISATION --- LIVRABLES L1 À L4 \& RÉFÉRENTIEL MEGA HOPEX (L5)}\\[0.9cm]
+  {\footnotesize\scshape\color{acadmuted} Rapport de Projet --- Gouvernance et Urbanisation des Systèmes d'Information (GUSI)}\\[0.55cm]
 
-  {\sffamily\fontsize{25}{31}\selectfont\bfseries
-    \color{auahblue}Urbanisation du Système d'Information\\[0.2cm]
-    \color{auahink}et {\color{auahorange}Schéma Directeur} des Agences Urbaines
-  }\\[0.65cm]
+  {\fontsize{21}{27}\selectfont\bfseries\color{acadink}
+    Urbanisation du Système d'Information\\
+    et Schéma Directeur des Agences Urbaines
+  }\\[0.45cm]
 
-  {\sffamily\large\color{muted}
-    Approche Réseau (29 Agences Urbaines sous tutelle MATNUHPV)\\[0.15cm]
-    \& Cas d'Étude Approfondi : \textbf{\color{auahblue}Agence Urbaine d'Al Hoceima (AUAH)}
+  {\large\itshape\color{acadnavy}
+    Approche Réseau (29 Agences Urbaines sous tutelle MATNUHPV)\\
+    et Étude de Cas Approfondie : Agence Urbaine d'Al Hoceima (AUAH)
   }
 \end{center}
 
-\vspace{1.1cm}
-
-% Emblème géométrique architectural inspiré de l'urbanisme & du cadastre AUAH
+\vspace{0.7cm}
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
-  % Cadre parcellaire subtil
-  \draw[auahblue!25, line width=0.8pt] (-3.2,-1.4) grid[step=0.8] (3.2,1.4);
-  % Silhouette urbaine & cadastre bleu/orange
-  \draw[auahblue, line width=2.2pt, rounded corners=2pt] (-2.4,-1.0) -- (-2.4,0.6) -- (-1.2,1.1) -- (-1.2,-1.0);
-  \draw[auahorange, line width=2.2pt, rounded corners=2pt] (-0.9,-1.0) -- (-0.9,1.25) -- (0.5,1.25) -- (0.5,-1.0);
-  \draw[auahteal, line width=2.2pt, rounded corners=2pt] (0.8,-1.0) -- (0.8,0.45) -- (2.2,0.95) -- (2.2,-1.0);
-  % Ligne de socle / bus d'urbanisation
-  \draw[auahblue, line width=2.6pt] (-3.0,-1.0) -- (1.0,-1.0);
-  \draw[auahorange, line width=2.6pt] (1.0,-1.0) -- (3.0,-1.0);
-  % Noeuds d'interconnexion
-  \foreach \x/\col in {-1.8/auahblue, -0.2/auahorange, 1.5/auahteal} {
-    \fill[\col] (\x,-1.0) circle (3.5pt);
-  }
-  \node[font=\sffamily\scriptsize\bfseries\color{auahblue}] at (0,-1.65) {AUAH --- SOCLE RÉSEAU \& ARCHITECTURE CIBLE 2027--2030};
-\end{tikzpicture}
+  {\color{acadnavy}\rule{0.35\textwidth}{0.7pt}}
 \end{center}
+\vspace{0.55cm}
 
-\vspace{0.9cm}
-
-\begin{methodbox}{Continuité méthodologique : de la Cartographie SI à l'Urbanisation}
-Ce dossier prolonge directement le travail antérieur de cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima afin de franchir le cap de la description vers la \textbf{décision d'architecture}, la \textbf{rationalisation du portefeuille applicatif}, la \textbf{planification pluriannuelle (2027--2030)} et la \textbf{gouvernance pérenne} sous \textbf{MEGA HOPEX}.
+% Bloc Résumé & Mots-clés (signature académique research-paper)
+\begin{methodbox}{Résumé exécutif}
+\small
+Ce travail prolonge la cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) en une démarche complète d'\textbf{urbanisation}, d'\textbf{architecture cible} et de \textbf{Schéma Directeur (SDSI 2027--2030)}. À partir de la réconciliation factuelle du diagnostic national BROME (2024, 29 Agences Urbaines) et de l'organigramme réglementaire (Décret n° 2-03-221), l'étude évalue un portefeuille de 14 applications (1 460 kMAD/an), démontre les ruptures d'alignement (modèle d'Henderson--Venkatraman, matrice TIME, complexité point-à-point), conçoit un Plan d'Occupation des Sols (POS) en six zones sur Cloud souverain DGSSI, et arbitre par analyse multicritères pondérée en faveur d'un \textbf{modèle hybride mutualisé} (12 lots, 4 vagues, CAPEX 3 790 kMAD, ROI 5 ans de +20,8\%, payback 4,3 ans). L'ensemble est appuyé par un dispositif de gouvernance ISO 38500 et un référentiel importable sous \textbf{MEGA HOPEX} (BPMN 2.0, ArchiMate 3.1, CSV).\\[4pt]
+\textbf{Mots-clés :} \textit{Urbanisation SI, Schéma Directeur (SDSI), Agences Urbaines, AUAH, TOGAF, Matrice TIME, Stratégie 6R, MEGA HOPEX, ArchiMate 3.1, BPMN 2.0, Lois 09-08 et 05-20.}
 \end{methodbox}
 
 \vfill
 
-\noindent{\color{auahblue!40}\rule{\textwidth}{0.6pt}}
-\vspace{0.4cm}
+\noindent{\color{acadrule}\rule{\textwidth}{0.5pt}}
+\vspace{0.35cm}
 
+% Bloc Auteurs & Encadrant
 \noindent
 \begin{minipage}[t]{0.52\textwidth}
-  {\sffamily\bfseries\color{auahblue} Réalisé par :}\\[4pt]
-  {\color{auahorange}\textbullet}\; Équipe d'Architecture \& Urbanisation SI\\
-  {\color{auahorange}\textbullet}\; Filière TDIA3 --- S5 (ENSAH)
+  {\footnotesize\scshape\bfseries\color{acadnavy} Réalisé par :}\\[5pt]
+  \normalsize
+  \textbf{Yassir HAMRI}\\
+  \textbf{Amine ESSAOUIQUI}\\
+  \textbf{Jalal GRINI}\\
+  \textbf{Amal DADDA AMAMI}
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.44\textwidth}
-  {\sffamily\bfseries\color{auahblue} Encadré par :}\\[4pt]
-  {\color{auahorange}\textbullet}\; \textbf{Pr. Redouan ABAKOUY} (ENSAH)\\[6pt]
-  {\sffamily\footnotesize\color{muted} Année universitaire : \textbf{2026 -- 2027}}
+  {\footnotesize\scshape\bfseries\color{acadnavy} Encadré par :}\\[5pt]
+  \normalsize
+  \textbf{Pr. Redouan ABAKOUY}\\[2pt]
+  {\footnotesize\color{acadmuted} Enseignant-chercheur, ENSA Al Hoceima}\\[12pt]
+  {\footnotesize\scshape\bfseries\color{acadnavy} Année universitaire :} \textbf{2026 -- 2027}
 \end{minipage}
 
-\vspace{0.3cm}
+\vspace{0.25cm}
 \end{titlepage}
 
 % ====================================================================
-% AVANT-PROPOS & SYNTHÈSE EXÉCUTIVE
+% AVANT-PROPOS & ARCHITECTURE DOCUMENTAIRE
 % ====================================================================
 \pagenumbering{roman}
 \chapter*{Avant-propos et lecture du dossier}
@@ -249,13 +248,13 @@ La réflexion est conduite à deux niveaux indissociables :
 
 \begin{execbox}{Architecture documentaire et correspondance avec les livrables du projet}
 \begin{itemize}[leftmargin=1.4em, itemsep=3pt]
-  \item \textbf{Chapitre I (Livrable L1 --- Volet A)} : Fiche de cadrage, contexte institutionnel, objectifs SMART, parties prenantes, gouvernance de projet, calendrier 12 semaines et registre des risques.
-  \item \textbf{Chapitre II (Livrable L2 --- Volet B)} : État des lieux complet de l'existant (As-Is) en 5 vues, fiches détaillées de processus métiers, diagrammes BPMN 2.0, inventaire applicatif, données/MCD, infrastructure et flux.
-  \item \textbf{Chapitre III (Livrable L2 --- Volet C)} : Diagnostic approfondi selon les 6 défis SI, complexité « spaghetti », alignement stratégique Henderson--Venkatraman, matrice TIME et évaluation de maturité.
-  \item \textbf{Chapitre IV (Livrable L3 --- Volet D)} : Architecture cible (To-Be), 10 principes TOGAF, règles d'urbanisme, Plan d'Occupation des Sols (POS) en 6 zones, étude détaillée des 6 briques structurantes et comparaison multicritères de 3 scénarios.
-  \item \textbf{Chapitre V (Livrable L4 --- Volet E)} : Schéma Directeur du SI (SDSI 2027--2030), analyse des écarts, stratégie 6R, fiches détaillées des 12 lots, dossier économique TCO / coût de l'inaction, modèle hybride réseau et conformité réglementaire.
-  \item \textbf{Chapitre VI (Livrable L4 --- Volet F)} : Dispositif de gouvernance (4 instances, 6 rôles, RACI, « permis de construire » en 3 jalons, gestion des dérogations, conduite du changement et tableau de bord).
-  \item \textbf{Chapitre VII (Livrable L5 \& Annexes)} : Kit d'importation MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, 5 CSV), registre consolidé des hypothèses à valider et références bibliographiques.
+  \item \textbf{Chapitre 1 (Livrable L1 --- Volet A)} : Fiche de cadrage, contexte institutionnel, objectifs SMART, parties prenantes, gouvernance de projet, calendrier 12 semaines et registre des risques.
+  \item \textbf{Chapitre 2 (Livrable L2 --- Volet B)} : État des lieux complet de l'existant (As-Is) en 5 vues, fiches détaillées de processus métiers, diagrammes BPMN 2.0, inventaire applicatif, données/MCD, infrastructure et flux.
+  \item \textbf{Chapitre 3 (Livrable L2 --- Volet C)} : Diagnostic approfondi selon les 6 défis SI, complexité « spaghetti », alignement stratégique Henderson--Venkatraman, matrice TIME et évaluation de maturité.
+  \item \textbf{Chapitre 4 (Livrable L3 --- Volet D)} : Architecture cible (To-Be), 10 principes TOGAF, règles d'urbanisme, conventions de nommage, Plan d'Occupation des Sols (POS) en 6 zones, étude des 6 briques structurantes et comparaison multicritères de 3 scénarios.
+  \item \textbf{Chapitre 5 (Livrable L4 --- Volet E)} : Schéma Directeur du SI (SDSI 2027--2030), analyse des écarts, stratégie 6R, fiches détaillées des 12 lots, dossier économique TCO / ROI / VAN / coût de l'inaction, modèle hybride réseau et conformité réglementaire.
+  \item \textbf{Chapitre 6 (Livrable L4 --- Volet F)} : Dispositif de gouvernance (4 instances, 6 rôles, RACI, « permis de construire » en 3 jalons, gestion des dérogations, conduite du changement et tableau de bord).
+  \item \textbf{Chapitre 7 (Livrable L5 \& Annexes)} : Kit d'importation MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, 5 CSV), registre consolidé des hypothèses à valider et références bibliographiques.
 \end{itemize}
 \end{execbox}
 

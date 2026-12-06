@@ -12,13 +12,13 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
-% Palette AUAH fidèle au rapport
-\definecolor{auahblue}{HTML}{1E6FB8}
-\definecolor{auahorange}{HTML}{EA7D24}
-\definecolor{auahmagenta}{HTML}{D81B60}
-\definecolor{auahteal}{HTML}{2E6B6B}
-\definecolor{auahink}{HTML}{13202E}
-\definecolor{softbg}{HTML}{F5F8FC}
+% Palette académique sobre (Oxford Navy + accents sourds)
+\definecolor{auahblue}{HTML}{1B365D}
+\definecolor{auahorange}{HTML}{334155}
+\definecolor{auahmagenta}{HTML}{881337}
+\definecolor{auahteal}{HTML}{234E52}
+\definecolor{auahink}{HTML}{111827}
+\definecolor{softbg}{HTML}{F8FAFC}
 \definecolor{linegray}{HTML}{CBD5E1}
 
 \usetheme{default}
@@ -47,10 +47,10 @@
 \setbeamertemplate{footline}{%
   \leavevmode\hbox{%
     \begin{beamercolorbox}[wd=0.72\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=1.2em]{normal text}%
-      \tiny\color{auahblue!80}Urbanisation du SI \& SDSI --- Agences Urbaines (Cas AUAH) \,|\, ENSAH TDIA3 (GUSI)
+      \tiny\color{auahblue!80}Urbanisation du SI \& SDSI --- Agences Urbaines (Cas AUAH) \,|\, ENSAH --- Filière TDIA3
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=0.28\paperwidth,ht=2.6ex,dp=1.2ex,rightskip=1.2em]{normal text}%
-      \raggedleft\tiny\bfseries\color{auahorange}\insertframenumber{} / \inserttotalframenumber
+      \raggedleft\tiny\bfseries\color{auahblue}\insertframenumber{} / \inserttotalframenumber
     \end{beamercolorbox}%
   }%
 }
@@ -61,32 +61,46 @@
 % SLIDE 1 : TITRE
 % ====================================================================
 \begin{frame}[plain]
-  \vspace*{0.4cm}
-  {\scriptsize\bfseries\color{auahblue}UNIVERSITÉ ABDELMALEK ESSAÂDI --- ENSA AL HOCEIMA (TDIA3 -- S5)}\hfill
-  {\scriptsize\bfseries\color{auahorange}MODULE GUSI --- LIVRABLE L6}
+  \vspace*{0.15cm}
+  \noindent
+  \begin{minipage}[c]{0.16\textwidth}
+    \includegraphics[height=1.25cm]{assets/logo_uae.png}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.64\textwidth}
+    \centering
+    {\scriptsize\bfseries\color{auahblue}UNIVERSITÉ ABDELMALEK ESSAÂDI --- ENSA AL HOCEIMA}\\[2pt]
+    {\tiny\color{auahorange}Filière : Transformation Digitale et Intelligence Artificielle (TDIA3)}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.16\textwidth}
+    \raggedleft
+    \includegraphics[height=1.15cm]{assets/logo_ensah.png}
+  \end{minipage}
   \par\vspace{4pt}
-  {\color{auahblue}\rule{0.75\textwidth}{2pt}}{\color{auahorange}\rule{0.25\textwidth}{2pt}}
+  {\color{auahblue}\rule{\textwidth}{1.2pt}}
 
-  \vspace{0.9cm}
-  {\LARGE\bfseries\color{auahblue}Urbanisation du Système d'Information\\
-  \color{auahink}et {\color{auahorange}Schéma Directeur} des Agences Urbaines}\\[0.35cm]
-  {\normalsize\color{auahteal}\textbf{Approche Réseau (29 AU sous tutelle MATNUHPV) \& Cas d'Étude : Agence Urbaine d'Al Hoceima (AUAH)}}
+  \vspace{0.55cm}
+  {\LARGE\bfseries\color{auahink}Urbanisation du Système d'Information\\
+  et {\color{auahblue}Schéma Directeur} des Agences Urbaines}\\[0.25cm]
+  {\small\itshape\color{auahteal}Approche Réseau (29 AU sous tutelle MATNUHPV) \& Cas d'Étude : Agence Urbaine d'Al Hoceima (AUAH)}
 
-  \vspace{0.7cm}
+  \vspace{0.55cm}
   \begin{columns}[T]
-    \column{0.58\textwidth}
-    \begin{exampleblock}{Continuité méthodologique (20 min + 10 min Q\&R)}
-      \footnotesize
-      De la \textbf{Cartographie SI} (décrire l'existant) à l'\textbf{Urbanisation \& SDSI} (décider, rationaliser, budgéter et gouverner sous \textbf{MEGA HOPEX}).
-    \end{exampleblock}
-    \column{0.38\textwidth}
+    \column{0.52\textwidth}
     \footnotesize
-    \textbf{\color{auahblue}Encadré par :}\\
-    {\color{auahorange}\textbullet}\; Pr. Redouan ABAKOUY\\[6pt]
-    \textbf{\color{auahblue}Livrables produits :}\\
-    {\color{auahorange}\textbullet}\; Rapport consolidé L1--L4 (51 p.)\\
-    {\color{auahorange}\textbullet}\; Kit MEGA HOPEX L5 (BPMN/ArchiMate/CSV)\\
-    {\color{auahorange}\textbullet}\; Atelier Web interactif
+    \textbf{\color{auahblue}Réalisé par :}\\[3pt]
+    Yassir HAMRI \;\textbar\; Amine ESSAOUIQUI\\
+    Jalal GRINI \;\textbar\; Amal DADDA AMAMI\\[8pt]
+    \textbf{\color{auahblue}Encadré par :} Pr. Redouan ABAKOUY
+
+    \column{0.44\textwidth}
+    \begin{block}{Livrables du projet (2026--2027)}
+      \scriptsize
+      \textbullet\; Rapport consolidé L1--L4 (47 pages)\\
+      \textbullet\; Kit MEGA HOPEX L5 (BPMN / ArchiMate / CSV)\\
+      \textbullet\; Atelier Web interactif \& Soutenance L6
+    \end{block}
   \end{columns}
 \end{frame}
 
