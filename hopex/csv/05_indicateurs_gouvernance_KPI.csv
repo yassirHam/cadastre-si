@@ -1,0 +1,11 @@
+﻿Code;Indicateur;Axe;Valeur_Depart_AsIs;Cible_ToBe;Frequence;Responsable
+KPI-01;Part des flux critiques passant par API/Bus (0 ressaisie);Architecture;8% (1/12);100%;Trimestrielle;Urbaniste / IT
+KPI-02;Délai moyen de délivrance Note de Renseignement;Valeur Métier;72h (estimé);< 24h (légal 48h);Mensuelle;DET / Topographie
+KPI-03;Taux de PA en format vecteur reliés au référentiel foncier;Données & SIG;35% (estimé);100%;Trimestrielle;DET / Foncier
+KPI-04;Taux de conformité Loi 09-08 (traitements déclarés CNDP);Conformité;15% (estimé);100%;Semestrielle;DPO / Juridique
+KPI-05;Disponibilité & RTO des services critiques (Cloud souverain);Sécurité;95% / RTO > 48h;≥ 99,5% / RTO ≤ 4h;Mensuelle;RSSI / IT
+KPI-06;Taux de projets soumis au permis de construire d'architecture;Gouvernance;0%;100%;Trimestrielle;Comité Architecture
+KPI-07;Ratio budget BUILD / RUN du SI AUAH;Finances;15% / 85%;35% / 65%;Annuelle;DAAF / Sponsor
+KPI-08;Score de maturité Organisation & Culture Digitale (BROME);Humain;29 / 100;≥ 65 / 100;Annuelle;Direction / DAAF
+KPI-09;Taux de dématérialisation bout-en-bout des e-services;Usagers;45%;100%;Semestrielle;DGUR / IT
+KPI-10;Nombre d'applications redondantes / Shadow IT actives;Rationalisation;4+;0;Semestrielle;Service IT

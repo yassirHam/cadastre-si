@@ -1,0 +1,535 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Palette AUAH fidèle au rapport
+\definecolor{auahblue}{HTML}{1E6FB8}
+\definecolor{auahorange}{HTML}{EA7D24}
+\definecolor{auahmagenta}{HTML}{D81B60}
+\definecolor{auahteal}{HTML}{2E6B6B}
+\definecolor{auahink}{HTML}{13202E}
+\definecolor{softbg}{HTML}{F5F8FC}
+\definecolor{linegray}{HTML}{CBD5E1}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=auahink, bg=white}
+\setbeamercolor{frametitle}{fg=auahblue, bg=white}
+\setbeamercolor{structure}{fg=auahblue}
+\setbeamercolor{block title}{bg=auahblue, fg=white}
+\setbeamercolor{block body}{bg=softbg, fg=auahink}
+\setbeamercolor{block title alerted}{bg=auahmagenta, fg=white}
+\setbeamercolor{block body alerted}{bg=auahmagenta!7, fg=auahink}
+\setbeamercolor{block title example}{bg=auahteal, fg=white}
+\setbeamercolor{block body example}{bg=auahteal!7, fg=auahink}
+
+% En-tête bicolore bleu/orange
+\setbeamertemplate{frametitle}{%
+  \vspace*{4pt}%
+  \insertframetitle\par%
+  \vspace*{2pt}%
+  {\color{auahblue}\rule{0.75\textwidth}{1.5pt}}{\color{auahorange}\rule{0.25\textwidth}{1.5pt}}%
+  \vspace*{2pt}%
+}
+
+% Pied de page sobre
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=0.72\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=1.2em]{normal text}%
+      \tiny\color{auahblue!80}Urbanisation du SI \& SDSI --- Agences Urbaines (Cas AUAH) \,|\, ENSAH TDIA3 (GUSI)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.28\paperwidth,ht=2.6ex,dp=1.2ex,rightskip=1.2em]{normal text}%
+      \raggedleft\tiny\bfseries\color{auahorange}\insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+
+\begin{document}
+
+% ====================================================================
+% SLIDE 1 : TITRE
+% ====================================================================
+\begin{frame}[plain]
+  \vspace*{0.4cm}
+  {\scriptsize\bfseries\color{auahblue}UNIVERSITÉ ABDELMALEK ESSAÂDI --- ENSA AL HOCEIMA (TDIA3 -- S5)}\hfill
+  {\scriptsize\bfseries\color{auahorange}MODULE GUSI --- LIVRABLE L6}
+  \par\vspace{4pt}
+  {\color{auahblue}\rule{0.75\textwidth}{2pt}}{\color{auahorange}\rule{0.25\textwidth}{2pt}}
+
+  \vspace{0.9cm}
+  {\LARGE\bfseries\color{auahblue}Urbanisation du Système d'Information\\
+  \color{auahink}et {\color{auahorange}Schéma Directeur} des Agences Urbaines}\\[0.35cm]
+  {\normalsize\color{auahteal}\textbf{Approche Réseau (29 AU sous tutelle MATNUHPV) \& Cas d'Étude : Agence Urbaine d'Al Hoceima (AUAH)}}
+
+  \vspace{0.7cm}
+  \begin{columns}[T]
+    \column{0.58\textwidth}
+    \begin{exampleblock}{Continuité méthodologique (20 min + 10 min Q\&R)}
+      \footnotesize
+      De la \textbf{Cartographie SI} (décrire l'existant) à l'\textbf{Urbanisation \& SDSI} (décider, rationaliser, budgéter et gouverner sous \textbf{MEGA HOPEX}).
+    \end{exampleblock}
+    \column{0.38\textwidth}
+    \footnotesize
+    \textbf{\color{auahblue}Encadré par :}\\
+    {\color{auahorange}\textbullet}\; Pr. Redouan ABAKOUY\\[6pt]
+    \textbf{\color{auahblue}Livrables produits :}\\
+    {\color{auahorange}\textbullet}\; Rapport consolidé L1--L4 (51 p.)\\
+    {\color{auahorange}\textbullet}\; Kit MEGA HOPEX L5 (BPMN/ArchiMate/CSV)\\
+    {\color{auahorange}\textbullet}\; Atelier Web interactif
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 2 : PLAN DE SOUTENANCE
+% ====================================================================
+\begin{frame}{Plan de la présentation (20 minutes)}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{1. Cadrage \& Enjeux (3 min)}
+      \footnotesize Contexte MATNUHPV (29 AU), diagnostic BROME 2024, spécificités AUAH (3\% CA, risque sismique CAUA).
+    \end{block}
+    \begin{block}{2. État des lieux As-Is (3 min)}
+      \footnotesize 5 vues, 14 applications (1 460 kMAD Run), rupture manuelle ROKHAS, 83\% flux non automatisés.
+    \end{block}
+    \begin{block}{3. Diagnostic \& TIME (4 min)}
+      \footnotesize 6 défis SI, complexité $n(n-1)/2 = 91$, Henderson--Venkatraman, matrice TIME, culture digitale 29/100.
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{exampleblock}{4. Architecture Cible \& Scénarios (4 min)}
+      \footnotesize 10 principes TOGAF, POS 6 zones, Cloud souverain DGSSI + PRA, arbitrage pondéré S1/S2/S3.
+    \end{exampleblock}
+    \begin{exampleblock}{5. SDSI 2027--2030 \& TCO (4 min)}
+      \footnotesize Stratégie 6R, 12 lots en 4 vagues (3 790 kMAD), ROI +20,8\%, payback 4,3 ans, modèle hybride réseau.
+    \end{exampleblock}
+    \begin{exampleblock}{6. Gouvernance \& MEGA HOPEX (2 min)}
+      \footnotesize 4 instances, RACI (1 A/ligne), permis de construire 3 jalons, démonstration kit L5.
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 3 : CONTEXTE & PARADOXE AUAH
+% ====================================================================
+\begin{frame}{1. Contexte institutionnel et paradoxe de l'AUAH (L1)}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \textbf{\color{auahblue}Constats réseau BROME 2024 (29 AU)}
+    \begin{itemize}\footnotesize
+      \item \textbf{70\%} développent des modules isolés sans SDSI commun ; seules \textbf{31\%} ont une TMA pérenne.
+      \item \textbf{Rupture nationale} : \texttt{rokhas.ma} sans API (ressaisie quotidienne, archives 6 mois) ; \texttt{taamir.gov.ma} en Raster.
+      \item \textbf{100\%} hébergent localement sans salle normée ; \textbf{27\%} seulement ont une sécurité complète.
+    \end{itemize}
+    \vspace{4pt}
+    \begin{alertblock}{Profil critique AUAH (Décret 2-03-221)}
+      \footnotesize 50 agents | Budget 40,44 MDH | CA propre 1,01 MDH (\textbf{3\%}, 29\textsuperscript{e}/29) | Pas de DSI | Zone sismique (\textbf{CAUA}).
+    \end{alertblock}
+
+    \column{0.45\textwidth}
+    \begin{tikzpicture}
+    \begin{axis}[
+      xbar, bar width=6pt, width=6.4cm, height=5.4cm,
+      xmin=0, xmax=100,
+      symbolic y coords={Culture Dig., Innovation, Technologie, Exp. Client, Comm. Dig., Data Analyt., Leadership},
+      ytick=data, y tick label style={font=\tiny},
+      x tick label style={font=\tiny},
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\tiny},
+      xmajorgrids=true
+    ]
+      \addplot[fill=auahblue, draw=auahblue] coordinates {(29,Culture Dig.) (30,Innovation) (43,Technologie) (44,Exp. Client) (53,Comm. Dig.) (72,Data Analyt.) (74,Leadership)};
+      \addplot[fill=auahorange!80, draw=auahorange] coordinates {(61,Culture Dig.) (52,Innovation) (58,Technologie) (62,Exp. Client) (50,Comm. Dig.) (59,Data Analyt.) (64,Leadership)};
+      \legend{AUAH (49/100), Moyenne 29 AU}
+    \end{axis}
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 4 : ETAT DES LIEUX AS-IS
+% ====================================================================
+\begin{frame}{2. État des lieux As-Is : 14 applications et 83\% de flux non automatisés}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \textbf{\color{auahblue}Portefeuille consolidé (1 460 kMAD/an de Run)}
+    \begin{itemize}\footnotesize
+      \item \textbf{SIG / DAO} (\texttt{APP-02/03}) : 430 kMAD (29,5\%).
+      \item \textbf{Métier \& E-Services} (\texttt{APP-04/05/06}) : 490 kMAD (33,6\%).
+      \item \textbf{Support en silos} (\texttt{APP-09}--\texttt{13}) : 495 kMAD (33,9\%).
+      \item \textbf{Shadow IT} (\texttt{APP-14}) : registres papier Chikaya \& Excel.
+      \item \textbf{Hypothèses isolées} : \texttt{H-01} à \texttt{H-08} (les briques To-Be du rapport 2025 ne sont pas traitées comme As-Is).
+    \end{itemize}
+    \column{0.45\textwidth}
+    \begin{alertblock}{Rupture BPMN P01 (Instruction ROKHAS)}
+      \footnotesize
+      Dépôt \texttt{rokhas.ma} $\to$ \textbf{Impression \& paraphe papier} $\to$ \textbf{Ressaisie manuelle} SI interne $\to$ Vérif. ArcGIS déconnectée $\to$ Avis défavorable \textbf{non facturé} (-203 kMAD/an).
+    \end{alertblock}
+    \begin{block}{Complexité « Spaghetti »}
+      \footnotesize
+      6/12 flux manuels + 5/12 fichiers/semi-auto.\\
+      $L_{\text{p2p}} = \frac{14 \times 13}{2} = \mathbf{91}$ liaisons vs $\mathbf{14}$ via Bus API (\textbf{-84,6\%}).
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 5 : DIAGNOSTIC HENDERSON & TIME
+% ====================================================================
+\begin{frame}{3. Diagnostic : Alignement stratégique et Matrice TIME}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{\color{auahblue}Henderson \& Venkatraman (1993)}
+    \begin{itemize}\footnotesize
+      \item \textbf{Rupture horizontale} : Leadership fort (74/100) sans SDSI ; processus ISO 9000 sur infra obsolète (43/100).
+      \item \textbf{Rupture verticale} : Organigramme 2004 sans DSI ; Culture Digitale 29/100 (29\textsuperscript{e}/29).
+      \item \textbf{Alerte dette technique} : \textbf{85\% RUN / 15\% BUILD} (seuil critique $\ge 80\%$).
+    \end{itemize}
+    \vspace{4pt}
+    \begin{exampleblock}{Priorités de maturité (Écart $\times$ Criticité)}
+      \footnotesize
+      4 axes ex æquo à \textbf{7,5/15} : Gouvernance, Architecture/API, Sécurité/Conformité (09-08/05-20) et Données/BDU.
+    \end{exampleblock}
+
+    \column{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.78]
+    \begin{axis}[
+      width=8.2cm, height=5.8cm,
+      xlabel={\scriptsize\textbf{Qualité technique (1--5)}},
+      ylabel={\scriptsize\textbf{Valeur métier (1--5)}},
+      xmin=0.5, xmax=5.2, ymin=1.2, ymax=5.4,
+      xtick={1,2,3,4,5}, ytick={2,3,4,5},
+      grid=major, grid style={dashed, linegray}
+    ]
+      \fill[auahorange!12] (axis cs:0.5,3.5) rectangle (axis cs:2.5,5.4);
+      \fill[auahteal!12]   (axis cs:2.5,3.5) rectangle (axis cs:5.2,5.4);
+      \fill[auahmagenta!10](axis cs:0.5,1.2) rectangle (axis cs:2.5,3.5);
+      \fill[auahblue!10]   (axis cs:2.5,1.2) rectangle (axis cs:5.2,3.5);
+      \draw[auahblue, thick, dashed] (axis cs:2.5,1.2) -- (axis cs:2.5,5.4);
+      \draw[auahblue, thick, dashed] (axis cs:0.5,3.5) -- (axis cs:5.2,3.5);
+      \node[font=\tiny\bfseries\color{auahorange}] at (axis cs:1.5,5.18) {MIGRER (6 : 740 kMAD)};
+      \node[font=\tiny\bfseries\color{auahteal}]   at (axis cs:3.85,5.18) {INVESTIR (4 : 515)};
+      \node[font=\tiny\bfseries\color{auahmagenta}]at (axis cs:1.5,1.45) {ÉLIMINER (3 : 205)};
+      \node[font=\tiny\bfseries\color{auahblue}]   at (axis cs:3.85,1.45) {TOLÉRER (1 : 0)};
+      \addplot[only marks, mark=*, mark size=3.5pt, color=auahteal] coordinates {(3.0,5.0) (3.2,4.85) (3.0,4.0) (3.25,3.88)};
+      \addplot[only marks, mark=square*, mark size=3.5pt, color=auahorange] coordinates {(2.0,5.0) (2.15,4.8) (1.85,4.8) (2.0,4.0) (1.0,4.0) (2.15,3.85)};
+      \addplot[only marks, mark=triangle*, mark size=4pt, color=auahmagenta] coordinates {(1.95,3.0) (2.15,2.82) (1.0,2.0)};
+      \addplot[only marks, mark=diamond*, mark size=4pt, color=auahblue] coordinates {(3.1,3.0)};
+    \end{axis}
+    \end{tikzpicture}
+    {\tiny\textbf{64,7\% du budget Run (945 kMAD/an)} consommé par des applis à Migrer/Éliminer.}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 6 : ARCHITECTURE CIBLE POS 6 ZONES
+% ====================================================================
+\begin{frame}{4. Architecture Cible : Plan d'Occupation des Sols (POS) en 6 zones}
+  \centering
+  \resizebox{0.84\textwidth}{!}{%
+  \begin{tikzpicture}[
+    qbox/.style={draw=auahblue!80, fill=white, rounded corners=2pt, font=\tiny, align=center, inner sep=3pt, minimum height=0.68cm}
+  ]
+    \fill[auahblue!12, rounded corners=4pt] (0,5.8) rectangle (15.2,7.2);
+    \draw[auahblue, thick, rounded corners=4pt] (0,5.8) rectangle (15.2,7.2);
+    \node[font=\scriptsize\bfseries\color{auahblue}, anchor=west] at (0.2,6.92) {ZONE ÉCHANGE (Prises externes)};
+    \node[qbox, minimum width=4.4cm] at (2.5,6.28) {\textbf{Portail E-Services} (\texttt{auah.ma}, NR, CMI)};
+    \node[qbox, minimum width=4.8cm] at (7.6,6.28) {\textbf{Plateformes Nationales} (ROKHAS, TAAMIR, Chikaya)};
+    \node[qbox, minimum width=4.4cm] at (12.7,6.28) {\textbf{Portail Partenaires} (BET/DWG, ANCFCC)};
+
+    \fill[auahteal, rounded corners=3pt] (0,4.9) rectangle (15.2,5.55);
+    \node[font=\scriptsize\bfseries\color{white}] at (7.6,5.22) {GESTIONNAIRE DE FLUX --- API GATEWAY / BUS ESB \& IAM/SSO (Keycloak + MFA)};
+
+    \fill[auahteal!10, rounded corners=4pt] (0,2.1) rectangle (5.6,4.65);
+    \draw[auahteal, thick, rounded corners=4pt] (0,2.1) rectangle (5.6,4.65);
+    \node[font=\tiny\bfseries\color{auahteal}, anchor=west] at (0.2,4.38) {ZONE OPÉRATION (Cœur métier)};
+    \node[qbox, minimum width=2.4cm] at (1.45,3.65) {Planification\\(PA, SDAU, CAUA)};
+    \node[qbox, minimum width=2.4cm] at (4.15,3.65) {Instruction \&\\Commissions};
+    \node[qbox, minimum width=2.4cm] at (1.45,2.68) {E-Note ($<$24h)\\\& Pré-instruction};
+    \node[qbox, minimum width=2.4cm] at (4.15,2.68) {Contrôle 66-12\\\& Juridique};
+
+    \fill[auahorange!12, rounded corners=4pt] (5.85,2.1) rectangle (10.15,4.65);
+    \draw[auahorange, thick, rounded corners=4pt] (5.85,2.1) rectangle (10.15,4.65);
+    \node[font=\tiny\bfseries\color{auahorange}, anchor=west] at (6.0,4.38) {ZONE RÉFÉRENTIEL (Golden Source)};
+    \node[qbox, draw=auahorange, minimum width=3.8cm] at (8.0,3.65) {\textbf{BDU Vecteur \& Foncier}\\(Lambert Maroc, ANCFCC)};
+    \node[qbox, draw=auahorange, minimum width=3.8cm] at (8.0,2.68) {\textbf{IAM/SSO \& Normatif}\\(Identités, RGC, Textes)};
+
+    \fill[softbg, rounded corners=4pt] (10.4,2.1) rectangle (15.2,4.65);
+    \draw[auahblue, thick, rounded corners=4pt] (10.4,2.1) rectangle (15.2,4.65);
+    \node[font=\tiny\bfseries\color{auahblue}, anchor=west] at (10.55,4.38) {ZONE RESSOURCES (Mutualisée)};
+    \node[qbox, minimum width=2.1cm] at (11.6,3.65) {GED / SAE 10 ans\\\& Loi 43-20};
+    \node[qbox, minimum width=2.1cm] at (13.95,3.65) {ERP Budget\\\& Marchés};
+    \node[qbox, minimum width=2.1cm] at (11.6,2.68) {SIRH \&\\Formation};
+    \node[qbox, minimum width=2.1cm] at (13.95,2.68) {Messagerie\\Souveraine};
+
+    \fill[auahblue!8, rounded corners=4pt] (0,0.2) rectangle (7.45,1.85);
+    \draw[auahblue, thick, rounded corners=4pt] (0,0.2) rectangle (7.45,1.85);
+    \node[font=\tiny\bfseries\color{auahblue}, anchor=west] at (0.2,1.58) {ZONE DÉCISIONNELLE};
+    \node[qbox, minimum width=3.2cm] at (1.85,0.88) {Entrepôt DWH\\Hist. Parcellaire};
+    \node[qbox, minimum width=3.2cm] at (5.55,0.88) {Veille Urbaine\\Imagerie 10m / SIG};
+
+    \fill[auahmagenta!8, rounded corners=4pt] (7.75,0.2) rectangle (15.2,1.85);
+    \draw[auahmagenta, thick, rounded corners=4pt] (7.75,0.2) rectangle (15.2,1.85);
+    \node[font=\tiny\bfseries\color{auahmagenta}, anchor=west] at (7.95,1.58) {ZONE PILOTAGE};
+    \node[qbox, draw=auahmagenta, minimum width=3.2cm] at (9.6,0.88) {Tableaux de Bord\\COSI \& MATNUHPV};
+    \node[qbox, draw=auahmagenta, minimum width=3.2cm] at (13.3,0.88) {SMQ ISO 9000, CNDP\\\& MEGA HOPEX};
+  \end{tikzpicture}%
+  }
+  \vspace{2pt}
+  \par{\scriptsize\textbf{6 briques structurantes} : BDU Vecteur, SIG+CAUA, GED Loi 43-20, API Gateway, E-Services/BI, Cloud Souverain DGSSI + PRA ($\text{RTO}\le 4\text{h}$).}
+\end{frame}
+
+% ====================================================================
+% SLIDE 7 : COMPARAISON DES 3 SCENARIOS
+% ====================================================================
+\begin{frame}{4. Arbitrage multicritères et analyse de sensibilité (L3)}
+  \begin{columns}[T]
+    \column{0.54\textwidth}
+    \scriptsize
+    \begin{tabularx}{\textwidth}{X c c c c c}
+      \rowcolor{auahblue}\textcolor{white}{\textbf{Critère}} & \textcolor{white}{\textbf{Base}} & \textcolor{white}{\textbf{Sens.}} & \textcolor{white}{\textbf{S1}} & \textcolor{white}{\textbf{S2}} & \textcolor{white}{\textbf{S3}} \\
+      \midrule
+      Alignement stratégique & 25\% & 20\% & 1,5 & \textbf{4,5} & 3,5 \\
+      \rowcolor{softbg} Valeur métier \& usagers & 25\% & 20\% & 1,5 & \textbf{4,5} & 4,2 \\
+      Maîtrise des coûts & 20\% & \textbf{35\%} & 4,0 & 3,8 & 1,5 \\
+      \rowcolor{softbg} Maîtrise des risques & 15\% & 15\% & 1,5 & \textbf{4,2} & 2,0 \\
+      Faisabilité \& délai & 15\% & 10\% & 4,5 & 4,0 & 1,8 \\
+      \midrule
+      \textbf{Score Base} & 100\% & -- & 2,45 & \textbf{4,24} & 2,80 \\
+      \rowcolor{softbg} \textbf{Test sensibilité} & -- & 100\% & 2,68 & \textbf{4,16} & 2,55 \\
+      \bottomrule
+    \end{tabularx}
+    \vspace{6pt}
+    \begin{exampleblock}{Décision robuste : Scénario S2 (Hybride Mutualisé)}
+      \footnotesize Même avec un poids Coût durci à 35\%, S2 domine nettement (\textbf{4,16/5}). S1 échoue sur la sécurité/ROKHAS ; S3 (Big Bang 7 800 kMAD) est insoutenable pour une AU à 3\% de CA.
+    \end{exampleblock}
+
+    \column{0.44\textwidth}
+    \begin{tikzpicture}
+    \begin{axis}[
+      ybar, bar width=11pt, width=6.2cm, height=5.2cm,
+      ymin=0, ymax=5, ylabel={\scriptsize\textbf{Score / 5}},
+      symbolic x coords={S1, S2, S3}, xtick=data,
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\tiny},
+      nodes near coords, nodes near coords style={font=\tiny\bfseries},
+      ymajorgrids=true
+    ]
+      \addplot[fill=auahblue, draw=auahblue] coordinates {(S1,2.45) (S2,4.24) (S3,2.80)};
+      \addplot[fill=auahorange!85, draw=auahorange] coordinates {(S1,2.68) (S2,4.16) (S3,2.55)};
+      \legend{Base, Coût = 35\%}
+    \end{axis}
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 8 : SDSI 12 LOTS / 4 VAGUES
+% ====================================================================
+\begin{frame}{5. Feuille de route SDSI 2027--2030 : 12 lots en 4 vagues (3 790 kMAD)}
+  \begin{columns}[T]
+    \column{0.49\textwidth}
+    \begin{block}{V1 (2027 --- 720 kMAD) : Fondations \& Quick Wins}
+      \scriptsize
+      \textbf{L01} Conformité Loi 09-08 / PSSI (220)\\
+      \textbf{L02} Messagerie souveraine + IAM/MFA (260)\\
+      \textbf{L03} Moulinette DWG, +15 portables, Formation (240)
+    \end{block}
+    \begin{block}{V2 (2028 --- 1 670 kMAD) : Socle Cloud, API, BDU, GED}
+      \scriptsize
+      \textbf{L04} Cloud Souverain DGSSI + PRA distant (480)\\
+      \textbf{L05} API Gateway + Connecteurs ROKHAS/Chikaya (450)\\
+      \textbf{L06} BDU Vecteur Unique + ANCFCC (420)\\
+      \textbf{L07} GED Normée 10 ans + E-Parapheur 43-20 (320)
+    \end{block}
+
+    \column{0.49\textwidth}
+    \begin{exampleblock}{V3 (2029 --- 980 kMAD) : E-Services \& Mutualisation}
+      \scriptsize
+      \textbf{L08} Refonte \texttt{auah.ma} \& E-Note $<$ 24h (340)\\
+      \textbf{L09} SI Métier Mutualisé + Arrêt Shadow IT (380)\\
+      \textbf{L10} ERP Support Mutualisé : Budget, Marchés, SIRH (260)
+    \end{exampleblock}
+    \begin{exampleblock}{V4 (2030 --- 420 kMAD) : Veille \& Excellence}
+      \scriptsize
+      \textbf{L11} Entrepôt DWH, Veille Urbaine (Imagerie) \& BI (240)\\
+      \textbf{L12} TAAMIR Vecteur \& Certification ISO 27001 (180)
+    \end{exampleblock}
+    \vspace{2pt}
+    {\scriptsize\textbf{Bascule} : \textit{Strangler Pattern} progressif (zéro Big Bang) + réserve 10\% (379 kMAD).}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 9 : DOSSIER ECONOMIQUE & COUT INACTION
+% ====================================================================
+\begin{frame}{5. Dossier économique : TCO, Coût de l'inaction, ROI et VAN}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{tikzpicture}
+    \begin{axis}[
+      width=7.4cm, height=5.0cm,
+      xlabel={\scriptsize\textbf{Année}}, ylabel={\scriptsize\textbf{kMAD}},
+      xtick={2027,2028,2029,2030}, xticklabels={2027,2028,2029,2030},
+      ymin=0, ymax=3000,
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\tiny},
+      ymajorgrids=true
+    ]
+      \addplot[color=auahmagenta, very thick, mark=triangle*, dashed] coordinates {(2027,1533) (2028,1610) (2029,1690) (2030,1775)};
+      \addplot[color=auahteal, very thick, mark=*] coordinates {(2027,1240) (2028,1150) (2029,1060) (2030,1030)};
+      \addplot[color=auahblue, very thick, mark=square*] coordinates {(2027,1960) (2028,2820) (2029,2040) (2030,1450)};
+      \legend{Inaction (+5\%/an), OPEX Cible S2, Total S2 (CAPEX+OPEX)}
+    \end{axis}
+    \end{tikzpicture}
+
+    \column{0.46\textwidth}
+    \begin{block}{Indicateurs financiers clés}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{Coût inaction 4 ans} : 6 608 kMAD.
+        \item \textbf{Économie OPEX 4 ans} : \textbf{+2 128 kMAD} (-42\% en 2030).
+        \item \textbf{Gains productivité} : 2,5 ETP $\approx$ 350 kMAD/an.
+        \item \textbf{Recettes propres BROME} : +203 kMAD/an (dossiers défavorables).
+      \end{itemize}
+    \end{block}
+    \begin{exampleblock}{Rentabilité 5 ans ($r = 6\%$)}
+      \footnotesize
+      \textbf{ROI} = \textbf{+20,8\%} \,|\, \textbf{Payback} = \textbf{4,3 ans}\\
+      \textbf{VAN (6\%)} $\approx$ \textbf{+285 kMAD} (hors évitement sinistre).
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 10 : MUTUALISE VS LOCAL VS HYBRIDE
+% ====================================================================
+\begin{frame}{5. Gouvernance réseau (29 AU) : Mutualisé vs Local vs Hybride}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{p{2.3cm} X X X}
+    \rowcolor{auahblue}\textcolor{white}{\textbf{Critère}} & \textcolor{white}{\textbf{100\% Local (As-Is)}} & \textcolor{white}{\textbf{100\% Mutualisé}} & \textcolor{white}{\textbf{Hybride (Recommandé)}} \\
+    \midrule
+    \textbf{Coûts \& TMA} & Duplication $\times$ 29 AU ; insoutenable pour AUAH (3\% CA). & Économies d'échelle maximales. & \textbf{Socle commun (75--80\%)} + partage Cloud/TMA. \\
+    \rowcolor{softbg} \textbf{Spécificités} & Chaos applicatif et silos. & Rigidité face aux enjeux locaux (CAUA). & \textbf{Extensions locales paramétrables} encadrées API. \\
+    \textbf{Gouvernance} & Féodale ; zéro standard. & Centralisme ; risque de rejet. & \textbf{Gouvernance fédérale} (MATNUHPV + 29 AU). \\
+    \rowcolor{softbg} \textbf{Sécurité / PRA} & Salles locales non normées. & Sécurité DGSSI homogène. & \textbf{Cloud souverain DGSSI + PRA mutualisé}. \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{8pt}
+  \begin{exampleblock}{Architecture de partage recommandée}
+    \footnotesize \textbf{Mutualisé centralement} : Cloud DGSSI, API Gateway (ROKHAS/ANCFCC), IAM/SSO, GED/Parapheur 43-20, ERP Support, socle SIG/Instruction.\\
+    \textbf{Paramétré localement} : Couches CAUA sismique d'Al Hoceima, portail local, règles communales.
+  \end{exampleblock}
+\end{frame}
+
+% ====================================================================
+% SLIDE 11 : GOUVERNANCE & RACI
+% ====================================================================
+\begin{frame}{6. Dispositif de gouvernance, RACI et Permis de construire (L4)}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+    \textbf{\color{auahblue}4 instances proportionnées (ISO 38500)}
+    \begin{enumerate}\scriptsize
+      \item \textbf{COSI} (Semestriel) : Directeur AUAH + DET/DGUR/DAAF + MATNUHPV.
+      \item \textbf{Comité d'Architecture} (Mensuel) : délivre le \textbf{« Permis de construire »} (Cadrage / Conception / Avant MEP) et gère les dérogations ($\le$ 12 mois).
+      \item \textbf{COPROJ / PMO} (Bimensuel) : pilotage lots L01--L12, CPI/SPI.
+      \item \textbf{Cellule Sécurité \& Conformité} (Trim.) : RSSI, Correspondant CNDP (09-08), DGSSI (05-20).
+    \end{enumerate}
+
+    \column{0.52\textwidth}
+    \textbf{\color{auahblue}Matrice RACI (strictement 1 seul A par ligne)}
+    \vspace{4pt}
+    \scriptsize
+    \begin{tabularx}{\textwidth}{X c c c c c}
+      \rowcolor{auahteal}\textcolor{white}{\textbf{Décision}} & \textcolor{white}{\textbf{Dir}} & \textcolor{white}{\textbf{Arc}} & \textcolor{white}{\textbf{IT}} & \textcolor{white}{\textbf{SSI}} & \textcolor{white}{\textbf{Mét}} \\
+      \midrule
+      Approuver SDSI & \textbf{A} & C & \textbf{R} & C & C \\
+      \rowcolor{softbg} Arbitrer budget & \textbf{A} & \textbf{R} & C & C & C \\
+      Permis / Dérogation & I & \textbf{A} & \textbf{R} & C & C \\
+      \rowcolor{softbg} Risque cyber/CNDP & \textbf{A} & C & C & \textbf{R} & I \\
+      Choix solution & \textbf{A} & C & \textbf{R} & C & \textbf{R} \\
+      \rowcolor{softbg} Qualité donnée maître & I & C & C & C & \textbf{A/R} \\
+      \bottomrule
+    \end{tabularx}
+    \vspace{6pt}
+    {\scriptsize\textbf{Data Governance} : Owner (DET/DGUR/DAAF) -- Steward (Expert) -- Custodian (IT).}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 12 : KIT MEGA HOPEX & WEB STUDIO
+% ====================================================================
+\begin{frame}{6. Démonstration opérationnelle : Kit MEGA HOPEX (L5) \& Atelier Web}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+    \begin{block}{Référentiel MEGA HOPEX généré (\texttt{hopex/})}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{2 modèles BPMN 2.0 XML + DI} : \texttt{P01\_Instruction\_AsIs.bpmn} et \texttt{P02\_Note\_Renseignement\_ToBe.bpmn} (ouvrables dans HOPEX BPA, \texttt{demo.bpmn.io}, Camunda).
+        \item \textbf{1 modèle ArchiMate 3.1 XML + Vue 4 couches} : 44 éléments, 20 relations (ouvrable dans HOPEX EA et Archi).
+        \item \textbf{5 CSV UTF-8 BOM} : Applications TIME/6R, Flux, Capacités, Lots SDSI et KPIs.
+      \end{itemize}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{exampleblock}{Atelier Web Interactif (\texttt{web/index.html})}
+      \scriptsize
+      \begin{itemize}
+        \item Synthèse BROME \& Maturité 5D.
+        \item Matrice TIME cliquable + fiches 6R.
+        \item Bascule \textbf{Spaghetti As-Is / Bus API To-Be} + POS 6 zones.
+        \item Simulateur de sensibilité Coût (10\%--50\%) en direct.
+        \item Lecteur \textbf{BPMN 2.0 (\texttt{bpmn-js})} et explorateur ArchiMate intégrés.
+      \end{itemize}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+% SLIDE 13 : CONCLUSION & IMPACT 2030
+% ====================================================================
+\begin{frame}{Conclusion : Trajectoire d'impact AUAH (2026 $\to$ 2030)}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l X c c}
+    \rowcolor{auahblue}\textcolor{white}{\textbf{KPI}} & \textcolor{white}{\textbf{Indicateur de transformation}} & \textcolor{white}{\textbf{As-Is (2026)}} & \textcolor{white}{\textbf{Cible (2030)}} \\
+    \midrule
+    \textbf{KPI-01} & Part des flux critiques via API/Bus (0 ressaisie ROKHAS) & 8\% (1/12) & \textbf{100\%} \\
+    \rowcolor{softbg}\textbf{KPI-02} & Délai moyen Note de Renseignement (légal : 48h) & 72h (est.) & \textbf{$<$ 24h} \\
+    \textbf{KPI-04} & Conformité Loi 09-08 (traitements CNDP) & 15\% (est.) & \textbf{100\%} \\
+    \rowcolor{softbg}\textbf{KPI-05} & Disponibilité \& RTO (Cloud DGSSI + PRA hors sismique) & 95\% / $>$48h & \textbf{$\ge$99,5\% / $\le$4h} \\
+    \textbf{KPI-07} & Ratio budget BUILD / RUN du SI & 15\% / 85\% & \textbf{35\% / 65\%} \\
+    \rowcolor{softbg}\textbf{KPI-08} & Score Culture Digitale AUAH (BROME) & 29 / 100 & \textbf{$\ge$ 65 / 100} \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{8pt}
+  \begin{center}
+    {\normalsize\bfseries\color{auahblue}Merci pour votre attention --- Place aux questions et échanges (10 min)}
+  \end{center}
+\end{frame}
+
+% ====================================================================
+% SLIDE 14 : ANNEXE Q&R JURY
+% ====================================================================
+\begin{frame}{Annexe Q\&R : Réponses préparées aux questions clés du jury}
+  \scriptsize
+  \begin{itemize}
+    \item \textbf{Q1 --- Comment financer 3 790 kMAD avec 3\% d'autonomie financière ?}\\
+    Cofinancement MATNUHPV via mutualisation sur 29 AU (socle commun amorti sur le réseau), lissage sur 4 vagues, économies OPEX (+2 128 kMAD) et facturation des dossiers défavorables (+203 kMAD/an BROME).
+    \item \textbf{Q2 --- Que faire si la DGCT refuse l'API ROKHAS en 2028 ?}\\
+    Portage ministériel au COSI réseau (convention DGCT/MATNUHPV) + palier transitoire par connecteur structuré d'import/export supervisé (dérogation tracée $\le$ 12 mois).
+    \item \textbf{Q3 --- Pourquoi ne pas réutiliser l'ESB/Keycloak/Odoo du rapport de l'an dernier comme As-Is ?}\\
+    Rigueur factuelle : le diagnostic BROME 2024 prouve l'absence de salle normée et un score Technologie de 43/100 ; ces briques sont donc reclassées en \textbf{hypothèse H-02} et intégrées proprement dans l'\textbf{architecture cible To-Be}.
+    \item \textbf{Q4 --- Comment éviter que MEGA HOPEX devienne obsolète après 6 mois ?}\\
+    La mise à jour du référentiel est rendue \textbf{obligatoire au Jalon 3 (Avant MEP)} du « Permis de construire » conditionnant le paiement fournisseur par la DAAF.
+  \end{itemize}
+\end{frame}
+
+\end{document}

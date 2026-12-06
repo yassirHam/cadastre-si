@@ -1,0 +1,137 @@
+\chapter{Gouvernance du Schéma Directeur (Livrable L4, Volet F)}
+
+Un Schéma Directeur sans gouvernance reste un document figé sur une étagère. Ce chapitre installe un dispositif de gouvernance proportionné à la taille de l'AUAH (50 agents, sans Division DSI), articulé avec le niveau ministériel MATNUHPV et conforme à la norme \keyterm{ISO/IEC 38500} (séparation stricte entre \textit{Gouvernance EDM : Évaluer, Diriger, Contrôler} et \textit{Management opérationnel}).
+
+\section{Dispositif de quatre instances de gouvernance}
+
+Conformément à la règle de proportionnalité du module (au maximum quatre instances afin d'éviter la « réunionite »), chaque instance dispose d'un mandat écrit précisant son périmètre, sa composition, son quorum, ses décisions clés et sa fréquence.
+
+\begin{table}[H]
+\centering
+\caption{Les quatre instances de gouvernance du SDSI de l'AUAH}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{3.0cm} p{3.5cm} X c}
+\rowcolor{auahblue}
+\thead{Instance} & \thead{Composition} & \thead{Missions et décisions clés} & \thead{Fréquence} \\
+\midrule
+\textbf{1. Comité Stratégique SI (COSI)} & Directeur AUAH (Président), Chefs DET/DGUR/DAAF, Chef Sce IT, Représentant MATNUHPV & Approuver le SDSI et sa révision annuelle, arbitrer les budgets, accepter les risques majeurs, valider l'alignement réseau. & Semestrielle \\
+\rowcolor{softbg}
+\textbf{2. Comité d'Architecture (Cellule Urbanisation)} & Chef Sce IT / Urbaniste SI, Architecte réseau MATNUHPV, Référents SIG/Métiers, RSSI & Délivrer le \textbf{« permis de construire »} des projets, maintenir les règles d'urbanisme et MEGA HOPEX, statuer sur les dérogations. & Mensuelle \\
+\textbf{3. Comité de Projets (COPROJ / PMO)} & Chefs de projet (lots L01--L12), Propriétaires métier, Sce IT, DAAF (Marchés) & Suivre l'avancement des vagues (coût/délai/valeur acquise), lever les blocages, coordonner les recettes et la conduite du changement. & Bimensuelle \\
+\rowcolor{softbg}
+\textbf{4. Cellule Sécurité \& Conformité} & RSSI (ou référent SSI mutualisé), Correspondant CNDP (DPO), Sce Juridique, Sce IT & Piloter la conformité Loi 09-08 et Loi 05-20 (DGSSI), suivre les audits/incidents cyber, maintenir le registre des traitements et le PRA. & Trimestrielle \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mandats synthétiques et règles de fonctionnement}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Mandat du COSI (Quorum : Directeur + 2 chefs de département/division)} : instance souveraine d'arbitrage stratégique et budgétaire ; statue sur les alertes majeures escaladées par le COPROJ et approuve chaque année l'actualisation glissante du SDSI.
+  \item \textbf{Mandat du Comité d'Architecture (Quorum : Chef Sce IT + Urbaniste/Architecte réseau + 1 référent métier)} : gardien des 10 principes TOGAF et du POS ; son avis conforme conditionne impérativement l'engagement financier de tout marché IT par la DAAF.
+  \item \textbf{Mandat du COPROJ / PMO} : suit la réalisation des 12 lots selon les indicateurs de valeur acquise (CPI/SPI), contrôle les livrables des prestataires TMA/AMOA et valide les passages en production.
+  \item \textbf{Mandat de la Cellule Sécurité \& Conformité} : supervise la PSSI, valide les Analyses d'Impact relatives à la Protection des Données (AIPD), déclenche les tests annuels de PRA et assure l'interface officielle avec la CNDP et la DGSSI (maCERT).
+\end{itemize}
+
+\section{Rôles clés, gouvernance des données et matrice RACI}
+
+\subsection{Six rôles clés et triptyque de gouvernance des données}
+Six rôles nominatifs ancrent la responsabilité dans la durée : \textbf{Sponsor} (Directeur AUAH), \textbf{Responsable SI} (Chef du Service Informatique), \textbf{Architecte / Urbaniste SI} (rôle mutualisé au niveau MATNUHPV ou appuyé par AMOA), \textbf{RSSI \& Correspondant CNDP (DPO)}, \textbf{Propriétaires de processus et de données (\textit{Data Owners} métiers : DET, DGUR, DAAF)} et \textbf{Chefs de projet}.
+
+Pour garantir le principe P1 (\textit{Donnée unique}), la gouvernance de la BDU et des référentiels repose sur le triptyque \keyterm{DAMA-DMBOK} :
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Data Owner (Propriétaire métier)} : le chef de département (DET pour le foncier/SIG, DGUR pour les dossiers d'instruction, DAAF pour le budget/RH) définit les règles qualité et autorise les accès ;
+  \item \textbf{Data Steward (Intendant fonctionnel)} : un référent expert (ex. ingénieur topographe pour la BDU) contrôle la qualité topologique et la conformité des mises à jour ;
+  \item \textbf{Data Custodian (Gardien technique)} : le Service Informatique et l'opérateur Cloud assurent le stockage, la sécurité, le chiffrement et les sauvegardes 3-2-1.
+\end{itemize}
+
+\subsection{Matrice RACI de gouvernance (strictement un seul A par décision)}
+
+\begin{table}[H]
+\centering
+\caption{Matrice RACI de gouvernance du SDSI sur 6 décisions majeures (un seul A par ligne)}
+\small
+\begin{tabularx}{\textwidth}{X c c c c c}
+\rowcolor{auahteal}
+\thead{Décision de gouvernance} & \thead{Sponsor} & \thead{Com. Archi} & \thead{Sce IT} & \thead{RSSI/DPO} & \thead{Métiers} \\
+\midrule
+Approuver le SDSI et sa révision annuelle & \textbf{A} & C & \textbf{R} & C & C \\
+\rowcolor{softbg}
+Prioriser les projets et arbitrer le budget annuel & \textbf{A} & \textbf{R} & C & C & C \\
+Valider le permis de construire / une dérogation & I & \textbf{A} & \textbf{R} & C & C \\
+\rowcolor{softbg}
+Accepter un risque cyber ou CNDP majeur & \textbf{A} & C & C & \textbf{R} & I \\
+Choisir un fournisseur / solution mutualisée & \textbf{A} & C & \textbf{R} & C & \textbf{R} \\
+\rowcolor{softbg}
+Valider les règles qualité d'une donnée maître & I & C & C & C & \textbf{A}/\textbf{R} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Processus clés de pilotage et « Permis de construire » SI}
+
+Quatre processus formalisés assurent le maintien en cohérence du SI au fil des projets :
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Revue d'architecture des projets (« Permis de construire » en 3 jalons)} : tout projet, évolution majeure ou marché d'acquisition IT doit franchir trois jalons obligatoires devant le Comité d'Architecture :
+    \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+      \item \textit{Jalon 1 --- Cadrage} : vérification de l'absence de doublon fonctionnel et de l'existence d'une brique mutualisée dans le catalogue MATNUHPV ;
+      \item \textit{Jalon 2 --- Conception} : contrôle de la conformité au POS, à l'API Gateway, à l'IAM/SSO et aux exigences CNDP (09-08) / DGSSI (05-20) ;
+      \item \textit{Jalon 3 --- Avant mise en production (MEP)} : vérification des tests de sécurité, de l'intégration au PRA et de la mise à jour effective du référentiel MEGA HOPEX. L'avis favorable conditionne le déblocage du paiement par la DAAF.
+    \end{itemize}
+  \item \textbf{Gestion formelle des dérogations (en 5 étapes)} : une règle rigide sans soupape est contournée. Toute exception suit cinq étapes : (1) demande écrite motivée ; (2) analyse d'impact technique et cyber ; (3) décision collégiale du Comité d'Architecture ; (4) inscription au \keyterm{Registre des dérogations} avec échéance impérative ($\le$ 12 mois) ; (5) suivi du plan de remboursement de la dette technique.
+  \item \textbf{Maintien en vie de la cartographie MEGA HOPEX} : la mise à jour des fiches applicatives, flux et diagrammes dans MEGA HOPEX est un livrable d'entrée obligatoire du Jalon 3 (MEP), complété par un audit semestriel garantissant une fraîcheur inférieure à 6 mois.
+  \item \textbf{Revue des bénéfices post-MEP ($T+6$ mois)} : six mois après chaque mise en service, le COPROJ mesure les gains réels (délai NR, heures de ressaisie économisées, disponibilité, recettes propres) face aux hypothèses du dossier économique.
+\end{enumerate}
+
+\section{Plan de conduite du changement et acculturation (29 $\to$ 65/100)}
+
+Le score de \warnterm{Culture Digitale de 29/100} (29\textsuperscript{e}/29 au Maroc) constitue le premier risque humain du SDSI. Pour franchir le seuil cible de \textbf{65/100 à l'horizon 2030}, un programme d'accompagnement en quatre leviers est intégré dès la Vague 1 (Lot L03) :
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Réseau d'ambassadeurs métiers} : désignation d'un référent digital par entité (DET, DGUR, DAAF) associé aux ateliers de conception et chargé du soutien de proximité ;
+  \item \textbf{Plan de formation certifiant (50 agents)} : 3 parcours ciblés --- \textit{Hygiène cyber \& Loi 09-08} (100\% des agents), \textit{SIG Vecteur / BDU / DWG} (ingénieurs et topographes DET), \textit{GED / E-Parapheur / Instruction} (DGUR et DAAF) ;
+  \item \textbf{Équipement et ergonomie} : dotation de 15 postes portables sécurisés dès V1 (mobilité portée à 44\%) et déploiement d'une suite collaborative moderne ;
+  \item \textbf{Communication par la preuve} : publication trimestrielle des gains concrets obtenus (heures économisées par la moulinette DWG, baisse du délai NR) pour entretenir l'adhésion.
+\end{itemize}
+
+\section{Maquette du tableau de bord de pilotage (COSI)}
+
+Le tableau de bord trimestriel présenté au Comité Stratégique SI synthétise sur un seul écran les indicateurs d'urbanisation, de budget, de conformité et de transformation culturelle.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  card/.style={draw=linegray, fill=white, rounded corners=4pt, minimum width=3.55cm, minimum height=1.55cm, align=center, inner sep=4pt}
+]
+  \fill[auahblue, rounded corners=5pt] (0,4.75) rectangle (15.8,5.45);
+  \node[font=\sffamily\scriptsize\bfseries\color{white}, anchor=west] at (0.3,5.1) {TABLEAU DE BORD GOUVERNANCE SDSI --- AUAH (COSI)};
+  \node[font=\sffamily\tiny\color{auahorange!35}, anchor=east] at (15.5,5.1) {Vague V2 (2028) \,|\, Statut : SOUS CONTRÔLE};
+
+  \fill[softbg, rounded corners=5pt] (0,0) rectangle (15.8,4.65);
+  \draw[linegray, rounded corners=5pt] (0,0) rectangle (15.8,4.65);
+
+  \node[card, draw=auahteal, thick] at (2.1,3.62) {\tiny\color{muted}FLUX VIA API (KPI-01)\\[2pt]{\Large\bfseries\color{auahteal}67\%}\\[1pt]\tiny Cible 2030 : 100\%};
+  \node[card, draw=auahblue, thick] at (5.95,3.62) {\tiny\color{muted}DÉLAI MOYEN NR (KPI-02)\\[2pt]{\Large\bfseries\color{auahblue}28 h}\\[1pt]\tiny Légal : 48h \,|\, Cible : $<$24h};
+  \node[card, draw=auahorange, thick] at (9.85,3.62) {\tiny\color{muted}CONFORMITÉ 09-08 (KPI-04)\\[2pt]{\Large\bfseries\color{auahorange}75\%}\\[1pt]\tiny 12/16 traitements CNDP};
+  \node[card, draw=auahmagenta, thick] at (13.7,3.62) {\tiny\color{muted}CPI BUDGET VAGUE 2\\[2pt]{\Large\bfseries\color{auahmagenta}0,98}\\[1pt]\tiny Consommation : 52\%};
+
+  \node[draw=linegray, fill=white, rounded corners=4pt, minimum width=7.4cm, minimum height=2.25cm, anchor=south west] (bl) at (0.3,0.28) {};
+  \node[font=\sffamily\scriptsize\bfseries\color{auahblue}, anchor=north west] at (0.48,2.4) {Architecture \& Permis de construire};
+  \node[font=\tiny, text width=7.0cm, align=left, anchor=north west] at (0.48,2.0) {
+    $\bullet$ Projets revus en Comité d'Architecture : \textbf{100\% (6/6)}\\
+    $\bullet$ Dérogations actives : \textbf{1} (Connecteur ROKHAS transitoire)\\
+    $\bullet$ Fraîcheur référentiel MEGA HOPEX ($<$6 mois) : \textbf{94\%}\\
+    $\bullet$ Ratio BUILD / RUN : \textbf{28\% / 72\%} (As-Is : 15\% / 85\%)
+  };
+
+  \node[draw=linegray, fill=white, rounded corners=4pt, minimum width=7.4cm, minimum height=2.25cm, anchor=south west] (br) at (8.1,0.28) {};
+  \node[font=\sffamily\scriptsize\bfseries\color{auahorange}, anchor=north west] at (8.28,2.4) {Cyber-résilience, PRA \& Acculturation};
+  \node[font=\tiny, text width=7.0cm, align=left, anchor=north west] at (8.28,2.0) {
+    $\bullet$ Disponibilité Cloud / Test PRA : \textbf{99,7\%} (RTO : 2h40)\\
+    $\bullet$ Incidents sécurité majeurs : \textbf{0} (MFA déployé à 100\%)\\
+    $\bullet$ Score Culture Digitale : \textbf{48/100} (+19 pts vs 2024)\\
+    $\bullet$ Agents formés SIG / GED / Cyber : \textbf{38 / 50 (76\%)}
+  };
+\end{tikzpicture}%
+}
+\caption{Maquette du tableau de bord trimestriel de pilotage du SDSI (Comité Stratégique SI)}
+\end{figure}

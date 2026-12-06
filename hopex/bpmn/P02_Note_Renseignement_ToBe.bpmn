@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Defs_P02_NoteRenseignement_ToBe"
+                  targetNamespace="http://auah.ma/gusi/bpmn">
+  <bpmn:collaboration id="Collab_NR_ToBe">
+    <bpmn:participant id="Part_NR_ToBe" name="AUAH — Processus Note de Renseignement Urbanistique (To-Be Automatisé &lt; 48h)" processRef="Proc_NR_ToBe"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_NR_ToBe" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_NR">
+      <bpmn:lane id="Lane_Citoyen" name="Usager / Architecte / Notaire (Portail E-Services)">
+        <bpmn:flowNodeRef>Start_NR</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_NR</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SI" name="Plateforme API / Référentiel Foncier BDU / GED">
+        <bpmn:flowNodeRef>Task_AuthPay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SpatialQuery</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_GenPDF</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Topo" name="Service Topographie (Validation &amp; Signature Loi 43-20)">
+        <bpmn:flowNodeRef>Task_ValidSign</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_NR" name="Demande NR &amp; localisation parcelle sur WebSIG">
+      <bpmn:outgoing>FNR_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_AuthPay" name="Authentification SSO &amp; Paiement en ligne (TPE/CMI)">
+      <bpmn:incoming>FNR_1</bpmn:incoming>
+      <bpmn:outgoing>FNR_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_SpatialQuery" name="Intersection spatiale automatique BDU Vecteur + Cadastre ANCFCC">
+      <bpmn:incoming>FNR_2</bpmn:incoming>
+      <bpmn:outgoing>FNR_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_ValidSign" name="Contrôle conformité PA/CAUA &amp; Signature électronique (Loi 43-20)">
+      <bpmn:incoming>FNR_3</bpmn:incoming>
+      <bpmn:outgoing>FNR_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_GenPDF" name="Génération PDF sécurisé (QR Code) + Archivage GED (10 ans)">
+      <bpmn:incoming>FNR_4</bpmn:incoming>
+      <bpmn:outgoing>FNR_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_NR" name="Note de Renseignement délivrée en ligne (&lt; 24h)">
+      <bpmn:incoming>FNR_5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="FNR_1" sourceRef="Start_NR" targetRef="Task_AuthPay"/>
+    <bpmn:sequenceFlow id="FNR_2" sourceRef="Task_AuthPay" targetRef="Task_SpatialQuery"/>
+    <bpmn:sequenceFlow id="FNR_3" sourceRef="Task_SpatialQuery" targetRef="Task_ValidSign"/>
+    <bpmn:sequenceFlow id="FNR_4" sourceRef="Task_ValidSign" targetRef="Task_GenPDF"/>
+    <bpmn:sequenceFlow id="FNR_5" sourceRef="Task_GenPDF" targetRef="End_NR"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_P02">
+    <bpmndi:BPMNPlane id="BPMNPlane_P02" bpmnElement="Collab_NR_ToBe">
+      <bpmndi:BPMNShape id="Shape_Part_NR" bpmnElement="Part_NR_ToBe" isHorizontal="true">
+        <dc:Bounds x="120" y="60" width="980" height="420"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Citoyen" bpmnElement="Lane_Citoyen" isHorizontal="true">
+        <dc:Bounds x="150" y="60" width="950" height="130"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_SI" bpmnElement="Lane_SI" isHorizontal="true">
+        <dc:Bounds x="150" y="190" width="950" height="150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Topo" bpmnElement="Lane_Topo" isHorizontal="true">
+        <dc:Bounds x="150" y="340" width="950" height="140"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_NR" bpmnElement="Start_NR">
+        <dc:Bounds x="212" y="107" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="175" y="148" width="110" height="34"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AuthPay" bpmnElement="Task_AuthPay">
+        <dc:Bounds x="300" y="225" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_SpatialQuery" bpmnElement="Task_SpatialQuery">
+        <dc:Bounds x="510" y="225" width="170" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ValidSign" bpmnElement="Task_ValidSign">
+        <dc:Bounds x="515" y="370" width="165" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_GenPDF" bpmnElement="Task_GenPDF">
+        <dc:Bounds x="740" y="225" width="170" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_NR" bpmnElement="End_NR">
+        <dc:Bounds x="982" y="107" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="940" y="148" width="120" height="34"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_FNR_1" bpmnElement="FNR_1">
+        <di:waypoint x="248" y="125"/>
+        <di:waypoint x="274" y="125"/>
+        <di:waypoint x="274" y="265"/>
+        <di:waypoint x="300" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_FNR_2" bpmnElement="FNR_2">
+        <di:waypoint x="460" y="265"/>
+        <di:waypoint x="510" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_FNR_3" bpmnElement="FNR_3">
+        <di:waypoint x="595" y="305"/>
+        <di:waypoint x="595" y="370"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_FNR_4" bpmnElement="FNR_4">
+        <di:waypoint x="680" y="410"/>
+        <di:waypoint x="825" y="410"/>
+        <di:waypoint x="825" y="305"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_FNR_5" bpmnElement="FNR_5">
+        <di:waypoint x="910" y="265"/>
+        <di:waypoint x="945" y="265"/>
+        <di:waypoint x="945" y="125"/>
+        <di:waypoint x="982" y="125"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

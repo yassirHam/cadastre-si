@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{report}
+
+% --- Encodage & Langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page (aérée, style Rapport Cartographie AUAH) ---
+\usepackage[top=2.4cm, bottom=2.3cm, left=2.3cm, right=2.3cm, headheight=16pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.22}
+\usepackage{parskip}
+\setlength{\parskip}{6pt}
+
+% --- Palette fidèle au Rapport Cartographie de SI AUAH ---
+\usepackage[table]{xcolor}
+\definecolor{auahblue}{HTML}{1E6FB8}
+\definecolor{auahorange}{HTML}{EA7D24}
+\definecolor{auahmagenta}{HTML}{D81B60}
+\definecolor{auahteal}{HTML}{2E6B6B}
+\definecolor{auahpurple}{HTML}{4A148C}
+\definecolor{auahink}{HTML}{1E293B}
+\definecolor{softbg}{HTML}{F5F8FC}
+\definecolor{linegray}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{475569}
+
+% Alias harmonisés pour les diagrammes TikZ/PGFPlots
+\colorlet{navy}{auahblue}
+\colorlet{slateb}{auahblue!80!black}
+\colorlet{tealc}{auahteal}
+\colorlet{amberc}{auahorange}
+\colorlet{crimson}{auahmagenta}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.multipart, fit, backgrounds, calc, shadows.blur}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Tableaux & Encadrés ---
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{float}
+\renewcommand{\arraystretch}{1.28}
+
+% --- En-têtes & Pieds de page (barre bicolore Bleu 75% / Orange 25%) ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{auahblue}Urbanisation du SI \& Schéma Directeur --- Agences Urbaines (Cas AUAH)}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}ENSAH --- TDIA3 (GUSI)}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Modélisation MEGA HOPEX \,|\, ArchiMate 3.1 \,|\, BPMN 2.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{auahblue}\thepage}
+\renewcommand{\headrule}{%
+  \vspace{2pt}%
+  \noindent{\color{auahblue}\rule{0.75\textwidth}{1.6pt}}{\color{auahorange}\rule{0.25\textwidth}{1.6pt}}%
+}
+\renewcommand{\footrule}{%
+  \noindent{\color{auahblue!60}\rule{\textwidth}{0.6pt}}\vspace{2pt}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\sffamily\color{auahblue}Urbanisation du SI \& Schéma Directeur --- Agences Urbaines (Cas AUAH)}%
+  \fancyhead[R]{\footnotesize\sffamily\color{muted}ENSAH --- TDIA3 (GUSI)}%
+  \fancyfoot[L]{\footnotesize\sffamily\color{muted}Modélisation MEGA HOPEX \,|\, ArchiMate 3.1 \,|\, BPMN 2.0}%
+  \fancyfoot[R]{\footnotesize\sffamily\bfseries\color{auahblue}\thepage}%
+  \renewcommand{\headrule}{\vspace{2pt}\noindent{\color{auahblue}\rule{0.75\textwidth}{1.6pt}}{\color{auahorange}\rule{0.25\textwidth}{1.6pt}}}%
+  \renewcommand{\footrule}{\noindent{\color{auahblue!60}\rule{\textwidth}{0.6pt}}\vspace{2pt}}%
+}
+
+% --- Numérotation et titres fidèles au style AUAH (I. Bleu / A. Orange / 1. Magenta / a) Teal) ---
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection})}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\normalfont\sffamily\LARGE\bfseries\color{auahblue}}
+  {\thechapter.}
+  {0.6em}
+  {}
+  [\vspace{4pt}{\color{auahblue}\rule{0.72\textwidth}{1.5pt}}{\color{auahorange}\rule{0.28\textwidth}{1.5pt}}]
+\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries\color{auahorange}}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries\color{auahmagenta}}
+  {\thesubsection.}
+  {0.5em}
+  {}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\normalsize\bfseries\color{auahteal}}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% --- Hyperliens ---
+\usepackage[hidelinks, colorlinks=true, linkcolor=auahblue, urlcolor=auahorange, citecolor=auahteal]{hyperref}
+
+% --- Encadrés style AUAH (bordure teal arrondie, fond blanc/doux) ---
+\newtcolorbox{methodbox}[1]{
+  colback=white, colframe=auahteal, fonttitle=\sffamily\bfseries\color{auahteal},
+  colbacktitle=auahteal!10, title={#1}, arc=5pt, boxrule=1.3pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt, breakable
+}
+\newtcolorbox{execbox}[1]{
+  colback=softbg, colframe=auahblue, fonttitle=\sffamily\bfseries\color{white},
+  colbacktitle=auahblue, title={#1}, arc=4pt, boxrule=1.0pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt, breakable
+}
+\newtcolorbox{warnbox}[1]{
+  colback=auahorange!6, colframe=auahorange, fonttitle=\sffamily\bfseries\color{white},
+  colbacktitle=auahorange, title={#1}, arc=4pt, boxrule=1.0pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt, breakable
+}
+\newtcolorbox{principlebox}[1]{
+  colback=auahteal!5, colframe=auahteal, fonttitle=\sffamily\bfseries\color{white},
+  colbacktitle=auahteal, title={#1}, arc=4pt, boxrule=0.9pt,
+  left=9pt, right=9pt, top=6pt, bottom=6pt, breakable
+}
+
+% --- Mise en forme des termes clés & badges ---
+\newcommand{\keyterm}[1]{\textbf{\color{auahblue}#1}}
+\newcommand{\warnterm}[1]{\textbf{\color{auahmagenta}#1}}
+\newcommand{\badge}[2]{\colorbox{#1!15}{\textcolor{#1}{\sffamily\bfseries\scriptsize #2}}}
+\newcommand{\thead}[1]{\textcolor{white}{\sffamily\bfseries #1}}
+
+\begin{document}
+
+% ====================================================================
+% PAGE DE GARDE (Fond blanc épuré, accents Bleu/Orange, Emblème AUAH)
+% ====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Bandeau institutionnel supérieur sobre
+\noindent
+\begin{minipage}[t]{0.54\textwidth}
+  {\sffamily\small\bfseries\color{auahblue} UNIVERSITÉ ABDELMALEK ESSAÂDI}\\[2pt]
+  {\sffamily\footnotesize\color{auahink} École Nationale des Sciences Appliquées d'Al Hoceima (ENSAH)}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \raggedleft
+  {\sffamily\small\bfseries\color{auahorange} Filière TDIA3 --- Semestre 5}\\[2pt]
+  {\sffamily\footnotesize\color{muted} Gouvernance \& Urbanisation des SI (GUSI)}
+\end{minipage}
+
+\vspace{0.35cm}
+\noindent{\color{auahblue}\rule{0.72\textwidth}{2pt}}{\color{auahorange}\rule{0.28\textwidth}{2pt}}
+
+\vspace{1.8cm}
+
+\begin{center}
+  {\sffamily\footnotesize\bfseries\color{auahteal} RAPPORT CONSOLIDÉ DE PROJET D'URBANISATION --- LIVRABLES L1 À L4 \& RÉFÉRENTIEL MEGA HOPEX (L5)}\\[0.9cm]
+
+  {\sffamily\fontsize{25}{31}\selectfont\bfseries
+    \color{auahblue}Urbanisation du Système d'Information\\[0.2cm]
+    \color{auahink}et {\color{auahorange}Schéma Directeur} des Agences Urbaines
+  }\\[0.65cm]
+
+  {\sffamily\large\color{muted}
+    Approche Réseau (29 Agences Urbaines sous tutelle MATNUHPV)\\[0.15cm]
+    \& Cas d'Étude Approfondi : \textbf{\color{auahblue}Agence Urbaine d'Al Hoceima (AUAH)}
+  }
+\end{center}
+
+\vspace{1.1cm}
+
+% Emblème géométrique architectural inspiré de l'urbanisme & du cadastre AUAH
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Cadre parcellaire subtil
+  \draw[auahblue!25, line width=0.8pt] (-3.2,-1.4) grid[step=0.8] (3.2,1.4);
+  % Silhouette urbaine & cadastre bleu/orange
+  \draw[auahblue, line width=2.2pt, rounded corners=2pt] (-2.4,-1.0) -- (-2.4,0.6) -- (-1.2,1.1) -- (-1.2,-1.0);
+  \draw[auahorange, line width=2.2pt, rounded corners=2pt] (-0.9,-1.0) -- (-0.9,1.25) -- (0.5,1.25) -- (0.5,-1.0);
+  \draw[auahteal, line width=2.2pt, rounded corners=2pt] (0.8,-1.0) -- (0.8,0.45) -- (2.2,0.95) -- (2.2,-1.0);
+  % Ligne de socle / bus d'urbanisation
+  \draw[auahblue, line width=2.6pt] (-3.0,-1.0) -- (1.0,-1.0);
+  \draw[auahorange, line width=2.6pt] (1.0,-1.0) -- (3.0,-1.0);
+  % Noeuds d'interconnexion
+  \foreach \x/\col in {-1.8/auahblue, -0.2/auahorange, 1.5/auahteal} {
+    \fill[\col] (\x,-1.0) circle (3.5pt);
+  }
+  \node[font=\sffamily\scriptsize\bfseries\color{auahblue}] at (0,-1.65) {AUAH --- SOCLE RÉSEAU \& ARCHITECTURE CIBLE 2027--2030};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.9cm}
+
+\begin{methodbox}{Continuité méthodologique : de la Cartographie SI à l'Urbanisation}
+Ce dossier prolonge directement le travail antérieur de cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima afin de franchir le cap de la description vers la \textbf{décision d'architecture}, la \textbf{rationalisation du portefeuille applicatif}, la \textbf{planification pluriannuelle (2027--2030)} et la \textbf{gouvernance pérenne} sous \textbf{MEGA HOPEX}.
+\end{methodbox}
+
+\vfill
+
+\noindent{\color{auahblue!40}\rule{\textwidth}{0.6pt}}
+\vspace{0.4cm}
+
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+  {\sffamily\bfseries\color{auahblue} Réalisé par :}\\[4pt]
+  {\color{auahorange}\textbullet}\; Équipe d'Architecture \& Urbanisation SI\\
+  {\color{auahorange}\textbullet}\; Filière TDIA3 --- S5 (ENSAH)
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  {\sffamily\bfseries\color{auahblue} Encadré par :}\\[4pt]
+  {\color{auahorange}\textbullet}\; \textbf{Pr. Redouan ABAKOUY} (ENSAH)\\[6pt]
+  {\sffamily\footnotesize\color{muted} Année universitaire : \textbf{2026 -- 2027}}
+\end{minipage}
+
+\vspace{0.3cm}
+\end{titlepage}
+
+% ====================================================================
+% AVANT-PROPOS & SYNTHÈSE EXÉCUTIVE
+% ====================================================================
+\pagenumbering{roman}
+\chapter*{Avant-propos et lecture du dossier}
+\addcontentsline{toc}{chapter}{Avant-propos et lecture du dossier}
+
+Les Agences Urbaines marocaines occupent une position charnière dans la gouvernance territoriale du Royaume : elles garantissent à la fois la cohérence de la planification urbaine (Schémas Directeurs d'Aménagement Urbain, Plans d'Aménagement, Plans de Développement des Agglomérations Rurales) et la sécurisation juridique et technique de l'acte de bâtir. Dans un contexte marqué par la généralisation de la dématérialisation administrative (Loi 55-19), le renforcement de la cybersécurité (Loi 05-20) et la protection des données personnelles (Loi 09-08), le Système d'Information (SI) n'est plus un simple outil de soutien bureautique : il devient l'infrastructure critique de la mission de service public.
+
+Le présent rapport s'inscrit dans la continuité directe du projet de \textbf{Cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH)}. Alors que la cartographie avait pour vocation de décrire et documenter l'existant, la démarche d'\textbf{Urbanisation et de Schéma Directeur du SI (GUSI)} répond à une exigence supérieure : \keyterm{diagnostiquer les ruptures structurelles, concevoir une architecture cible pérenne, arbitrer entre plusieurs trajectoires d'investissement et instaurer une gouvernance durable}.
+
+La réflexion est conduite à deux niveaux indissociables :
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Niveau 1 --- Socle commun du réseau (29 Agences Urbaines sous tutelle MATNUHPV)} : exploitation des constats consolidés du rapport diagnostique national BROME (version 6.1, avril 2024), identification des 14 processus métiers normalisés, des interfaces nationales structurantes (\texttt{rokhas.ma}, \texttt{taamir.gov.ma}, \texttt{chikaya.ma}, ANCFCC) et comparaison des modèles d'organisation mutualisé, local et hybride.
+  \item \textbf{Niveau 2 --- Cas d'étude approfondi (Agence Urbaine d'Al Hoceima --- AUAH)} : analyse complète de l'organisation issue du Décret n° 2-03-221 (50 collaborateurs, 40,44 MDH de budget moyen, taux de couverture propre de 3\%, exposition sismique documentée par la CAUA), évaluation d'un portefeuille consolidé de 14 applications (1 460 kMAD/an de coût Run), modélisation complète des 5 vues, matrice TIME, stratégie 6R, planification en 12 lots sur 4 vagues (2027--2030, CAPEX 3 790 kMAD) et dispositif de gouvernance.
+\end{itemize}
+
+\begin{execbox}{Architecture documentaire et correspondance avec les livrables du projet}
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+  \item \textbf{Chapitre I (Livrable L1 --- Volet A)} : Fiche de cadrage, contexte institutionnel, objectifs SMART, parties prenantes, gouvernance de projet, calendrier 12 semaines et registre des risques.
+  \item \textbf{Chapitre II (Livrable L2 --- Volet B)} : État des lieux complet de l'existant (As-Is) en 5 vues, fiches détaillées de processus métiers, diagrammes BPMN 2.0, inventaire applicatif, données/MCD, infrastructure et flux.
+  \item \textbf{Chapitre III (Livrable L2 --- Volet C)} : Diagnostic approfondi selon les 6 défis SI, complexité « spaghetti », alignement stratégique Henderson--Venkatraman, matrice TIME et évaluation de maturité.
+  \item \textbf{Chapitre IV (Livrable L3 --- Volet D)} : Architecture cible (To-Be), 10 principes TOGAF, règles d'urbanisme, Plan d'Occupation des Sols (POS) en 6 zones, étude détaillée des 6 briques structurantes et comparaison multicritères de 3 scénarios.
+  \item \textbf{Chapitre V (Livrable L4 --- Volet E)} : Schéma Directeur du SI (SDSI 2027--2030), analyse des écarts, stratégie 6R, fiches détaillées des 12 lots, dossier économique TCO / coût de l'inaction, modèle hybride réseau et conformité réglementaire.
+  \item \textbf{Chapitre VI (Livrable L4 --- Volet F)} : Dispositif de gouvernance (4 instances, 6 rôles, RACI, « permis de construire » en 3 jalons, gestion des dérogations, conduite du changement et tableau de bord).
+  \item \textbf{Chapitre VII (Livrable L5 \& Annexes)} : Kit d'importation MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, 5 CSV), registre consolidé des hypothèses à valider et références bibliographiques.
+\end{itemize}
+\end{execbox}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+
+% ====================================================================
+% CHAPITRES
+% ====================================================================
+\input{chap01_cadrage}
+\input{chap02_existant}
+\input{chap03_diagnostic}
+\input{chap04_architecture_cible}
+\input{chap05_sdsi}
+\input{chap06_gouvernance}
+\input{chap07_annexes}
+
+\end{document}

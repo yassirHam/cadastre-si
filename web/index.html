@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier d'Urbanisation SI — AUAH (GUSI & MEGA HOPEX)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- bpmn-js viewer pour rendu interactif natif des fichiers BPMN 2.0 XML -->
+  <script src="https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <rect x="2" y="2" width="30" height="30" stroke="#1E6FB8" stroke-width="1.5" fill="#FFFFFF" />
+            <path d="M7 25V14L13 11V25" stroke="#1E6FB8" stroke-width="2" stroke-linejoin="round" />
+            <path d="M15 25V8H21V25" stroke="#EA7D24" stroke-width="2" stroke-linejoin="round" />
+            <path d="M23 25V16L28 14V25" stroke="#2E6B6B" stroke-width="2" stroke-linejoin="round" />
+            <line x1="5" y1="25" x2="29" y2="25" stroke="#13202E" stroke-width="1.8" />
+          </svg>
+        </div>
+        <div>
+          <h1>Urbanisation du SI et Schéma Directeur — AUAH</h1>
+          <p class="subtitle">Réseau 29 Agences Urbaines (MATNUHPV) et cas d'étude Al Hoceima, horizon 2027–2030</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="action-link" href="../rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf" target="_blank">Rapport PDF (51 p.)</a>
+        <a class="action-link secondary" href="../hopex/archimate/AUAH_Urbanisation_SI_ArchiMate31.xml" download>Export ArchiMate XML</a>
+      </div>
+    </div>
+    <div class="dual-rule" aria-hidden="true">
+      <span class="rule-blue"></span>
+      <span class="rule-orange"></span>
+    </div>
+    <nav class="tab-nav" role="tablist" aria-label="Vues d'urbanisation">
+      <button class="tab-btn active" role="tab" data-tab="synthese">Synthèse et diagnostic</button>
+      <button class="tab-btn" role="tab" data-tab="time">Portefeuille TIME et 6R</button>
+      <button class="tab-btn" role="tab" data-tab="pos">POS cible et flux</button>
+      <button class="tab-btn" role="tab" data-tab="scenarios">Scénarios et TCO</button>
+      <button class="tab-btn" role="tab" data-tab="roadmap">Feuille de route et RACI</button>
+      <button class="tab-btn" role="tab" data-tab="models">Modèles BPMN et ArchiMate</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 1: SYNTHESE & DIAGNOSTIC -->
+    <section id="tab-synthese" class="tab-panel active">
+      <div class="ledger-strip" id="kpi-ledger"></div>
+
+      <div class="sheet-grid two-col">
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Benchmark de maturité BROME (AUAH vs moyenne 29 AU)</h2>
+            <p class="sheet-note">Scores sur 100 issus du rapport diagnostique national BROME v6.1 (avril 2024). Le paradoxe majeur oppose un leadership fort (74) à une culture digitale critique (29).</p>
+          </div>
+          <div id="brome-bars" class="bar-chart"></div>
+        </article>
+
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Évaluation de maturité SI en 5 dimensions</h2>
+            <p class="sheet-note">Priorisation mathématique : Écart × Criticité (échelle 1 à 5). Quatre axes atteignent la priorité maximale de 7,5.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="maturity-table"></table>
+          </div>
+        </article>
+      </div>
+
+      <article class="sheet">
+        <div class="sheet-head">
+          <h2>Carte des 10 capacités métier et écarts critiques</h2>
+          <p class="sheet-note">Cinq capacités affichent un écart supérieur ou égal à +3, dictant l'ordre des deux premières vagues du SDSI.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="capabilities-table"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: PORTEFEUILLE TIME & 6R -->
+    <section id="tab-time" class="tab-panel">
+      <div class="sheet-grid asymmetric">
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Matrice TIME interactive (14 applications, 1 460 kMAD/an)</h2>
+            <p class="sheet-note">Cliquez sur un point pour afficher la fiche d'arbitrage 6R et le rattachement POS. Seuil Valeur élevée ≥ 4, Qualité bonne ≥ 3.</p>
+          </div>
+          <div id="time-chart-wrap" class="svg-stage"></div>
+        </article>
+
+        <aside class="sheet inspector" id="app-inspector">
+          <div class="sheet-head">
+            <h2>Fiche applicative sélectionnée</h2>
+            <p class="sheet-note">Sélectionnez une application sur la matrice TIME ou dans le registre.</p>
+          </div>
+          <div id="app-inspector-body" class="inspector-body"></div>
+        </aside>
+      </div>
+
+      <article class="sheet">
+        <div class="sheet-head row-between">
+          <div>
+            <h2>Registre du portefeuille applicatif et stratégie 6R</h2>
+            <p class="sheet-note">64,7% du budget Run annuel (945 kMAD) est absorbé par des applications classées Migrer ou Éliminer.</p>
+          </div>
+          <div class="filter-group" id="time-filters">
+            <button class="filter-btn active" data-filter="ALL">Toutes (14)</button>
+            <button class="filter-btn" data-filter="Investir">Investir (4)</button>
+            <button class="filter-btn" data-filter="Migrer">Migrer (6)</button>
+            <button class="filter-btn" data-filter="Tolérer">Tolérer (1)</button>
+            <button class="filter-btn" data-filter="Éliminer">Éliminer (3)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="apps-table"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: POS CIBLE & FLUX -->
+    <section id="tab-pos" class="tab-panel">
+      <article class="sheet">
+        <div class="sheet-head row-between">
+          <div>
+            <h2>Topologie d'intégration : Spaghetti As-Is vs Bus API To-Be</h2>
+            <p class="sheet-note">Réduction de la complexité théorique de 91 liaisons point-à-point à 14 prises normalisées (-84,6%).</p>
+          </div>
+          <div class="segmented" id="topo-toggle">
+            <button class="seg-btn active" data-mode="asis">Existant As-Is (83% manuel/fichier)</button>
+            <button class="seg-btn" data-mode="tobe">Cible To-Be (Bus API / ESB)</button>
+          </div>
+        </div>
+        <div id="topo-stage" class="svg-stage"></div>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-head">
+          <h2>Plan d'Occupation des Sols (POS) cible en 6 zones</h2>
+          <p class="sheet-note">Cliquez sur une zone fonctionnelle pour filtrer les composants et principes d'urbanisme associés.</p>
+        </div>
+        <div id="pos-blueprint" class="pos-blueprint"></div>
+        <div id="pos-detail" class="pos-detail"></div>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-head">
+          <h2>Matrice des 12 flux inter-applicatifs (F01 à F12)</h2>
+          <p class="sheet-note">Inventaire complet des ruptures actuelles et bascule cible vers API REST / GeoJSON.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="flows-table"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: SCENARIOS & TCO -->
+    <section id="tab-scenarios" class="tab-panel">
+      <div class="sheet-grid two-col">
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Arbitrage multicritères et simulateur de sensibilité</h2>
+            <p class="sheet-note">Faites varier le poids du critère Coût pour vérifier la robustesse du scénario S2 (Modernisation hybride mutualisée).</p>
+          </div>
+          <div class="slider-panel">
+            <label for="cost-weight-slider">
+              Poids du critère Maîtrise des coûts : <strong id="cost-weight-val" class="mono">20%</strong>
+            </label>
+            <input type="range" id="cost-weight-slider" min="10" max="50" step="5" value="20" />
+            <div class="slider-ticks"><span>10% (Ambition)</span><span>20% (Base)</span><span>35% (Sensibilité)</span><span>50% (Austérité)</span></div>
+          </div>
+          <div id="scenario-cards" class="scenario-list"></div>
+        </article>
+
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Trajectoire financière 2027–2030 : Scénario S2 vs Inaction</h2>
+            <p class="sheet-note">Économie OPEX cumulée de 2 128 kMAD sur 4 ans. Retour sur investissement en 4,3 ans (payback) avec +203 kMAD/an de potentiel recettes propres.</p>
+          </div>
+          <div id="tco-chart" class="svg-stage"></div>
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="data-table" id="tco-table"></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 5: FEUILLE DE ROUTE & GOUVERNANCE -->
+    <section id="tab-roadmap" class="tab-panel">
+      <article class="sheet">
+        <div class="sheet-head row-between">
+          <div>
+            <h2>Feuille de route SDSI en 12 lots et 4 vagues (3 790 kMAD CAPEX)</h2>
+            <p class="sheet-note">Hors réserve pour aléas de 10% (379 kMAD). Cliquez sur une vague pour filtrer le plan de charge.</p>
+          </div>
+          <div class="filter-group" id="wave-filters">
+            <button class="filter-btn active" data-wave="ALL">Toutes (12 lots)</button>
+            <button class="filter-btn" data-wave="V1">V1 2027 (720)</button>
+            <button class="filter-btn" data-wave="V2">V2 2028 (1 670)</button>
+            <button class="filter-btn" data-wave="V3">V3 2029 (980)</button>
+            <button class="filter-btn" data-wave="V4">V4 2030 (420)</button>
+          </div>
+        </div>
+        <div id="gantt-stage" class="gantt-stage"></div>
+      </article>
+
+      <div class="sheet-grid two-col">
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Matrice RACI de gouvernance (1 seul A par ligne)</h2>
+            <p class="sheet-note">Séparation gouvernance (COSI / Comité d'Architecture) et management opérationnel.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="raci-table"></table>
+          </div>
+        </article>
+
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Tableau de bord des 10 indicateurs (KPI)</h2>
+            <p class="sheet-note">Suivi trimestriel présenté au Comité Stratégique SI (COSI).</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="kpi-table"></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 6: MODELES BPMN / ARCHIMATE / MEGA HOPEX -->
+    <section id="tab-models" class="tab-panel">
+      <article class="sheet">
+        <div class="sheet-head row-between">
+          <div>
+            <h2>Visualiseur interactif BPMN 2.0 (fichiers XML du kit MEGA HOPEX)</h2>
+            <p class="sheet-note">Rendu direct des fichiers <code class="mono">hopex/bpmn/*.bpmn</code> avec coordonnées graphiques BPMN-DI (moteur bpmn-js avec repli vectoriel hors ligne).</p>
+          </div>
+          <div class="segmented" id="bpmn-switcher">
+            <button class="seg-btn active" data-bpmn="p01">P01 Instruction As-Is (Rupture ROKHAS)</button>
+            <button class="seg-btn" data-bpmn="p02">P02 Note de Renseignement To-Be (&lt;24h)</button>
+          </div>
+        </div>
+        <div class="viewer-toolbar">
+          <div class="toolbar-left">
+            <button class="tool-btn" id="bpmn-zoom-in">Zoom +</button>
+            <button class="tool-btn" id="bpmn-zoom-out">Zoom -</button>
+            <button class="tool-btn" id="bpmn-fit">Ajuster à l'écran</button>
+          </div>
+          <div class="toolbar-right">
+            <span id="bpmn-status" class="mono muted-text">Chargement du diagramme BPMN 2.0...</span>
+            <a id="bpmn-download" class="action-link secondary" href="../hopex/bpmn/P01_Instruction_Autorisations_AsIs.bpmn" download>Télécharger .bpmn</a>
+          </div>
+        </div>
+        <div id="bpmn-canvas" class="bpmn-canvas"></div>
+      </article>
+
+      <div class="sheet-grid two-col">
+        <article class="sheet">
+          <div class="sheet-head row-between">
+            <div>
+              <h2>Explorateur du modèle ArchiMate 3.1 Open Exchange</h2>
+              <p class="sheet-note">44 éléments et 20 relations extraits directement de <code class="mono">AUAH_Urbanisation_SI_ArchiMate31.xml</code>.</p>
+            </div>
+            <div class="filter-group" id="archi-filters">
+              <button class="filter-btn active" data-layer="ALL">Tout</button>
+              <button class="filter-btn" data-layer="Capability">Stratégie</button>
+              <button class="filter-btn" data-layer="BusinessProcess">Métier</button>
+              <button class="filter-btn" data-layer="ApplicationComponent">Applicatif</button>
+              <button class="filter-btn" data-layer="DataObject">Données</button>
+              <button class="filter-btn" data-layer="Node">Technique</button>
+            </div>
+          </div>
+          <div class="table-wrap max-h">
+            <table class="data-table" id="archi-table"></table>
+          </div>
+        </article>
+
+        <article class="sheet">
+          <div class="sheet-head">
+            <h2>Kit d'import MEGA HOPEX et guide d'ouverture</h2>
+            <p class="sheet-note">Tous les artefacts prêts à l'importation dans MEGA HOPEX, Archi, Camunda Modeler ou Excel.</p>
+          </div>
+          <ul class="artifact-list">
+            <li>
+              <div>
+                <strong class="mono">hopex/bpmn/P01_Instruction_Autorisations_AsIs.bpmn</strong>
+                <p>Processus d'instruction As-Is (3 couloirs, rupture manuelle ROKHAS). Ouvrir dans <code class="mono">demo.bpmn.io</code>, Camunda Modeler ou HOPEX BPA.</p>
+              </div>
+              <a class="action-link secondary" href="../hopex/bpmn/P01_Instruction_Autorisations_AsIs.bpmn" download>XML</a>
+            </li>
+            <li>
+              <div>
+                <strong class="mono">hopex/bpmn/P02_Note_Renseignement_ToBe.bpmn</strong>
+                <p>Processus cible Note de Renseignement (&lt;24h, signature Loi 43-20). Ouvrir dans <code class="mono">demo.bpmn.io</code>, Bizagi ou HOPEX BPA.</p>
+              </div>
+              <a class="action-link secondary" href="../hopex/bpmn/P02_Note_Renseignement_ToBe.bpmn" download>XML</a>
+            </li>
+            <li>
+              <div>
+                <strong class="mono">hopex/archimate/AUAH_Urbanisation_SI_ArchiMate31.xml</strong>
+                <p>Modèle ArchiMate 3.1 Open Exchange. Ouvrir dans <strong>Archi</strong> (File &gt; Import &gt; Open Exchange File) ou HOPEX EA/ITA.</p>
+              </div>
+              <a class="action-link secondary" href="../hopex/archimate/AUAH_Urbanisation_SI_ArchiMate31.xml" download>XML</a>
+            </li>
+            <li>
+              <div>
+                <strong class="mono">hopex/csv/01..05_*.csv</strong>
+                <p>5 tables UTF-8 BOM (séparateur <code class="mono">;</code>) : Applications TIME/6R, Flux, Capacités, Lots SDSI et KPIs. Import direct via HOPEX Import Wizard ou Excel.</p>
+              </div>
+              <a class="action-link secondary" href="../hopex/csv/01_applications_portfolio_TIME_6R.csv" download>CSV</a>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>ENSA Al Hoceima (TDIA3 — S5)</span>
+    <span>Module GUSI — Pr. Redouan ABAKOUY</span>
+    <span>Source canonique : <code class="mono">data/auah_gusi_data.json</code></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="models.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

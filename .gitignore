@@ -1,0 +1,31 @@
+# Ressources externes / cours / PDFs de référence (exclus du dépôt Git)
+BROME_Rapport diagnostique*.pdf
+Cours*.pdf
+Organigramme*.pdf
+Projet_GUSI*.pdf
+Rapport Cartographie*.pdf
+TD2*.pdf
+TD3*.pdf
+TD4*.pdf
+
+# Fichiers temporaires de compilation LaTeX
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+rapport/*.lof
+rapport/*.lot
+rapport/*.nav
+rapport/*.snm
+rapport/*.vrb
+rapport/*.fls
+rapport/*.fdb_latexmk
+rapport/main.pdf
+rapport/soutenance_L6.pdf
+
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/

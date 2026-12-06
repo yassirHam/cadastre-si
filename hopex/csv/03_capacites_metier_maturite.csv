@@ -1,0 +1,11 @@
+﻿Code;Capacite_Metier;Domaine;Proprietaire;Importance_1_5;Maturite_AsIs_1_5;Ecart;Priorite
+CAP-01;Planification urbaine (SDAU, PA, PDAR, PZ);Planification;DET / Div. Études;5;3;2;Haute
+CAP-02;Gestion foncière, cadastrale & topographique (BDU);Foncier & SIG;DET / Div. Foncier & Topo;5;2;3;Critique
+CAP-03;Instruction des autorisations (construire, lotir, morceler);Gestion Urbaine;DGUR / Div. Gestion Urbaine;5;2;3;Critique
+CAP-04;Délivrance des Notes de Renseignements (<48h);Gestion Urbaine;DET / Sce Topographie;5;3;2;Haute
+CAP-05;Suivi des grands projets & gestion des infractions (Loi 66-12);Gestion Urbaine;DGUR / Sce Contrôle;4;2;2;Haute
+CAP-06;Relation usagers, e-services & réclamations;Relation Usagers;Direction / DAAF;5;2;3;Critique
+CAP-07;Gestion juridique, réglementaire & contentieux;Juridique;DGUR / Div. Juridique;4;2;2;Haute
+CAP-08;Veille territoriale, BI & pilotage stratégique;Pilotage;Direction / Chargé Mission;4;1;3;Critique
+CAP-09;Fonctions support (RH, Budget, Marchés, GEC, Archives);Support;DAAF;3;2;1;Moderee
+CAP-10;Sécurité, conformité (09-08/05-20) & continuité SI;Socle SI;Service IT / RSSI;5;1;4;Critique

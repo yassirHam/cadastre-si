@@ -1,0 +1,13 @@
+﻿Code_Lot;Intitule;Vague;Periode;Cout_CAPEX_kMAD;Valeur_1_5;Risque_1_5;Dependances;Responsable
+L01;Conformité Loi 09-08 (CNDP) & PSSI / Audit Sécurité (Loi 05-20);V1;2027 (S1);220;5;2;Aucune;RSSI / Juridique
+L02;Messagerie souveraine, MFA & Annuaire IAM / SSO (Keycloak/AD);V1;2027 (S1);260;5;2;L01;Service IT
+L03;Quick Win : Moulinette DWG->SHP, Parc mobile (+15 portables) & Formation;V1;2027 (S2);240;4;1;Aucune;DAAF / Service IT
+L04;Migration Cloud Souverain DGSSI & PRA/Sauvegarde externalisée;V2;2027–2028;480;5;3;L01, L02;MATNUHPV / Service IT
+L05;Socle d'intégration (API Gateway / Bus ESB) & Connecteur ROKHAS / Chikaya;V2;2028 (S1);450;5;4;L02, L04;MATNUHPV / DGCT / IT
+L06;Référentiel Foncier & Parcellaire Unique (BDU PostGIS Vecteur + ANCFCC);V2;2028 (S1–S2);420;5;3;L04, L05;DET / Foncier & Topo
+L07;GED Normée, E-Parapheur (Loi 43-20) & Intégration GEC / Archives 10 ans;V2;2028 (S2);320;4;2;L02, L04;DAAF / DGUR
+L08;Refonte Portail E-Services (auah.ma) & E-Note 100% automatisée (<48h);V3;2029 (S1);340;5;2;L05, L06, L07;DGUR / DET
+L09;Déploiement SI Métier Mutualisé AU (Instruction, CAUA, Facturation) & Arrêt Shadow IT;V3;2029 (S1–S2);380;5;3;L05, L06, L07;DGUR / DET
+L10;Mutualisation ERP Support (Budget, Marchés, SIRH/Paie) & Décommissionnement legacy;V3;2029 (S2);260;4;2;L02, L04;DAAF
+L11;Entrepôt de Données, Veille Urbaine (Imagerie/SIG) & Tableaux de Bord BI;V4;2030 (S1);240;4;2;L06, L09;Direction / DET
+L12;Optimisation continue, Alimentation Vecteur TAAMIR & Certification ISO 27001 ciblée;V4;2030 (S2);180;4;2;L01, L04, L11;RSSI / Direction

@@ -1,0 +1,13 @@
+﻿Code_Flux;Source_Code;Source_HOPEX;Cible_Code;Cible_HOPEX;Objet_Echange;Mode_Actuel;Frequence;Anomalie_Regle_Violee;Mode_Cible_ToBe
+F01;APP-01;URB_Instruction_Rokhas;APP-06;URB_Suivi_Interne;Dossiers d'instruction & avis;MANUEL;Quotidien;Ressaisie manuelle complète + impression/paraphe (R3, R2);API REST / Bus ESB (JSON/GeoJSON)
+F02;APP-01;URB_Instruction_Rokhas;APP-02;SIG_BDU_ArcGIS;Localisation / emprise projets autorisés;MANUEL;Hebdomadaire;Pas d'historique parcellaire ni sync SIG (R2, R3);API REST / Bus ESB (JSON/GeoJSON)
+F03;APP-03;SIG_DAO_AutoCAD;APP-02;SIG_BDU_ArcGIS;Plans topo & PA (DWG -> SHP);FICHIER;Mensuel;Conversion manuelle, perte de précision topologique (R3);API REST / Bus ESB (JSON/GeoJSON)
+F04;APP-02;SIG_BDU_ArcGIS;APP-05;URB_NoteRens_ENote;Couches PA / Zonage pour NR;SEMI-AUTO;Mensuel;Synchronisation différée, risque de données non à jour (R2);API REST / Bus ESB (JSON/GeoJSON)
+F05;APP-04;EXG_Portail_AUAH;APP-05;URB_NoteRens_ENote;Demandes de Note de Renseignement;AUTO;Temps réel;Conforme partiellement (pas de SSO unifié R4);API REST / Bus ESB (JSON/GeoJSON)
+F06;APP-04;EXG_Portail_AUAH;APP-06;URB_Suivi_Interne;Paiements CB & pré-instructions;FICHIER;Quotidien;Rapprochement comptable semi-manuel (R3);API REST / Bus ESB (JSON/GeoJSON)
+F07;APP-02;SIG_BDU_ArcGIS;APP-07;EXG_Geoportail_Taamir;Plans d'Aménagement homologués;FICHIER;Ponctuel;Envoi Raster uniquement, perte d'attributs vecteurs (R3);API REST / Bus ESB (JSON/GeoJSON)
+F08;APP-08;EXG_Reclamation_Chikaya;APP-14;URB_Shadow_Bureautique;Réclamations citoyennes;MANUEL;Quotidien;Retranscription sur registre physique papier (R3, R2);API REST / Bus ESB (JSON/GeoJSON)
+F09;APP-06;URB_Suivi_Interne;APP-11;SUP_Finance_Compta;États de facturation / redevances;MANUEL;Mensuel;Double saisie facturation -> comptabilité (R3);API REST / Bus ESB (JSON/GeoJSON)
+F10;APP-06;URB_Suivi_Interne;APP-14;URB_Shadow_Bureautique;Indicateurs et statistiques tutelle;MANUEL;Trimestriel;Consolidation Excel manuelle sujette aux erreurs (R2, R3);API REST / Bus ESB (JSON/GeoJSON)
+F11;APP-09;SUP_Courrier_GEC;APP-10;SUP_Archives_GED;Courriers & autorisations à archiver;MANUEL;Quotidien;Archivage non normé, pas de lien dossier/parcelle (R2);API REST / Bus ESB (JSON/GeoJSON)
+F12;APP-12;SUP_RH_Paie;APP-11;SUP_Finance_Compta;Écritures de paie (50 agents);FICHIER;Mensuel;Import fichier plat non tracé (R3);API REST / Bus ESB (JSON/GeoJSON)
