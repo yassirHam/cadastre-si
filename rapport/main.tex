@@ -44,23 +44,30 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
-% --- Tableaux pure booktabs (zéro fond coloré, zéro rayures) ---
+% --- Tableaux pure booktabs (zéro fond coloré, zéro rayures, alignement gauche sans espaces étirés) ---
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{ragged2e}
+\renewcommand{\tabularxcolumn}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \usepackage{enumitem}
 \usepackage{float}
 \usepackage{caption}
 \captionsetup{font={small}, labelfont={bf}, labelsep=period}
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.20}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 % --- En-têtes & Pieds de page sobres ---
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\itshape\color{acadmuted}Urbanisation du SI et Schéma Directeur (Cas AUAH)}
+\fancyhead[L]{\footnotesize\itshape\color{acadmuted}Urbanisation du SI et Schéma Directeur, Agence Urbaine d'Al Hoceima}
 \fancyhead[R]{\footnotesize\scshape\color{acadmuted}ENSAH, Filière TDIA3}
 \fancyfoot[L]{\footnotesize\color{acadmuted}Gouvernance et Urbanisation des Systèmes d'Information}
 \fancyfoot[R]{\footnotesize\thepage}
@@ -82,9 +89,9 @@
   {\normalfont}
   {\filleft\footnotesize\scshape\MakeUppercase{\chaptertitlename}\ \thechapter}
   {4pt}
-  {\LARGE\bfseries}
+  {\raggedright\LARGE\bfseries}
   [\vspace{5pt}\hrule height 0.7pt]
-\titlespacing*{\chapter}{0pt}{-16pt}{18pt}
+\titlespacing*{\chapter}{0pt}{-22pt}{14pt}
 
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.7em}{}
 \titlespacing*{\section}{0pt}{14pt}{5pt}
@@ -181,10 +188,10 @@
 \vspace{4pt}
 
 \noindent\textbf{Résumé.} \small
-Ce rapport prolonge la cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) par une démarche complète d'urbanisation, de conception d'architecture cible et de Schéma Directeur (SDSI 2027--2030). En croisant le diagnostic national BROME (2024, 29 Agences Urbaines) et l'organigramme réglementaire (Décret n° 2-03-221), l'étude évalue un portefeuille de 14 applications (1 460 kMAD/an), formalise les ruptures d'alignement (modèle d'Henderson et Venkatraman, matrice TIME, complexité des liaisons point-à-point), définit un Plan d'Occupation des Sols (POS) en six zones hébergé sur Cloud souverain DGSSI, puis compare trois scénarios pondérés. Le scénario hybride mutualisé est retenu (12 lots sur 4 vagues, CAPEX de 3 790 kMAD, ROI à 5 ans de +20,8\%, délai de retour de 4,3 ans). Un dispositif de gouvernance conforme à la norme ISO/IEC 38500 et un jeu de modèles importables sous MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, CSV) complètent le dossier.
+Ce rapport prolonge la cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) par une démarche d'urbanisation, d'architecture cible et de Schéma Directeur 2027--2030. En croisant le diagnostic national BROME de 2024 portant sur 29 Agences Urbaines et l'organigramme issu du Décret n° 2-03-221, l'étude évalue un portefeuille de 14 applications représentant 1 460 kMAD par an. Elle formalise les ruptures d'alignement selon Henderson et Venkatraman, classe le portefeuille dans la matrice TIME, définit un Plan d'Occupation des Sols en six zones hébergé sur Cloud souverain DGSSI, puis compare trois scénarios pondérés. Le scénario hybride mutualisé est retenu : 12 lots sur 4 vagues, 3 790 kMAD d'investissement, un retour sur investissement de +20,8\% à cinq ans et un délai de retour de 4,3 ans. Une gouvernance conforme à la norme ISO/IEC 38500 et un jeu de modèles MEGA HOPEX complètent le dossier.
 
 \vspace{4pt}
-\noindent\textbf{Mots-clés :} \textit{Urbanisation SI, Schéma Directeur (SDSI), Agences Urbaines, AUAH, TOGAF, Matrice TIME, Stratégie 6R, MEGA HOPEX, ArchiMate 3.1, BPMN 2.0, Lois 09-08 et 05-20.}
+\noindent\textbf{Mots-clés :} \textit{Urbanisation SI, Schéma Directeur, Agences Urbaines, AUAH, TOGAF, Matrice TIME, Stratégie 6R, MEGA HOPEX, ArchiMate 3.1, BPMN 2.0, Lois 09-08 et 05-20.}
 
 \vspace{2pt}
 \noindent\rule{\textwidth}{0.5pt}
@@ -219,30 +226,33 @@ Ce rapport prolonge la cartographie du Système d'Information de l'Agence Urbain
 % AVANT-PROPOS & ARCHITECTURE DOCUMENTAIRE
 % ====================================================================
 \pagenumbering{roman}
+{\setlength{\parskip}{3.5pt}
 \chapter*{Avant-propos et lecture du dossier}
 \addcontentsline{toc}{chapter}{Avant-propos et lecture du dossier}
+\vspace{-8pt}
 
-Les Agences Urbaines marocaines assurent deux missions publiques complémentaires : la planification territoriale (Schémas Directeurs d'Aménagement Urbain, Plans d'Aménagement, Plans de Développement des Agglomérations Rurales) et le contrôle technique et juridique de l'acte de bâtir. Avec la généralisation de la dématérialisation (Loi 55-19), les obligations de cybersécurité (Loi 05-20) et la protection des données personnelles (Loi 09-08), le Système d'Information (SI) conditionne directement la continuité et la qualité de ces missions.
+Les Agences Urbaines marocaines assurent deux missions publiques complémentaires : la planification territoriale, couvrant les SDAU, Plans d'Aménagement et Plans de Développement des Agglomérations Rurales, ainsi que le contrôle technique et juridique de l'acte de bâtir. Avec la généralisation de la dématérialisation portée par la loi 55-19, les exigences de cybersécurité de la loi 05-20 et la protection des données personnelles encadrée par la loi 09-08, le Système d'Information conditionne directement la continuité de ces missions.
 
-Ce dossier fait suite au projet de cartographie du SI de l'Agence Urbaine d'Al Hoceima (AUAH) mené précédemment. À partir de cet état descriptif, la démarche d'urbanisation et de Schéma Directeur (SDSI) vise à diagnostiquer les dysfonctionnements structurels, concevoir une architecture cible modulaire, comparer plusieurs trajectoires d'investissement et mettre en place un dispositif de gouvernance pérenne.
+Ce dossier fait suite au projet de cartographie du SI de l'Agence Urbaine d'Al Hoceima. À partir de cet état descriptif, la démarche d'urbanisation et de Schéma Directeur vise à diagnostiquer les dysfonctionnements structurels, concevoir une architecture cible modulaire, arbitrer entre plusieurs trajectoires d'investissement et installer une gouvernance pérenne.
 
-L'étude couvre deux niveaux complémentaires :
-\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Niveau 1 (socle commun des 29 Agences Urbaines sous tutelle MATNUHPV)} : exploitation des données du rapport diagnostique BROME (version 6.1, avril 2024), recensement des 14 processus métiers normalisés, analyse des interfaces nationales (\texttt{rokhas.ma}, \texttt{taamir.gov.ma}, \texttt{chikaya.ma}, ANCFCC) et comparaison des modèles d'organisation mutualisé, local et hybride.
-  \item \textbf{Niveau 2 (cas d'étude de l'Agence Urbaine d'Al Hoceima)} : étude de l'organisation issue du Décret n° 2-03-221 (50 collaborateurs, budget moyen de 40,44 MDH, taux de couverture financière de 3\%, contrainte sismique documentée par la CAUA), évaluation de 14 applications (1 460 kMAD/an en fonctionnement), modélisation en cinq vues, matrice TIME, stratégie 6R, planification en 12 lots sur quatre vagues (2027--2030, CAPEX de 3 790 kMAD) et gouvernance cible.
+L'étude articule deux niveaux complémentaires :
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=1pt]
+  \item \textbf{Niveau 1, socle commun des 29 Agences Urbaines sous tutelle MATNUHPV} : exploitation du diagnostic BROME d'avril 2024, recensement des 14 processus métiers normalisés, analyse des interfaces nationales \texttt{rokhas.ma}, \texttt{taamir.gov.ma}, \texttt{chikaya.ma} et ANCFCC, et arbitrage entre organisation mutualisée, locale ou hybride.
+  \item \textbf{Niveau 2, étude de cas de l'Agence Urbaine d'Al Hoceima} : analyse de la structure issue du Décret n° 2-03-221 comptant 50 collaborateurs pour un budget moyen de 40,44 MDH et un taux de couverture financière de 3\%, prise en compte du risque sismique de la CAUA, évaluation de 14 applications pour 1 460 kMAD par an, modélisation en cinq vues, matrice TIME, stratégie 6R, planification en 12 lots sur 2027--2030 pour 3 790 kMAD et gouvernance cible.
 \end{itemize}
 
 \begin{execbox}{Structure du rapport et correspondance avec les livrables}
-\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
-  \item \textbf{Chapitre 1 (Livrable L1, Volet A)} : fiche de cadrage, contexte réglementaire, objectifs SMART, parties prenantes, gouvernance projet, calendrier sur 12 semaines et registre des risques.
-  \item \textbf{Chapitre 2 (Livrable L2, Volet B)} : état des lieux (As-Is) en cinq vues, fiches détaillées de processus, diagrammes BPMN 2.0, inventaire applicatif, données/MCD, infrastructure et flux.
-  \item \textbf{Chapitre 3 (Livrable L2, Volet C)} : diagnostic selon les six défis SI, complexité d'intégration, modèle d'alignement d'Henderson et Venkatraman, matrice TIME et maturité.
-  \item \textbf{Chapitre 4 (Livrable L3, Volet D)} : architecture cible (To-Be), dix principes TOGAF, règles d'urbanisme, conventions de nommage, Plan d'Occupation des Sols (POS) en six zones, étude des six briques structurantes et comparaison pondérée de trois scénarios.
-  \item \textbf{Chapitre 5 (Livrable L4, Volet E)} : Schéma Directeur (SDSI 2027--2030), analyse des écarts, stratégie 6R, fiches des 12 lots, dossier économique (TCO, ROI, VAN, coût de l'inaction), modèle hybride réseau et conformité réglementaire.
-  \item \textbf{Chapitre 6 (Livrable L4, Volet F)} : gouvernance cible (quatre instances, six rôles, matrice RACI, « permis de construire » en trois jalons, dérogations, conduite du changement et tableau de bord).
-  \item \textbf{Chapitre 7 (Livrable L5 et Annexes)} : kit d'importation MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, cinq fichiers CSV), registre consolidé des hypothèses à valider et sources documentaires.
+\begin{itemize}[leftmargin=1.4em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{Chapitre 1, Livrable L1} : fiche de cadrage, contexte réglementaire, objectifs SMART, parties prenantes, gouvernance projet, calendrier sur 12 semaines et registre des risques.
+  \item \textbf{Chapitre 2, Livrable L2, Volet B} : état des lieux en cinq vues, fiches de processus, diagrammes BPMN 2.0, inventaire applicatif, données et MCD, infrastructure et flux.
+  \item \textbf{Chapitre 3, Livrable L2, Volet C} : diagnostic selon les six défis SI, complexité d'intégration, modèle d'Henderson et Venkatraman, matrice TIME et maturité.
+  \item \textbf{Chapitre 4, Livrable L3} : architecture cible, dix principes TOGAF, règles d'urbanisme, conventions de nommage, Plan d'Occupation des Sols en six zones, six briques structurantes et arbitrage pondéré de trois scénarios.
+  \item \textbf{Chapitre 5, Livrable L4, Volet E} : Schéma Directeur 2027--2030, analyse des écarts, stratégie 6R, douze lots, dossier économique, modèle hybride réseau et conformité réglementaire.
+  \item \textbf{Chapitre 6, Livrable L4, Volet F} : gouvernance cible en quatre instances, six rôles, matrice RACI, permis de construire en trois jalons, dérogations, conduite du changement et tableau de bord.
+  \item \textbf{Chapitre 7, Livrable L5 et Annexes} : kit d'importation MEGA HOPEX en BPMN 2.0, ArchiMate 3.1 et CSV, registre consolidé des hypothèses et sources documentaires.
 \end{itemize}
 \end{execbox}
+}
 
 \clearpage
 \tableofcontents

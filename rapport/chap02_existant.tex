@@ -1,6 +1,6 @@
-\chapter{État des Lieux de l'Existant : As-Is (Livrable L2, Volet B)}
+\chapter{État des Lieux de l'Existant}
 
-Ce chapitre établit la photographie de référence du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) selon les \keyterm{cinq vues fondamentales de l'urbanisation} : organisationnelle, métier/processus, applicative, données et technique/flux. Il prolonge et consolide la cartographie réalisée précédemment en réconciliant strictement les constats du rapport national BROME (2024), l'organigramme officiel (Décret n° 2-03-221) et les travaux de modélisation antérieurs.
+Ce chapitre correspond au volet B du livrable L2. Il établit la photographie de référence du Système d'Information de l'Agence Urbaine d'Al Hoceima selon les \keyterm{cinq vues fondamentales de l'urbanisation} : organisationnelle, métier et processus, applicative, données et technique. Il prolonge et consolide la cartographie antérieure en réconciliant les constats du diagnostic national BROME de 2024, l'organigramme du Décret n° 2-03-221 et les travaux de modélisation existants.
 
 \section{Vue Organisationnelle : structure de l'AUAH}
 
@@ -224,15 +224,15 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
   \item \textbf{Enjeu SI} : rupture totale entre \texttt{chikaya.ma} et la GEC interne, favorisant le \textit{Shadow IT} (registres parallèles) et empêchant le suivi consolidé de la satisfaction usagers (score Expérience Client : 44/100).
 \end{itemize}
 
-\section{Vue Applicative : inventaire consolidé As-Is (14 applications)}
+\section{Vue applicative : inventaire consolidé de 14 applications}
 
-Le portefeuille consolidé de l'AUAH recense \textbf{14 applications et ensembles applicatifs} représentant un coût annuel estimé de fonctionnement (\textit{Run}) de \textbf{1 460 kMAD/an} (hors plateformes nationales mises à disposition gratuitement par l'État). Chaque application porte son code canonique et sa dénomination normalisée \textbf{MEGA HOPEX} (\texttt{[Domaine]\_[Fonction]\_[Nom]}).
+Le portefeuille consolidé de l'AUAH recense \textbf{14 applications et ensembles applicatifs} représentant un coût annuel estimé de fonctionnement de \textbf{1 460 kMAD par an}, hors plateformes nationales mises à disposition gratuitement par l'État. Chaque application porte son code canonique et sa dénomination normalisée \textbf{MEGA HOPEX}.
 
 {\footnotesize
-\begin{longtable}{l p{3.6cm} p{1.8cm} p{1.8cm} c c c}
-\caption{Inventaire du portefeuille applicatif As-Is de l'AUAH (importé dans MEGA HOPEX)}\\
+\begin{longtable}{l L{3.6cm} L{1.8cm} L{1.8cm} c c c}
+\caption{Inventaire du portefeuille applicatif existant de l'AUAH}\\
 \toprule
-\thead{Code} & \thead{Application (Nom HOPEX)} & \thead{Famille} & \thead{Hébergement} & \thead{Crit.} & \thead{kMAD} & \thead{Preuve} \\
+\thead{Code} & \thead{Application et nom HOPEX} & \thead{Famille} & \thead{Hébergement} & \thead{Crit.} & \thead{kMAD} & \thead{Preuve} \\
 \midrule
 \endfirsthead
 \toprule
@@ -276,34 +276,34 @@ La \keyterm{Banque de Données Urbaines (BDU)} constitue le patrimoine informati
 
 L'audit révèle quatre anomalies majeures de gouvernance des données : \textbf{absence d'identifiant parcellaire maître unique} entre instruction, SIG et facturation ; \textbf{duplication systématique} des dossiers entre ROKHAS et \texttt{APP-06} ; \textbf{volatilité des archives ROKHAS} (6 mois) ; et \textbf{absence de registre des traitements CNDP} (Loi 09-08) pour les données personnelles des pétitionnaires et usagers.
 
-\section{Vue Technique et Matrice des Flux (As-Is)}
+\section{Vue technique et matrice des flux}
 
 \subsection{Infrastructure matérielle et hébergement local}
-Selon le diagnostic BROME (2024), l'AUAH dispose d'un parc composé de \textbf{46 ordinateurs fixes, 7 ordinateurs portables (soit 14\% de taux de mobilité), 21 imprimantes, 6 scanners et 2 traceurs grand format} pour 50 collaborateurs. Comme dans l'ensemble des 29 Agences Urbaines (100\% du réseau), l'hébergement des serveurs critiques (\texttt{APP-02}, \texttt{APP-05}, \texttt{APP-06}, \texttt{APP-09} à \texttt{APP-12}) demeure local dans une salle serveur non normée (sans redondance électrique/climatique conforme ni PRA distant). Compte tenu de l'\warnterm{exposition sismique de la province d'Al Hoceima}, cette concentration locale expose l'agence à une indisponibilité prolongée (RTO estimé $>$ 48h) et à une perte d'archives foncières.
+Selon le diagnostic BROME de 2024, l'AUAH dispose d'un parc composé de \textbf{46 ordinateurs fixes, 7 ordinateurs portables, soit 14\% de taux de mobilité, 21 imprimantes, 6 scanners et 2 traceurs grand format} pour 50 collaborateurs. Comme dans l'ensemble des 29 Agences Urbaines, l'hébergement des serveurs critiques \texttt{APP-02}, \texttt{APP-05}, \texttt{APP-06} et \texttt{APP-09} à \texttt{APP-12} demeure local dans une salle serveur non normée, sans redondance électrique ou climatique conforme ni PRA distant. Compte tenu de l'\warnterm{exposition sismique de la province d'Al Hoceima}, cette concentration locale expose l'agence à une indisponibilité prolongée dépassant 48 heures et à une perte d'archives foncières.
 
-\subsection{Cartographie détaillée des 12 flux inter-applicatifs As-Is}
-L'inventaire des échanges recense \textbf{12 flux inter-applicatifs majeurs} (\texttt{F01} à \texttt{F12}) : \textbf{6 sont purement manuels (50\%)}, \textbf{4 transitent par transfert de fichiers plats (33\%)}, \textbf{1 est semi-automatique (8\%)} et \textbf{1 seul est réellement automatique (8\%)}. Au total, \warnterm{83\% des échanges reposent sur des ressaisies ou des transferts de fichiers non supervisés}.
+\subsection{Cartographie détaillée des 12 flux inter-applicatifs}
+L'inventaire des échanges recense \textbf{12 flux inter-applicatifs majeurs}, de \texttt{F01} à \texttt{F12} : \textbf{6 sont purement manuels}, soit 50\%, \textbf{4 transitent par fichiers plats}, soit 33\%, \textbf{1 est semi-automatique} et \textbf{1 seul est réellement automatique}. Au total, \warnterm{83\% des échanges reposent sur des ressaisies ou des transferts de fichiers non supervisés}.
 
 \begin{table}[H]
 \centering
-\caption{Matrice détaillée des 12 flux inter-applicatifs As-Is et anomalies constatées}
+\caption{Matrice détaillée des 12 flux inter-applicatifs existants et anomalies constatées}
 \scriptsize
-\begin{tabularx}{\textwidth}{l l l p{3.1cm} c X}
+\begin{tabularx}{\textwidth}{l l l L{3.1cm} c X}
 \toprule
-\thead{Flux} & \thead{Source} & \thead{Cible} & \thead{Objet échangé} & \thead{Mode} & \thead{Anomalie / Règle violée} \\
+\thead{Flux} & \thead{Source} & \thead{Cible} & \thead{Objet échangé} & \thead{Mode} & \thead{Anomalie et règle violée} \\
 \midrule
-\textbf{F01} & APP-01 & APP-06 & Dossiers d'instruction & \badge{crimson}{Manuel} & Double saisie quotidienne ; zéro API ROKHAS \\
-\textbf{F02} & APP-01 & APP-02 & Emprises projets SIG & \badge{crimson}{Manuel} & Aucune liaison géographique ROKHAS $\leftrightarrow$ ArcGIS \\
-\textbf{F03} & APP-03 & APP-02 & Plans DWG $\to$ BDU & \badge{amberc}{Fichier} & Conversion manuelle risquée (erreurs topologiques) \\
-\textbf{F04} & APP-02 & APP-05 & Zonage PA / CAUA & \badge{amberc}{Fichier} & Synchronisation périodique non temps réel \\
-\textbf{F05} & APP-04 & APP-05 & Demandes E-Note & \badge{tealc}{Auto} & Seul flux automatisé mais sans paiement intégré complet \\
+\textbf{F01} & APP-01 & APP-06 & Dossiers d'instruction & \badge{crimson}{Manuel} & Double saisie quotidienne ; aucune API ROKHAS \\
+\textbf{F02} & APP-01 & APP-02 & Emprises projets SIG & \badge{crimson}{Manuel} & Aucune liaison géographique entre ROKHAS et ArcGIS \\
+\textbf{F03} & APP-03 & APP-02 & Plans DWG vers BDU & \badge{amberc}{Fichier} & Conversion manuelle exposée aux erreurs topologiques \\
+\textbf{F04} & APP-02 & APP-05 & Zonage PA et CAUA & \badge{amberc}{Fichier} & Synchronisation périodique non temps réel \\
+\textbf{F05} & APP-04 & APP-05 & Demandes E-Note & \badge{tealc}{Auto} & Seul flux automatisé, mais paiement en ligne incomplet \\
 \textbf{F06} & APP-04 & APP-06 & E-services usagers & \badge{amberc}{Semi-au.} & Couplage partiel ; traitement final manuel \\
-\textbf{F07} & APP-02 & APP-07 & Plans PA vers TAAMIR & \badge{amberc}{Fichier} & Publication dégradée en format Raster sans cadastre \\
-\textbf{F08} & APP-08 & APP-14 & Réclamations Chikaya & \badge{crimson}{Manuel} & Recopie manuelle sur registre papier / Excel \\
-\textbf{F09} & APP-06 & APP-11 & Ordres de recette & \badge{crimson}{Manuel} & Rupture facturation/compta ; défavorables non facturés \\
-\textbf{F10} & APP-06 & APP-14 & Statistiques activité & \badge{crimson}{Manuel} & Consolidations Excel manuelles (absence de BI) \\
-\textbf{F11} & APP-09 & APP-10 & Courriers vers archives & \badge{crimson}{Manuel} & Classement manuel sans valeur probante 10 ans \\
-\textbf{F12} & APP-12 & APP-11 & États de paie / budget & \badge{amberc}{Fichier} & Transfert fichier plat sans contrôle d'intégrité \\
+\textbf{F07} & APP-02 & APP-07 & Plans PA vers TAAMIR & \badge{amberc}{Fichier} & Publication dégradée en format image sans cadastre \\
+\textbf{F08} & APP-08 & APP-14 & Réclamations Chikaya & \badge{crimson}{Manuel} & Recopie manuelle sur registre papier ou Excel \\
+\textbf{F09} & APP-06 & APP-11 & Ordres de recette & \badge{crimson}{Manuel} & Rupture facturation et comptabilité ; défavorables non facturés \\
+\textbf{F10} & APP-06 & APP-14 & Statistiques d'activité & \badge{crimson}{Manuel} & Consolidations Excel manuelles faute de BI \\
+\textbf{F11} & APP-09 & APP-10 & Courriers vers archives & \badge{crimson}{Manuel} & Classement manuel sans valeur probante sur dix ans \\
+\textbf{F12} & APP-12 & APP-11 & États de paie et budget & \badge{amberc}{Fichier} & Transfert de fichier plat sans contrôle d'intégrité \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -362,16 +362,16 @@ Afin d'éviter toute confusion entre faits établis et extrapolations issues de 
 
 \begin{table}[H]
 \centering
-\caption{Hypothèses explicites de l'état des lieux As-Is (à valider par audit terrain)}
+\caption{Hypothèses explicites de l'état des lieux à valider par audit terrain}
 \scriptsize
-\begin{tabularx}{\textwidth}{l X X p{2.3cm}}
+\begin{tabularx}{\textwidth}{l X X L{2.4cm}}
 \toprule
 \thead{ID} & \thead{Hypothèse formulée} & \thead{Justification factuelle} & \thead{Action} \\
 \midrule
-\textbf{H-02} & Les briques ESB, WSO2, Keycloak, Zabbix, Pentaho et Odoo mentionnées dans le rapport étudiant 2025 ne sont pas en production complète à l'AUAH. & Contradiction manifeste avec le score Technologie BROME (43/100), l'absence de salle normée et l'absence d'API ROKHAS. & Audit technique sur site \\
-\textbf{H-05} & Le SI métier interne (\texttt{APP-06}) repose sur des modules hétérogènes locaux dont le coût Run annuel est estimé à 260 kMAD. & BROME confirme l'existence de 9/10 modules mais sans détail d'éditeur ni ventilation financière par brique. & Inventaire licences DAAF \\
-\textbf{H-06} & L'archivage électronique (\texttt{APP-10}) repose sur des partages réseau locaux sans SAE à valeur probante. & Seules 30\% des AU disposent d'une politique d'archivage documentée (BROME p. 33). & Audit DAAF / Doc. \\
-\textbf{H-07} & La gestion budgétaire/marchés (\texttt{APP-11}) et la paie (\texttt{APP-12}) opèrent en silos locaux sans interface comptable automatique. & Non-harmonisation facturation et recouvrement confirmée par BROME (p. 182). & Entretien DAAF \\
+\textbf{H-02} & Les briques ESB, WSO2, Keycloak, Zabbix, Pentaho et Odoo citées dans le rapport étudiant de 2025 ne sont pas en production complète à l'AUAH. & Contradiction avec le score Technologie BROME de 43/100, l'absence de salle normée et l'absence d'API ROKHAS. & Audit technique sur site \\
+\textbf{H-05} & Le SI métier interne \texttt{APP-06} repose sur des modules hétérogènes locaux dont le coût annuel est estimé à 260 kMAD. & BROME confirme l'existence de neuf modules sur dix sans détail d'éditeur ni ventilation par brique. & Inventaire licences DAAF \\
+\textbf{H-06} & L'archivage électronique \texttt{APP-10} repose sur des partages réseau locaux sans système d'archivage probant. & Seules 30\% des agences disposent d'une politique d'archivage documentée selon BROME. & Audit DAAF et documentation \\
+\textbf{H-07} & La gestion budgétaire \texttt{APP-11} et la paie \texttt{APP-12} opèrent en silos locaux sans interface comptable automatique. & Non-harmonisation de la facturation et du recouvrement confirmée par BROME. & Entretien DAAF \\
 \bottomrule
 \end{tabularx}
 \end{table}

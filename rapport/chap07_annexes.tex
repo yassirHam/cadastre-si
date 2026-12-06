@@ -1,21 +1,21 @@
-\chapter{Annexes : Référentiel MEGA HOPEX, Hypothèses et Sources}
+\chapter{Référentiel MEGA HOPEX et Annexes}
 
-\section{Annexe A, Guide d'importation et de visualisation du kit MEGA HOPEX (Livrable L5)}
+\section{Annexe A : Guide d'importation du kit MEGA HOPEX}
 
-Afin de rendre la démarche immédiatement exploitable dans \textbf{MEGA HOPEX} ainsi que dans des outils standards ouverts, l'ensemble des modèles est généré automatiquement à partir de la source canonique \texttt{data/auah\_gusi\_data.json} dans le répertoire \texttt{hopex/} :
+Ce référentiel constitue le livrable L5. Afin de rendre la démarche immédiatement exploitable dans \textbf{MEGA HOPEX} ainsi que dans des outils standards ouverts, l'ensemble des modèles est généré automatiquement à partir de la source canonique \texttt{data/auah\_gusi\_data.json} dans le répertoire \texttt{hopex/} :
 
 \begin{table}[H]
 \centering
 \caption{Inventaire du kit de modélisation MEGA HOPEX et outils de visualisation}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{3.4cm} p{3.6cm} X}
+\begin{tabularx}{\textwidth}{L{3.5cm} L{3.6cm} X}
 \toprule
-\thead{Fichier livré (\texttt{hopex/})} & \thead{Import MEGA HOPEX} & \thead{Visualisation immédiate hors HOPEX} \\
+\thead{Fichier livré} & \thead{Import MEGA HOPEX} & \thead{Visualisation hors HOPEX} \\
 \midrule
-{\tiny\texttt{bpmn/P01\_Instruction\_}}\\ {\tiny\texttt{Autorisations\_AsIs.bpmn}} & \textit{HOPEX BPA} $\to$ \textit{Import BPMN 2.0 XML} (avec coordonnées graphiques DI) & \texttt{demo.bpmn.io} (glisser-déposer), Camunda Modeler, Bizagi Modeler, ou onglet \textbf{Modèles} du portail web \texttt{web/index.html}. \\
-{\tiny\texttt{bpmn/P02\_Note\_}}\\ {\tiny\texttt{Renseignement\_ToBe.bpmn}} & \textit{HOPEX BPA} $\to$ \textit{Import BPMN 2.0 XML} (avec coordonnées graphiques DI) & \texttt{demo.bpmn.io}, Camunda Modeler, Bizagi Modeler, ou onglet \textbf{Modèles} du portail web \texttt{web/index.html}. \\
-\texttt{archimate/}\\ \texttt{AUAH\_Urbanisation\_}\\ \texttt{SI\_ArchiMate31.xml} & \textit{HOPEX EA / ITA} $\to$ \textit{Import ArchiMate 3.1 Open Exchange} & \textbf{Archi} (gratuit, \textit{File $\to$ Import $\to$ Model From Open Exchange File}), ou onglet \textbf{Modèles} du portail web. \\
-\texttt{csv/01\_applications\_...}\\ \texttt{à 05\_indicateurs\_...csv} & \textit{HOPEX Excel / CSV Import Wizard} (UTF-8 BOM, séparateur \texttt{;}) & Microsoft Excel, LibreOffice Calc, ou importation directe dans les tables de référentiel HOPEX ITBM/ITA. \\
+{\tiny\texttt{bpmn/P01\_Instruction\_}}\\ {\tiny\texttt{Autorisations\_AsIs.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML avec coordonnées graphiques DI & \texttt{demo.bpmn.io}, Camunda Modeler, Bizagi Modeler ou onglet \textbf{Modèles} de \texttt{web/index.html}. \\
+{\tiny\texttt{bpmn/P02\_Note\_}}\\ {\tiny\texttt{Renseignement\_ToBe.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML avec coordonnées graphiques DI & \texttt{demo.bpmn.io}, Camunda Modeler, Bizagi Modeler ou onglet \textbf{Modèles} de \texttt{web/index.html}. \\
+\texttt{archimate/}\\ \texttt{AUAH\_Urbanisation\_}\\ \texttt{SI\_ArchiMate31.xml} & \textit{HOPEX EA / ITA}, import ArchiMate 3.1 Open Exchange & \textbf{Archi} via le menu \textit{File $\to$ Import $\to$ Model From Open Exchange File}, ou onglet \textbf{Modèles} du portail web. \\
+\texttt{csv/01\_applications\_...}\\ \texttt{à 05\_indicateurs\_...csv} & \textit{HOPEX Excel / CSV Import Wizard}, encodage UTF-8 BOM, séparateur \texttt{;} & Microsoft Excel, LibreOffice Calc ou importation directe dans les tables HOPEX ITBM et ITA. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -30,27 +30,27 @@ Afin de rendre la démarche immédiatement exploitable dans \textbf{MEGA HOPEX} 
 \end{enumerate}
 \end{methodbox}
 
-\section{Annexe B, Registre consolidé des hypothèses à valider}
+\section{Annexe B : Registre consolidé des hypothèses à valider}
 
 \begin{table}[H]
 \centering
 \caption{Liste complète des hypothèses structurantes et techniques du dossier}
 \scriptsize
-\begin{tabularx}{\textwidth}{l X X p{2.4cm}}
+\begin{tabularx}{\textwidth}{l X X L{2.4cm}}
 \toprule
 \thead{ID} & \thead{Hypothèse} & \thead{Justification} & \thead{Validation} \\
 \midrule
-\textbf{H-01} & Les indicateurs BROME 2024 (50 agents, 40,44 MDH, maturité 49/100) représentent la base de départ 2026. & Source officielle MATNUHPV la plus récente (données déclaratives). & Direction AUAH \\
-\textbf{H-02} & Les composants avancés du rapport étudiant 2025 (ESB, WSO2, Keycloak, Zabbix, Pentaho, Odoo) ne sont pas en production complète. & Incompatibilité avec le score Technologie (43/100) et l'absence de salle normée. & Audit IT sur site \\
-\textbf{H-03} & Cofinancement MATNUHPV / mutualisation pour l'enveloppe CAPEX de 3 790 kMAD. & Autonomie financière AUAH limitée à 3\%. & MATNUHPV / DAAF \\
-\textbf{H-04} & Conventions API interministérielles obtenues avec DGCT (ROKHAS) et ANCFCC (Cadastre). & Prérequis à la suppression des ressaisies et au référentiel parcellaire. & MATNUHPV / DGCT \\
-\textbf{H-05} & Coût Run annuel estimé des 14 applications locales : 1 460 kMAD/an (dérive +5\%/an en inaction). & Ventilation réaliste basée sur le budget de fonctionnement (20,66 MDH). & Contrôle gestion \\
-\textbf{H-06--08} & Détail des progiciels locaux Archives, Compta/Marchés et Paie à confirmer par inventaire licences. & Non publics dans les documents sources disponibles. & DAAF / Service IT \\
+\textbf{H-01} & Les indicateurs BROME 2024 de 50 agents, 40,44 MDH et maturité 49/100 servent de base 2026. & Source officielle MATNUHPV la plus récente, fondée sur des données déclaratives. & Direction AUAH \\
+\textbf{H-02} & Les briques ESB, WSO2, Keycloak, Zabbix, Pentaho et Odoo du rapport étudiant 2025 ne sont pas en production complète. & Incompatibilité avec le score Technologie de 43/100 et l'absence de salle normée. & Audit IT sur site \\
+\textbf{H-03} & Cofinancement MATNUHPV et mutualisation pour l'enveloppe CAPEX de 3 790 kMAD. & Autonomie financière de l'AUAH limitée à 3\%. & MATNUHPV et DAAF \\
+\textbf{H-04} & Conventions API interministérielles obtenues avec la DGCT et l'ANCFCC. & Prérequis à la fin des ressaisies ROKHAS et au référentiel parcellaire. & MATNUHPV et DGCT \\
+\textbf{H-05} & Coût annuel estimé des 14 applications locales à 1 460 kMAD, avec dérive de 5\% par an en inaction. & Ventilation réaliste basée sur le budget de fonctionnement de 20,66 MDH. & Contrôle de gestion \\
+\textbf{H-06--08} & Détail des progiciels locaux Archives, Comptabilité et Paie à confirmer par inventaire des licences. & Informations absentes des documents sources publics. & DAAF et Service IT \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Annexe C, Sources documentaires et références réglementaires}
+\section{Annexe C : Sources documentaires et références réglementaires}
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
   \item \textbf{Pr. Redouan ABAKOUY}, \textit{Cours de Gouvernance et Urbanisation des Systèmes d'Information} (321 diapositives) et \textit{Cours de Cartographie des SI} (239 diapositives), ENSAH, Université Abdelmalek Essaâdi, 2025--2027.

@@ -1,31 +1,31 @@
-\chapter{Diagnostic du Système d'Information (Livrable L2, Volet C)}
+\chapter{Diagnostic du Système d'Information}
 
-Sur la base de l'état des lieux établi au Chapitre II, ce chapitre formule un diagnostic rigoureux et quantifié du SI de l'AUAH. Il mobilise quatre grilles d'analyse complémentaires enseignées dans le module : les \keyterm{6 défis des SI modernes}, l'analyse des \keyterm{symptômes de non-urbanisation}, le \keyterm{modèle d'alignement stratégique d'Henderson et Venkatraman}, la \keyterm{matrice TIME} et l'\keyterm{évaluation multicritères de maturité}.
+Ce chapitre correspond au volet C du livrable L2. Sur la base de l'état des lieux établi au Chapitre 2, il formule un diagnostic quantifié du SI de l'AUAH à travers cinq grilles complémentaires : les \keyterm{six défis des SI modernes}, les \keyterm{symptômes de non-urbanisation}, le \keyterm{modèle d'alignement d'Henderson et Venkatraman}, la \keyterm{matrice TIME} et l'\keyterm{évaluation multicritères de maturité}.
 
-\section{Dysfonctionnements classés selon les 6 défis du module}
+\section{Dysfonctionnements classés selon les six défis du module}
 
 L'analyse croisée des entretiens, des flux et du diagnostic BROME montre que l'AUAH est simultanément exposée aux six grands défis des systèmes d'information contemporains.
 
 \begin{table}[H]
 \centering
-\caption{Synthèse des dysfonctionnements AUAH et réseau selon les 6 défis des SI modernes}
+\caption{Synthèse des dysfonctionnements AUAH et réseau selon les six défis des SI modernes}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{2.7cm} X X}
+\begin{tabularx}{\textwidth}{L{2.7cm} X X}
 \toprule
-\thead{Défi SI} & \thead{Dysfonctionnements constatés (AUAH \& Réseau)} & \thead{Impacts métier \& financiers} \\
+\thead{Défi SI} & \thead{Dysfonctionnements constatés} & \thead{Impacts métier et financiers} \\
 \midrule
-\textbf{1. Dette technique} & Serveurs locaux sans salle normée ; 85\% du budget SI absorbé par le \textit{Run} ; absence de TMA sur 69\% des AU ; modules legacy isolés. & Risque de panne prolongée (RTO $>$ 48h), dérive mécanique des coûts de maintenance (+5\%/an). \\
-\textbf{2. Agilité} & Parc peu mobile (7 portables pour 50 agents) ; cycles longs de mise à jour des PA ; 83\% des flux manuels ou par fichiers plats. & Incapacité à adapter rapidement les e-services aux nouvelles circulaires (Loi 66-12, RGC). \\
-\textbf{3. Cybersécurité} & Seules 27\% des AU ont une sécurité complète réseau/serveur ; usage de WhatsApp/mails perso (35\% réseau) ; zéro PRA distant en zone sismique. & Risque élevé de rançongiciel, fuite de dossiers d'urbanisme et perte irréversible d'archives. \\
-\textbf{4. Conformité} & Absence de registre des traitements CNDP (Loi 09-08) ; hébergement non conforme DGSSI (Loi 05-20) ; signatures papier (hors Loi 43-20). & Exposition juridique de l'établissement et blocage des audits réglementaires. \\
+\textbf{1. Dette technique} & Serveurs locaux sans salle normée ; 85\% du budget SI absorbé par le fonctionnement courant ; absence de maintenance pérenne sur 69\% des agences ; modules isolés. & Risque de panne prolongée au-delà de 48 heures et dérive mécanique des coûts de maintenance de 5\% par an. \\
+\textbf{2. Agilité} & Parc peu mobile avec 7 portables pour 50 agents ; cycles longs de mise à jour des Plans d'Aménagement ; 83\% des flux manuels ou par fichiers plats. & Incapacité à adapter rapidement les e-services aux nouvelles circulaires telles que la loi 66-12 ou le RGC. \\
+\textbf{3. Cybersécurité} & Seules 27\% des agences disposent d'une sécurité complète ; recours à WhatsApp et aux messageries personnelles dans 35\% du réseau ; aucun PRA distant en zone sismique. & Risque élevé de rançongiciel, de fuite de dossiers d'urbanisme et de perte irréversible d'archives. \\
+\textbf{4. Conformité} & Absence de registre des traitements CNDP au titre de la loi 09-08 ; hébergement non conforme DGSSI au titre de la loi 05-20 ; signatures papier hors loi 43-20. & Exposition juridique de l'établissement et blocage des audits réglementaires. \\
 \textbf{5. Alignement} & Organigramme figé de 2004 sans DSI ; culture digitale à 29/100 malgré un leadership à 74/100 ; dossiers défavorables non facturés. & Décalage profond entre ambition stratégique et capacité d'exécution opérationnelle. \\
-\textbf{6. Transfo. digitale} & E-services incomplets (8/11 sur \texttt{auah.ma}), rupture ROKHAS, PA Raster sur TAAMIR, absence totale de BI et veille urbaine. & Insatisfaction usagers (Expérience client : 44/100) et pilotage territorial à l'aveugle. \\
+\textbf{6. Transformation digitale} & E-services incomplets avec 8 parcours sur 11 sur \texttt{auah.ma}, rupture ROKHAS, Plans d'Aménagement en image sur TAAMIR, absence de BI et de veille urbaine. & Insatisfaction des usagers, score Expérience client à 44/100 et pilotage territorial sans indicateurs fiables. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{methodbox}{Synthèse des vulnérabilités critiques}
-Trois défis présentent un risque immédiat de rupture d'activité : la \warnterm{cybersécurité / résilience physique} (serveurs locaux non normés en zone sismique sans PRA), la \warnterm{conformité réglementaire} (Lois 09-08 et 05-20) et la \warnterm{dette technique / fragmentation} (85\% de Run et 83\% de flux non automatisés). Toute stratégie qui différerait ces trois chantiers exposerait l'AUAH à un incident majeur.
+Trois défis présentent un risque immédiat de rupture d'activité : la \warnterm{cybersécurité et la résilience physique}, du fait des serveurs locaux non normés en zone sismique sans PRA ; la \warnterm{conformité réglementaire} aux lois 09-08 et 05-20 ; et la \warnterm{dette technique} marquée par 85\% de dépenses de fonctionnement et 83\% de flux non automatisés. Tout report de ces trois chantiers exposerait l'AUAH à un incident majeur.
 \end{methodbox}
 
 \section{Symptômes d'un SI non urbanisé et complexité « spaghetti »}
@@ -154,10 +154,10 @@ Conformément à la règle de notation du cours et du TD4, les 14 applications d
 Les \textbf{6 applications classées « Migrer »} (\texttt{APP-04}, \texttt{APP-05}, \texttt{APP-06}, \texttt{APP-07}, \texttt{APP-10}, \texttt{APP-11}) consomment \textbf{740 kMAD/an}, soit \textbf{50,7\% du budget Run annuel}. En y ajoutant les 3 ensembles à \textbf{« Éliminer »} (205 kMAD, soit 14,0\%), ce sont \warnterm{64,7\% des dépenses annuelles de fonctionnement (945 kMAD/an)} qui alimentent aujourd'hui des composants techniquement défaillants ou obsolètes. Ce constat démontre qu'une rationalisation ciblée libère mécaniquement des marges d'autofinancement opérationnel.
 \end{methodbox}
 
-\section{Évaluation de la maturité (5 dimensions \& benchmark BROME)}
+\section{Évaluation de la maturité et benchmark BROME}
 
-\subsection{Positionnement comparatif AUAH vs moyenne nationale (29 AU)}
-La comparaison sur les 7 axes du référentiel BROME (2024) éclaire les racines du retard numérique de l'AUAH (score global \textbf{49/100}).
+\subsection{Positionnement comparatif de l'AUAH face à la moyenne nationale}
+La comparaison sur les sept axes du référentiel BROME de 2024 éclaire les causes du retard numérique de l'AUAH, dont le score global atteint \textbf{49/100}.
 
 \begin{figure}[H]
 \centering
@@ -182,14 +182,14 @@ La comparaison sur les 7 axes du référentiel BROME (2024) éclaire les racines
 \caption{Positionnement de l'AUAH vs moyenne nationale des 29 AU sur les 7 axes BROME}
 \end{figure}
 
-\textbf{Causes racines du score Culture Digitale (29/100)} : le décrochage de 32 points par rapport à la moyenne nationale (61/100), malgré un score de Leadership élevé (74/100), résulte de trois facteurs concrets : (1) l'absence de plan de formation structuré sur les outils SIG, GED et cybersécurité ; (2) le sous-équipement en postes mobiles (7 portables pour 50 agents) et l'absence de suite collaborative moderne ; (3) l'absence de relais métiers (« ambassadeurs digitaux ») entre le Service Informatique et les départements DET et DGUR.
+\textbf{Causes racines du score Culture Digitale de 29/100} : le décrochage de 32 points par rapport à la moyenne nationale de 61/100, malgré un score de Leadership de 74/100, résulte de trois facteurs concrets : l'absence de plan de formation structuré sur les outils SIG, GED et cybersécurité ; le sous-équipement en postes mobiles avec 7 portables pour 50 agents et l'absence de suite collaborative moderne ; et l'absence de relais métiers entre le Service Informatique et les départements DET et DGUR.
 
-\subsection{Matrice de maturité SI en 5 dimensions et priorisation}
-La synthèse en 5 dimensions (échelle de 1 à 5) pondérée par la criticité (1 à 3) permet de hiérarchiser mathématiquement les chantiers de transformation : $\text{Score Priorité} = \text{Écart} \times \text{Criticité}$.
+\subsection{Matrice de maturité SI en cinq dimensions et priorisation}
+La synthèse en cinq dimensions notées de 1 à 5 et pondérées par la criticité de 1 à 3 permet de hiérarchiser les chantiers de transformation selon la formule $\text{Score Priorité} = \text{Écart} \times \text{Criticité}$.
 
 \begin{table}[H]
 \centering
-\caption{Évaluation de maturité SI de l'AUAH sur 5 dimensions (échelle 1 à 5) et priorisation}
+\caption{Évaluation de maturité SI de l'AUAH sur cinq dimensions et priorisation}
 \small
 \begin{tabularx}{\textwidth}{X c c c c c}
 \toprule

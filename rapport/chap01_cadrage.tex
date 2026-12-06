@@ -1,4 +1,6 @@
-\chapter{Fiche de Cadrage de la Démarche (Livrable L1, Volet A)}
+\chapter{Cadrage de la Démarche}
+
+Ce chapitre constitue le livrable L1 du dossier. Il pose le contexte institutionnel, les objectifs stratégiques, le périmètre d'étude, les parties prenantes, le calendrier et les risques initiaux.
 
 \section{Contexte institutionnel, cadre juridique et constats déclencheurs}
 
@@ -13,20 +15,20 @@ Leurs attributions légales s'articulent autour de quatre axes complémentaires 
   \item \textbf{Assistance technique et suivi territorial} : appui aux communes, suivi des grands projets d'investissement et repositionnement du contrôle des chantiers suite à la promulgation de la \textbf{Loi n° 66-12} relative au contrôle et à la répression des infractions en matière d'urbanisme et de construction.
 \end{itemize}
 
-\subsection{Constats du diagnostic national BROME (29 Agences Urbaines)}
-Le diagnostic national conduit par le cabinet \keyterm{BROME pour le MATNUHPV (version 6.1, 19 avril 2024)} sur l'ensemble des \textbf{29 Agences Urbaines} sous tutelle ministérielle (hors Agence Urbaine de Casablanca, placée sous la tutelle du Ministère de l'Intérieur) met en évidence un système d'information (SI) morcelé, vulnérable et insuffisamment gouverné :
+\subsection{Constats du diagnostic national BROME sur 29 Agences Urbaines}
+Le diagnostic national conduit par le cabinet \keyterm{BROME pour le MATNUHPV} dans sa version 6.1 d'avril 2024 porte sur les \textbf{29 Agences Urbaines} sous tutelle ministérielle, hors Agence Urbaine de Casablanca rattachée au Ministère de l'Intérieur. Il met en évidence un système d'information morcelé, vulnérable et insuffisamment gouverné :
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Absence de Schéma Directeur commun (SDSI)} : \warnterm{70\% des Agences Urbaines} développent ou acquièrent leurs modules applicatifs de manière isolée, entraînant une duplication coûteuse des budgets publics. Parallèlement, seules \textbf{31\% (9 agences sur 29)} disposent d'un contrat de maintenance applicative pérenne, créant une forte exposition à l'obsolescence.
-  \item \textbf{Ruptures d'interopérabilité avec les plateformes nationales} : la plateforme \texttt{rokhas.ma} (pilotée par la DGCT) n'offre aucune interface applicative (API) vers les SI internes des AU. Les agents doivent imprimer, parapher puis ressaisir manuellement chaque dossier dans leur base interne ; l'accès aux archives ROKHAS est limité à \textbf{6 mois} et aucun historique parcellaire n'y est conservé. De même, le géoportail \texttt{taamir.gov.ma} diffuse les Plans d'Aménagement uniquement en format \textit{Raster} (image figée) sans couche cadastrale vectorielle.
-  \item \textbf{Vulnérabilité cyber et infrastructure locale obsolète} : \warnterm{100\% des AU} hébergent encore au moins un serveur en local dans une salle machine non conforme aux standards de sécurité physique et environnementale. Seules \textbf{27\%} disposent d'une couverture de sécurité complète (réseau, serveur, poste de travail) et \textbf{35\%} ne possèdent pas de messagerie professionnelle souveraine, favorisant l'usage de comptes personnels ou de WhatsApp pour le transit de dossiers officiels.
+  \item \textbf{Absence de Schéma Directeur commun} : \warnterm{70\% des Agences Urbaines} développent ou acquièrent leurs modules applicatifs de manière isolée, entraînant une duplication des budgets publics. Parallèlement, seules \textbf{31\%}, soit 9 agences sur 29, disposent d'un contrat de maintenance applicative pérenne, ce qui accroît fortement l'obsolescence.
+  \item \textbf{Ruptures d'interopérabilité avec les plateformes nationales} : la plateforme \texttt{rokhas.ma}, pilotée par la DGCT, n'offre aucune interface applicative vers les SI internes des agences. Les agents doivent imprimer, parapher puis ressaisir chaque dossier dans leur base locale ; l'accès aux archives ROKHAS expire au bout de \textbf{6 mois} sans historique parcellaire. De même, le géoportail \texttt{taamir.gov.ma} diffuse les Plans d'Aménagement au seul format image \textit{Raster}, sans couche cadastrale vectorielle.
+  \item \textbf{Vulnérabilité cyber et infrastructure locale obsolète} : \warnterm{100\% des agences} hébergent au moins un serveur en local dans une salle machine non conforme aux standards de sécurité physique. Seules \textbf{27\%} disposent d'une couverture complète réseau, serveur et poste de travail, et \textbf{35\%} n'ont pas de messagerie professionnelle souveraine, favorisant l'usage de comptes personnels ou de WhatsApp pour le transit de dossiers officiels.
 \end{itemize}
 
-\subsection{Spécificités du cas d'étude : Agence Urbaine d'Al Hoceima (AUAH)}
-Instituée par le \keyterm{Décret n° 2-03-221 du 4 mai 2004} (effectif au 25 avril 2005), l'Agence Urbaine d'Al Hoceima opère dans un territoire à très forte sensibilité géotechnique et sismique, matérialisée par la \textbf{Carte d'Aptitude à l'Urbanisation (CAUA)}. Les indicateurs vérifiés par BROME (2024) font ressortir un profil particulièrement exigeant pour une démarche d'urbanisation :
+\subsection{Spécificités de l'Agence Urbaine d'Al Hoceima}
+Instituée par le \keyterm{Décret n° 2-03-221 du 4 mai 2004} et opérationnelle depuis avril 2005, l'Agence Urbaine d'Al Hoceima intervient sur un territoire à forte sensibilité géotechnique et sismique, matérialisée par la \textbf{Carte d'Aptitude à l'Urbanisation} dite CAUA. Les indicateurs établis par BROME en 2024 font ressortir un profil particulièrement contraint :
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Taille et contrainte financière} : \textbf{50 collaborateurs}, budget annuel moyen de \textbf{40,44 MDH} (période 2019--2021, dont 20,66 MDH de fonctionnement), mais un chiffre d'affaires propre de seulement \textbf{1,01 MDH}, soit un taux de couverture financière de \warnterm{3\%} (dernier rang national, 97\% de dépendance aux subventions de l'État).
-  \item \textbf{Paradoxe de maturité digitale} : l'AUAH obtient un score global de \textbf{49/100}. Elle se distingue par une volonté managériale marquée (\textit{Leadership \& Stratégie : 74/100}, au-dessus de la moyenne nationale de 64/100) et une bonne conscience de la valeur des données (\textit{Data \& Analytique : 72/100}), mais souffre d'un déficit sévère en \warnterm{Organisation \& Culture digitale (29/100, 29\textsuperscript{e}/29 au Maroc)}, en \textit{Innovation} (30/100) et en \textit{Technologie} (43/100).
-  \item \textbf{Absence de Division DSI} : l'organigramme de 2004 (2\textsuperscript{e} génération d'AU) ne comporte qu'un \textbf{Service Informatique} rattaché au Directeur, sans entité d'architecture, de maîtrise d'ouvrage ou de sécurité dédiée.
+  \item \textbf{Taille et contrainte financière} : \textbf{50 collaborateurs}, un budget annuel moyen de \textbf{40,44 MDH} sur 2019--2021 dont 20,66 MDH de fonctionnement, mais un chiffre d'affaires propre limité à \textbf{1,01 MDH}, soit un taux de couverture de \warnterm{3\%}, dernier rang national avec 97\% de dépendance aux subventions de l'État.
+  \item \textbf{Paradoxe de maturité digitale} : l'AUAH obtient un score global de \textbf{49/100}. Elle affiche une volonté managériale affirmée, avec 74/100 en \textit{Leadership et Stratégie} contre 64/100 en moyenne nationale et 72/100 en \textit{Data et Analytique}, mais souffre d'un déficit sévère en \warnterm{Organisation et Culture digitale} à 29/100, dernier rang sur 29 agences, ainsi qu'en \textit{Innovation} à 30/100 et en \textit{Technologie} à 43/100.
+  \item \textbf{Absence de Division DSI} : l'organigramme de 2004 ne prévoit qu'un \textbf{Service Informatique} rattaché au Directeur, sans entité d'architecture, de maîtrise d'ouvrage ou de sécurité dédiée.
 \end{itemize}
 
 \begin{methodbox}{Passage de la cartographie à l'urbanisation}
@@ -48,15 +50,15 @@ L'urbanisation du SI des Agences Urbaines et de l'AUAH répond à cinq enjeux ma
 \centering
 \caption{Déclinaison des objectifs d'urbanisation au format SMART (horizon 2027--2030)}
 \small
-\begin{tabularx}{\textwidth}{l X p{4.4cm} c}
+\begin{tabularx}{\textwidth}{l X L{4.6cm} c}
 \toprule
-\thead{Code} & \thead{Objectif d'urbanisation} & \thead{Cible mesurable (KPI)} & \thead{Horizon} \\
+\thead{Code} & \thead{Objectif d'urbanisation} & \thead{Cible mesurable} & \thead{Horizon} \\
 \midrule
-\textbf{OBJ-1} & Interopérabilité et fin des ressaisies & 100\% des flux critiques via API/Bus ; 0 ressaisie ROKHAS & Fin 2028 (V2) \\
-\textbf{OBJ-2} & Référentiel foncier et SIG vecteur & 100\% des PA en vecteur liés au référentiel parcellaire BDU & Fin 2028 (V2) \\
-\textbf{OBJ-3} & Dématérialisation bout-en-bout & 100\% des e-services en ligne ; délai moyen NR $<$ 24h & Fin 2029 (V3) \\
-\textbf{OBJ-4} & Sécurité, continuité et conformité & 100\% CNDP (09-08), Cloud souverain DGSSI, RTO $\le$ 4h & Fin 2028 (V2) \\
-\textbf{OBJ-5} & Gouvernance et culture digitale & 100\% projets soumis au permis SI ; Culture $\ge$ 65/100 & Fin 2030 (V4) \\
+\textbf{OBJ-1} & Interopérabilité et fin des ressaisies & 100\% des flux critiques via passerelle API, zéro ressaisie ROKHAS & Fin 2028, V2 \\
+\textbf{OBJ-2} & Référentiel foncier et SIG vecteur & 100\% des Plans d'Aménagement en vecteur reliés à la BDU & Fin 2028, V2 \\
+\textbf{OBJ-3} & Dématérialisation bout-en-bout & 100\% des e-services en ligne, délai moyen NR $<$ 24h & Fin 2029, V3 \\
+\textbf{OBJ-4} & Sécurité, continuité et conformité & 100\% conforme loi 09-08, Cloud souverain DGSSI, RTO $\le$ 4h & Fin 2028, V2 \\
+\textbf{OBJ-5} & Gouvernance et culture digitale & 100\% des projets soumis au permis SI, Culture $\ge$ 65/100 & Fin 2030, V4 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -90,18 +92,18 @@ La réussite d'une urbanisation SI dépend de l'adhésion d'un écosystème comp
 \centering
 \caption{Analyse détaillée des parties prenantes clés et stratégie d'engagement}
 \scriptsize
-\begin{tabularx}{\textwidth}{p{3.0cm} c c X p{2.9cm}}
+\begin{tabularx}{\textwidth}{L{3.0cm} c c X L{3.0cm}}
 \toprule
 \thead{Partie prenante} & \thead{Intérêt} & \thead{Influ.} & \thead{Attentes principales vis-à-vis du SI cible} & \thead{Stratégie} \\
 \midrule
-\textbf{MATNUHPV (Tutelle)} & Fort & Forte & Mutualisation des coûts sur 29 AU, visibilité nationale, conformité. & Gérer étroitement (Co-sponsor) \\
-\textbf{Directeur AUAH} & Fort & Forte & Pilotage fiable, conformité légale, maîtrise budgétaire, image moderne. & Gérer étroitement (Sponsor local) \\
-\textbf{DET \& DGUR} & Fort & Forte & Suppression ressaisies ROKHAS, SIG vecteur fiable, CAUA intégrée, NR $<$ 24h. & Gérer étroitement (Co-construction) \\
-\textbf{DGCT \& ANCFCC} & Faible & Forte & Respect des protocoles nationaux ROKHAS et sécurisation des flux cadastraux. & Maintenir satisfait (Conventions API) \\
-\textbf{CNDP \& DGSSI} & Faible & Forte & Conformité intégrale Lois 09-08 et 05-20, souveraineté des données. & Maintenir satisfait (Audits / AIPD) \\
-\textbf{Service IT AUAH} & Fort & Moy. & Réduction de la dette technique, outillage TMA, montée en compétences. & Associer étroitement \\
-\textbf{Division AAF} & Fort & Moy. & Rationalisation marchés, budget, paie et gestion de la formation. & Associer / Former \\
-\textbf{Usagers, Architectes, BET} & Fort & Faible & E-services complets, transparence des délais, paiement et suivi en ligne. & Informer / Co-tester UX \\
+\textbf{MATNUHPV, Tutelle} & Fort & Forte & Mutualisation des coûts sur 29 agences, visibilité nationale et conformité. & Gérer étroitement comme co-sponsor \\
+\textbf{Directeur AUAH} & Fort & Forte & Pilotage fiable, conformité légale, maîtrise budgétaire et image moderne. & Gérer étroitement comme sponsor local \\
+\textbf{DET et DGUR} & Fort & Forte & Fin des ressaisies ROKHAS, SIG vecteur fiable, CAUA intégrée, NR sous 24h. & Gérer étroitement en co-construction \\
+\textbf{DGCT et ANCFCC} & Faible & Forte & Respect des protocoles nationaux ROKHAS et sécurisation des flux cadastraux. & Maintenir satisfait par conventions API \\
+\textbf{CNDP et DGSSI} & Faible & Forte & Conformité intégrale aux lois 09-08 et 05-20, souveraineté des données. & Maintenir satisfait par audits et AIPD \\
+\textbf{Service IT AUAH} & Fort & Moy. & Réduction de la dette technique, outillage TMA et montée en compétences. & Associer étroitement \\
+\textbf{Division AAF} & Fort & Moy. & Rationalisation des marchés, du budget, de la paie et de la formation. & Associer et former \\
+\textbf{Usagers, Architectes, BET} & Fort & Faible & E-services complets, transparence des délais, paiement et suivi en ligne. & Informer et co-tester \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -187,18 +189,18 @@ Huit risques majeurs menacent la qualité et l'applicabilité de la mission d'ur
 \centering
 \caption{Registre des 8 risques majeurs du projet d'urbanisation et mesures de mitigation}
 \scriptsize
-\begin{tabularx}{\textwidth}{l p{3.6cm} c c X}
+\begin{tabularx}{\textwidth}{l L{3.6cm} c c X}
 \toprule
-\thead{ID} & \thead{Risque identifié} & \thead{Prob.} & \thead{Imp.} & \thead{Parade / Mesure de mitigation} \\
+\thead{ID} & \thead{Risque identifié} & \thead{Prob.} & \thead{Imp.} & \thead{Parade et mesure de mitigation} \\
 \midrule
-\textbf{R1} & Données As-Is déclaratives ou biaisées (écart BROME / terrain) & Forte & Fort & Croisement systématique d'au moins 2 sources ; tableau d'hypothèses explicite à valider par audit terrain. \\
-\textbf{R2} & Résistance culturelle des métiers (Culture AUAH : 29/100) & Forte & Fort & Co-construction avec DET, DGUR et DAAF ; démonstration de \textit{quick wins} visibles dès la Vague 1. \\
-\textbf{R3} & Sous-effectif du Service Informatique AUAH & Forte & Fort & Recours à la mutualisation réseau MATNUHPV et externalisation encadrée (TMA/AMOA avec SLA). \\
-\textbf{R4} & Blocage des conventions API avec DGCT (ROKHAS) ou ANCFCC & Moy. & Fort & Portage ministériel au niveau du COSI réseau ; connecteur structuré transitoire en palier intermédiaire. \\
-\textbf{R5} & Contrainte budgétaire (autonomie financière AUAH à 3\%) & Forte & Fort & Plafonnement pluriannuel en 4 vagues, cofinancement ministériel et justification par le coût de l'inaction. \\
-\textbf{R6} & Obsolescence rapide du référentiel MEGA HOPEX & Moy. & Moy. & Méta-modèle pragmatique (5 concepts clés) couplé obligatoirement au jalon « Permis de construire ». \\
-\textbf{R7} & Non-conformité tardive (Lois 09-08 CNDP, 05-20 DGSSI, 66-12) & Moy. & Fort & Intégration \textit{Security \& Privacy by Design} dès l'architecture cible + lot conformité L01 en Vague 1. \\
-\textbf{R8} & Dérive de périmètre (effet tunnel) & Moy. & Moy. & Verrouillage strict du périmètre 2 niveaux et découpage incrémental livrant de la valeur chaque année. \\
+\textbf{R1} & Données existantes déclaratives ou biaisées & Forte & Fort & Croisement d'au moins deux sources et tableau d'hypothèses à valider par audit terrain. \\
+\textbf{R2} & Résistance culturelle des métiers, score de 29/100 & Forte & Fort & Co-construction avec DET, DGUR et DAAF ; résultats rapides visibles dès la Vague 1. \\
+\textbf{R3} & Sous-effectif du Service Informatique AUAH & Forte & Fort & Recours à la mutualisation réseau MATNUHPV et externalisation encadrée sous SLA. \\
+\textbf{R4} & Blocage des conventions API avec la DGCT ou l'ANCFCC & Moy. & Fort & Portage ministériel au COSI réseau et connecteur structuré transitoire. \\
+\textbf{R5} & Contrainte budgétaire liée aux 3\% d'autofinancement & Forte & Fort & Plafonnement pluriannuel en quatre vagues, cofinancement ministériel et dossier coût de l'inaction. \\
+\textbf{R6} & Obsolescence rapide du référentiel MEGA HOPEX & Moy. & Moy. & Méta-modèle pragmatique à cinq concepts couplé au jalon permis de construire. \\
+\textbf{R7} & Non-conformité tardive aux lois 09-08, 05-20 et 66-12 & Moy. & Fort & Sécurité intégrée dès la conception et lot de conformité L01 exécuté en Vague 1. \\
+\textbf{R8} & Dérive de périmètre et effet tunnel & Moy. & Moy. & Verrouillage du périmètre à deux niveaux et découpage incrémental livrant chaque année. \\
 \bottomrule
 \end{tabularx}
 \end{table}
