@@ -1,6 +1,6 @@
 \chapter{Gouvernance du Schéma Directeur (Livrable L4, Volet F)}
 
-Un Schéma Directeur sans gouvernance reste un document figé sur une étagère. Ce chapitre installe un dispositif de gouvernance proportionné à la taille de l'AUAH (50 agents, sans Division DSI), articulé avec le niveau ministériel MATNUHPV et conforme à la norme \keyterm{ISO/IEC 38500} (séparation stricte entre \textit{Gouvernance EDM : Évaluer, Diriger, Contrôler} et \textit{Management opérationnel}).
+La pérennité d'un Schéma Directeur dépend directement du dispositif de pilotage qui l'accompagne. Ce chapitre définit une gouvernance proportionnée à la taille de l'AUAH (50 agents, sans Division DSI), articulée avec le niveau ministériel MATNUHPV et conforme à la norme \keyterm{ISO/IEC 38500} (séparation entre \textit{Gouvernance EDM : Évaluer, Diriger, Contrôler} et \textit{Management opérationnel}).
 
 \section{Dispositif de quatre instances de gouvernance}
 
@@ -11,14 +11,12 @@ Conformément à la règle de proportionnalité du module (au maximum quatre ins
 \caption{Les quatre instances de gouvernance du SDSI de l'AUAH}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{3.0cm} p{3.5cm} X c}
-\rowcolor{auahblue}
+\toprule
 \thead{Instance} & \thead{Composition} & \thead{Missions et décisions clés} & \thead{Fréquence} \\
 \midrule
 \textbf{1. Comité Stratégique SI (COSI)} & Directeur AUAH (Président), Chefs DET/DGUR/DAAF, Chef Sce IT, Représentant MATNUHPV & Approuver le SDSI et sa révision annuelle, arbitrer les budgets, accepter les risques majeurs, valider l'alignement réseau. & Semestrielle \\
-\rowcolor{softbg}
 \textbf{2. Comité d'Architecture (Cellule Urbanisation)} & Chef Sce IT / Urbaniste SI, Architecte réseau MATNUHPV, Référents SIG/Métiers, RSSI & Délivrer le \textbf{« permis de construire »} des projets, maintenir les règles d'urbanisme et MEGA HOPEX, statuer sur les dérogations. & Mensuelle \\
 \textbf{3. Comité de Projets (COPROJ / PMO)} & Chefs de projet (lots L01--L12), Propriétaires métier, Sce IT, DAAF (Marchés) & Suivre l'avancement des vagues (coût/délai/valeur acquise), lever les blocages, coordonner les recettes et la conduite du changement. & Bimensuelle \\
-\rowcolor{softbg}
 \textbf{4. Cellule Sécurité \& Conformité} & RSSI (ou référent SSI mutualisé), Correspondant CNDP (DPO), Sce Juridique, Sce IT & Piloter la conformité Loi 09-08 et Loi 05-20 (DGSSI), suivre les audits/incidents cyber, maintenir le registre des traitements et le PRA. & Trimestrielle \\
 \bottomrule
 \end{tabularx}
@@ -51,17 +49,14 @@ Pour garantir le principe P1 (\textit{Donnée unique}), la gouvernance de la BDU
 \caption{Matrice RACI de gouvernance du SDSI sur 6 décisions majeures (un seul A par ligne)}
 \small
 \begin{tabularx}{\textwidth}{X c c c c c}
-\rowcolor{auahteal}
+\toprule
 \thead{Décision de gouvernance} & \thead{Sponsor} & \thead{Com. Archi} & \thead{Sce IT} & \thead{RSSI/DPO} & \thead{Métiers} \\
 \midrule
 Approuver le SDSI et sa révision annuelle & \textbf{A} & C & \textbf{R} & C & C \\
-\rowcolor{softbg}
 Prioriser les projets et arbitrer le budget annuel & \textbf{A} & \textbf{R} & C & C & C \\
 Valider le permis de construire / une dérogation & I & \textbf{A} & \textbf{R} & C & C \\
-\rowcolor{softbg}
 Accepter un risque cyber ou CNDP majeur & \textbf{A} & C & C & \textbf{R} & I \\
 Choisir un fournisseur / solution mutualisée & \textbf{A} & C & \textbf{R} & C & \textbf{R} \\
-\rowcolor{softbg}
 Valider les règles qualité d'une donnée maître & I & C & C & C & \textbf{A}/\textbf{R} \\
 \bottomrule
 \end{tabularx}
@@ -73,9 +68,9 @@ Quatre processus formalisés assurent le maintien en cohérence du SI au fil des
 \begin{enumerate}[leftmargin=1.5em, itemsep=4pt]
   \item \textbf{Revue d'architecture des projets (« Permis de construire » en 3 jalons)} : tout projet, évolution majeure ou marché d'acquisition IT doit franchir trois jalons obligatoires devant le Comité d'Architecture :
     \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
-      \item \textit{Jalon 1 --- Cadrage} : vérification de l'absence de doublon fonctionnel et de l'existence d'une brique mutualisée dans le catalogue MATNUHPV ;
-      \item \textit{Jalon 2 --- Conception} : contrôle de la conformité au POS, à l'API Gateway, à l'IAM/SSO et aux exigences CNDP (09-08) / DGSSI (05-20) ;
-      \item \textit{Jalon 3 --- Avant mise en production (MEP)} : vérification des tests de sécurité, de l'intégration au PRA et de la mise à jour effective du référentiel MEGA HOPEX. L'avis favorable conditionne le déblocage du paiement par la DAAF.
+      \item \textit{Jalon 1 : Cadrage} : vérification de l'absence de doublon fonctionnel et de l'existence d'une brique mutualisée dans le catalogue MATNUHPV ;
+      \item \textit{Jalon 2 : Conception} : contrôle de la conformité au POS, à l'API Gateway, à l'IAM/SSO et aux exigences CNDP (09-08) / DGSSI (05-20) ;
+      \item \textit{Jalon 3 : Avant mise en production (MEP)} : vérification des tests de sécurité, de l'intégration au PRA et de la mise à jour effective du référentiel MEGA HOPEX. L'avis favorable conditionne le déblocage du paiement par la DAAF.
     \end{itemize}
   \item \textbf{Gestion formelle des dérogations (en 5 étapes)} : une règle rigide sans soupape est contournée. Toute exception suit cinq étapes : (1) demande écrite motivée ; (2) analyse d'impact technique et cyber ; (3) décision collégiale du Comité d'Architecture ; (4) inscription au \keyterm{Registre des dérogations} avec échéance impérative ($\le$ 12 mois) ; (5) suivi du plan de remboursement de la dette technique.
   \item \textbf{Maintien en vie de la cartographie MEGA HOPEX} : la mise à jour des fiches applicatives, flux et diagrammes dans MEGA HOPEX est un livrable d'entrée obligatoire du Jalon 3 (MEP), complété par un audit semestriel garantissant une fraîcheur inférieure à 6 mois.
@@ -87,7 +82,7 @@ Quatre processus formalisés assurent le maintien en cohérence du SI au fil des
 Le score de \warnterm{Culture Digitale de 29/100} (29\textsuperscript{e}/29 au Maroc) constitue le premier risque humain du SDSI. Pour franchir le seuil cible de \textbf{65/100 à l'horizon 2030}, un programme d'accompagnement en quatre leviers est intégré dès la Vague 1 (Lot L03) :
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
   \item \textbf{Réseau d'ambassadeurs métiers} : désignation d'un référent digital par entité (DET, DGUR, DAAF) associé aux ateliers de conception et chargé du soutien de proximité ;
-  \item \textbf{Plan de formation certifiant (50 agents)} : 3 parcours ciblés --- \textit{Hygiène cyber \& Loi 09-08} (100\% des agents), \textit{SIG Vecteur / BDU / DWG} (ingénieurs et topographes DET), \textit{GED / E-Parapheur / Instruction} (DGUR et DAAF) ;
+  \item \textbf{Plan de formation certifiant (50 agents)} : 3 parcours ciblés, \textit{Hygiène cyber \& Loi 09-08} (100\% des agents), \textit{SIG Vecteur / BDU / DWG} (ingénieurs et topographes DET), \textit{GED / E-Parapheur / Instruction} (DGUR et DAAF) ;
   \item \textbf{Équipement et ergonomie} : dotation de 15 postes portables sécurisés dès V1 (mobilité portée à 44\%) et déploiement d'une suite collaborative moderne ;
   \item \textbf{Communication par la preuve} : publication trimestrielle des gains concrets obtenus (heures économisées par la moulinette DWG, baisse du délai NR) pour entretenir l'adhésion.
 \end{itemize}
@@ -103,7 +98,7 @@ Le tableau de bord trimestriel présenté au Comité Stratégique SI synthétise
   card/.style={draw=linegray, fill=white, rounded corners=4pt, minimum width=3.55cm, minimum height=1.55cm, align=center, inner sep=4pt}
 ]
   \fill[auahblue, rounded corners=5pt] (0,4.75) rectangle (15.8,5.45);
-  \node[font=\sffamily\scriptsize\bfseries\color{white}, anchor=west] at (0.3,5.1) {TABLEAU DE BORD GOUVERNANCE SDSI --- AUAH (COSI)};
+  \node[font=\sffamily\scriptsize\bfseries\color{white}, anchor=west] at (0.3,5.1) {TABLEAU DE BORD GOUVERNANCE SDSI, AUAH (COSI)};
   \node[font=\sffamily\tiny\color{auahorange!35}, anchor=east] at (15.5,5.1) {Vague V2 (2028) \,|\, Statut : SOUS CONTRÔLE};
 
   \fill[softbg, rounded corners=5pt] (0,0) rectangle (15.8,4.65);

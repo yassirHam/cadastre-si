@@ -1,31 +1,31 @@
 \documentclass[11pt,a4paper]{report}
 
-% --- Encodage, Langue & Typographie académique (Palatino + Helvetica) ---
+% --- Encodage, Langue & Typographie académique classique (Palatino) ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
 \usepackage[sc]{mathpazo}
 \usepackage[scaled=0.90]{helvet}
 \usepackage{courier}
+\usepackage{amsmath}
 \usepackage{microtype}
 \usepackage{graphicx}
 
-% --- Mise en page sobre de revue / monographie de recherche ---
+% --- Mise en page sobre de mémoire / article scientifique ---
 \usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
 \linespread{1.15}
 \usepackage{parskip}
 \setlength{\parskip}{5.5pt}
 
-% --- Palette académique sobre (Monochrome + Bleu Oxford + accents sourds pour graphiques) ---
-\usepackage[table]{xcolor}
-\definecolor{acadnavy}{HTML}{1B365D}     % Accent principal unique (Oxford Navy)
-\definecolor{acadink}{HTML}{111827}      % Encre typographique principale
-\definecolor{acadmuted}{HTML}{4B5563}    % Gris secondaire
-\definecolor{acadrule}{HTML}{CBD5E1}     % Filets fins
-\definecolor{softbg}{HTML}{F8FAFC}       % Teinte papier très légère
-\definecolor{headtint}{HTML}{EEF2F6}     % Fond discret d'en-tête
+% --- Palette monochrome académique (accents sourds réservés aux figures TikZ) ---
+\usepackage{xcolor}
+\definecolor{acadnavy}{HTML}{1B365D}
+\definecolor{acadink}{HTML}{111827}
+\definecolor{acadmuted}{HTML}{4B5563}
+\definecolor{acadrule}{HTML}{9CA3AF}
+\definecolor{softbg}{HTML}{F8FAFC}
 
-% Alias harmonisés pour compatibilité avec les chapitres & figures TikZ
+% Alias utilisés uniquement dans les schémas TikZ / PGFPlots
 \colorlet{auahblue}{acadnavy}
 \colorlet{auahorange}{acadnavy!75!black}
 \colorlet{auahmagenta}{acadnavy!65!red}
@@ -40,31 +40,30 @@
 \colorlet{crimson}{auahmagenta}
 
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.multipart, fit, backgrounds, calc, shadows.blur}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.multipart, fit, backgrounds, calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
-% --- Tableaux & Encadrés ---
+% --- Tableaux pure booktabs (zéro fond coloré, zéro rayures) ---
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{enumitem}
-\usepackage[most]{tcolorbox}
 \usepackage{float}
 \usepackage{caption}
-\captionsetup{font={small}, labelfont={bf,color=acadnavy}, labelsep=period}
-\renewcommand{\arraystretch}{1.24}
+\captionsetup{font={small}, labelfont={bf}, labelsep=period}
+\renewcommand{\arraystretch}{1.22}
 
-% --- En-têtes & Pieds de page sobres (style article / monographie scientifique) ---
+% --- En-têtes & Pieds de page sobres ---
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\itshape\color{acadmuted}Urbanisation du SI et Schéma Directeur --- Agences Urbaines (Cas AUAH)}
-\fancyhead[R]{\footnotesize\scshape\color{acadmuted}ENSAH --- Filière TDIA3}
-\fancyfoot[L]{\footnotesize\color{acadmuted}Gouvernance \& Urbanisation des SI \,|\, Référentiel MEGA HOPEX}
-\fancyfoot[R]{\footnotesize\bfseries\color{acadnavy}\thepage}
+\fancyhead[L]{\footnotesize\itshape\color{acadmuted}Urbanisation du SI et Schéma Directeur (Cas AUAH)}
+\fancyhead[R]{\footnotesize\scshape\color{acadmuted}ENSAH, Filière TDIA3}
+\fancyfoot[L]{\footnotesize\color{acadmuted}Gouvernance et Urbanisation des Systèmes d'Information}
+\fancyfoot[R]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{acadrule}\leaders\hrule height \headrulewidth\hfill}}
@@ -72,85 +71,67 @@
 
 \fancypagestyle{plain}{%
   \fancyhf{}%
-  \fancyfoot[R]{\footnotesize\bfseries\color{acadnavy}\thepage}%
+  \fancyfoot[R]{\footnotesize\thepage}%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\footrulewidth}{0.4pt}%
 }
 
-% --- Titres académiques numérotés (1 / 1.1 / 1.1.1 — zéro couleur criarde) ---
+% --- Titres académiques classiques ---
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
-  {\normalfont\color{acadnavy}}
+  {\normalfont}
   {\filleft\footnotesize\scshape\MakeUppercase{\chaptertitlename}\ \thechapter}
   {4pt}
-  {\LARGE\bfseries\color{acadink}}
-  [\vspace{5pt}{\color{acadnavy}\hrule height 0.8pt}]
+  {\LARGE\bfseries}
+  [\vspace{5pt}\hrule height 0.7pt]
 \titlespacing*{\chapter}{0pt}{-16pt}{18pt}
 
-\titleformat{\section}
-  {\normalfont\large\bfseries\color{acadnavy}}
-  {\thesection}
-  {0.7em}
-  {}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.7em}{}
 \titlespacing*{\section}{0pt}{14pt}{5pt}
 
-\titleformat{\subsection}
-  {\normalfont\normalsize\bfseries\color{acadink}}
-  {\thesubsection}
-  {0.6em}
-  {}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\subsection}{0pt}{10pt}{3pt}
 
-\titleformat{\subsubsection}
-  {\normalfont\normalsize\itshape\bfseries\color{acadmuted}}
-  {\thesubsubsection}
-  {0.5em}
-  {}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape\bfseries}{\thesubsubsection}{0.5em}{}
 \titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
 
-% --- Hyperliens ---
-\usepackage[hidelinks, colorlinks=true, linkcolor=acadnavy, urlcolor=acadnavy, citecolor=acadnavy]{hyperref}
+% --- Hyperliens sobres (noir/encre) ---
+\usepackage[hidelinks]{hyperref}
 
-% --- Encadrés sobres style monographie de recherche (filet latéral gauche 2.5pt) ---
-\newtcolorbox{methodbox}[1]{
-  colback=softbg, colframe=acadnavy, fonttitle=\small\bfseries\color{acadnavy},
-  colbacktitle=softbg, title={#1}, sharp corners,
-  boxrule=0pt, leftrule=2.5pt, toprule=0.4pt, bottomrule=0.4pt, rightrule=0.4pt,
-  colframe=acadnavy, borderline east={0.4pt}{0pt}{acadrule},
-  borderline north={0.4pt}{0pt}{acadrule}, borderline south={0.4pt}{0pt}{acadrule},
-  left=10pt, right=10pt, top=6pt, bottom=6pt, breakable
+% --- Notes et synthèses style article de recherche (filets fins haut/bas, fond blanc, zéro boîte colorée) ---
+\newenvironment{methodbox}[1]{%
+  \par\vspace{8pt}%
+  \noindent\rule{\textwidth}{0.45pt}\par\vspace{3pt}%
+  \noindent\textbf{#1.}\;%
+  \small
+}{%
+  \par\vspace{2pt}\noindent\rule{\textwidth}{0.45pt}%
+  \par\vspace{8pt}%
 }
-\newtcolorbox{execbox}[1]{
-  colback=headtint!60, colframe=acadnavy, fonttitle=\small\bfseries\color{white},
-  colbacktitle=acadnavy, title={#1}, sharp corners, boxrule=0.6pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt, breakable
-}
-\newtcolorbox{warnbox}[1]{
-  colback=softbg, colframe=auahmagenta, fonttitle=\small\bfseries\color{auahmagenta},
-  colbacktitle=softbg, title={#1}, sharp corners,
-  boxrule=0pt, leftrule=2.5pt, left=10pt, right=10pt, top=6pt, bottom=6pt, breakable
-}
-\newtcolorbox{principlebox}[1]{
-  colback=softbg, colframe=auahteal, fonttitle=\small\bfseries\color{auahteal},
-  colbacktitle=softbg, title={#1}, sharp corners,
-  boxrule=0pt, leftrule=2.5pt, left=10pt, right=10pt, top=6pt, bottom=6pt, breakable
+\newenvironment{execbox}[1]{%
+  \par\vspace{8pt}%
+  \noindent\rule{\textwidth}{0.7pt}\par\vspace{4pt}%
+  \noindent\textbf{#1}\par\vspace{3pt}%
+  \small
+}{%
+  \par\vspace{3pt}\noindent\rule{\textwidth}{0.7pt}%
+  \par\vspace{8pt}%
 }
 
-% --- Commandes sémantiques sobres ---
-\newcommand{\keyterm}[1]{\textbf{\color{acadnavy}#1}}
-\newcommand{\warnterm}[1]{\textbf{\color{auahmagenta}#1}}
-\newcommand{\badge}[2]{\colorbox{#1!12}{\textcolor{#1}{\sffamily\bfseries\scriptsize #2}}}
-\newcommand{\thead}[1]{\textcolor{white}{\sffamily\bfseries #1}}
+% --- Commandes typographiques sobres (zéro pilule colorée, zéro en-tête sombre) ---
+\newcommand{\keyterm}[1]{\textbf{#1}}
+\newcommand{\warnterm}[1]{\textbf{#1}}
+\newcommand{\badge}[2]{\textsc{\scriptsize #2}}
+\newcommand{\thead}[1]{\textbf{#1}}
 
 \begin{document}
 
 % ====================================================================
-% PAGE DE GARDE (Style Mémoire / Article de Recherche Académique)
+% PAGE DE GARDE (Style Article / Mémoire de Recherche)
 % ====================================================================
 \begin{titlepage}
 \thispagestyle{empty}
 
-% En-tête institutionnel avec logos officiels UAE (gauche) et ENSAH (droite)
 \noindent
 \begin{minipage}[c]{0.20\textwidth}
   \includegraphics[height=2.1cm]{assets/logo_uae.png}
@@ -158,10 +139,10 @@
 \hfill
 \begin{minipage}[c]{0.56\textwidth}
   \centering
-  {\footnotesize\scshape\bfseries\color{acadnavy} Royaume du Maroc}\\[2pt]
-  {\small\bfseries\color{acadink} Université Abdelmalek Essaâdi}\\[2pt]
-  {\footnotesize\color{acadink} École Nationale des Sciences Appliquées d'Al Hoceima}\\[4pt]
-  {\footnotesize\itshape\color{acadmuted} Filière : Transformation Digitale et Intelligence Artificielle (TDIA3)}
+  {\footnotesize\scshape\bfseries Royaume du Maroc}\\[2pt]
+  {\small\bfseries Université Abdelmalek Essaâdi}\\[2pt]
+  {\footnotesize École Nationale des Sciences Appliquées d'Al Hoceima}\\[4pt]
+  {\footnotesize\itshape Filière : Transformation Digitale et Intelligence Artificielle (TDIA3)}
 \end{minipage}%
 \hfill
 \begin{minipage}[c]{0.20\textwidth}
@@ -170,47 +151,52 @@
 \end{minipage}
 
 \vspace{0.45cm}
-\noindent{\color{acadnavy}\rule{\textwidth}{1.2pt}}\\[-10pt]
-\noindent{\color{acadrule}\rule{\textwidth}{0.4pt}}
+\noindent\rule{\textwidth}{1.0pt}\\[-10pt]
+\noindent\rule{\textwidth}{0.4pt}
 
 \vspace{1.2cm}
 
 \begin{center}
-  {\footnotesize\scshape\color{acadmuted} Rapport de Projet --- Gouvernance et Urbanisation des Systèmes d'Information (GUSI)}\\[0.55cm]
+  {\footnotesize\scshape Rapport de Projet : Gouvernance et Urbanisation des Systèmes d'Information (GUSI)}\\[0.55cm]
 
-  {\fontsize{21}{27}\selectfont\bfseries\color{acadink}
+  {\fontsize{21}{27}\selectfont\bfseries
     Urbanisation du Système d'Information\\
     et Schéma Directeur des Agences Urbaines
   }\\[0.45cm]
 
-  {\large\itshape\color{acadnavy}
+  {\large\itshape
     Approche Réseau (29 Agences Urbaines sous tutelle MATNUHPV)\\
-    et Étude de Cas Approfondie : Agence Urbaine d'Al Hoceima (AUAH)
+    et Étude de Cas : Agence Urbaine d'Al Hoceima (AUAH)
   }
 \end{center}
 
-\vspace{0.7cm}
+\vspace{0.65cm}
 \begin{center}
-  {\color{acadnavy}\rule{0.35\textwidth}{0.7pt}}
+  \rule{0.32\textwidth}{0.6pt}
 \end{center}
-\vspace{0.55cm}
+\vspace{0.5cm}
 
-% Bloc Résumé & Mots-clés (signature académique research-paper)
-\begin{methodbox}{Résumé exécutif}
-\small
-Ce travail prolonge la cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) en une démarche complète d'\textbf{urbanisation}, d'\textbf{architecture cible} et de \textbf{Schéma Directeur (SDSI 2027--2030)}. À partir de la réconciliation factuelle du diagnostic national BROME (2024, 29 Agences Urbaines) et de l'organigramme réglementaire (Décret n° 2-03-221), l'étude évalue un portefeuille de 14 applications (1 460 kMAD/an), démontre les ruptures d'alignement (modèle d'Henderson--Venkatraman, matrice TIME, complexité point-à-point), conçoit un Plan d'Occupation des Sols (POS) en six zones sur Cloud souverain DGSSI, et arbitre par analyse multicritères pondérée en faveur d'un \textbf{modèle hybride mutualisé} (12 lots, 4 vagues, CAPEX 3 790 kMAD, ROI 5 ans de +20,8\%, payback 4,3 ans). L'ensemble est appuyé par un dispositif de gouvernance ISO 38500 et un référentiel importable sous \textbf{MEGA HOPEX} (BPMN 2.0, ArchiMate 3.1, CSV).\\[4pt]
-\textbf{Mots-clés :} \textit{Urbanisation SI, Schéma Directeur (SDSI), Agences Urbaines, AUAH, TOGAF, Matrice TIME, Stratégie 6R, MEGA HOPEX, ArchiMate 3.1, BPMN 2.0, Lois 09-08 et 05-20.}
-\end{methodbox}
+% Résumé académique classique (sans boîte colorée)
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{4pt}
+
+\noindent\textbf{Résumé.} \small
+Ce rapport prolonge la cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) par une démarche complète d'urbanisation, de conception d'architecture cible et de Schéma Directeur (SDSI 2027--2030). En croisant le diagnostic national BROME (2024, 29 Agences Urbaines) et l'organigramme réglementaire (Décret n° 2-03-221), l'étude évalue un portefeuille de 14 applications (1 460 kMAD/an), formalise les ruptures d'alignement (modèle d'Henderson et Venkatraman, matrice TIME, complexité des liaisons point-à-point), définit un Plan d'Occupation des Sols (POS) en six zones hébergé sur Cloud souverain DGSSI, puis compare trois scénarios pondérés. Le scénario hybride mutualisé est retenu (12 lots sur 4 vagues, CAPEX de 3 790 kMAD, ROI à 5 ans de +20,8\%, délai de retour de 4,3 ans). Un dispositif de gouvernance conforme à la norme ISO/IEC 38500 et un jeu de modèles importables sous MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, CSV) complètent le dossier.
+
+\vspace{4pt}
+\noindent\textbf{Mots-clés :} \textit{Urbanisation SI, Schéma Directeur (SDSI), Agences Urbaines, AUAH, TOGAF, Matrice TIME, Stratégie 6R, MEGA HOPEX, ArchiMate 3.1, BPMN 2.0, Lois 09-08 et 05-20.}
+
+\vspace{2pt}
+\noindent\rule{\textwidth}{0.5pt}
 
 \vfill
 
-\noindent{\color{acadrule}\rule{\textwidth}{0.5pt}}
+\noindent\rule{\textwidth}{0.4pt}
 \vspace{0.35cm}
 
-% Bloc Auteurs & Encadrant
 \noindent
 \begin{minipage}[t]{0.52\textwidth}
-  {\footnotesize\scshape\bfseries\color{acadnavy} Réalisé par :}\\[5pt]
+  {\footnotesize\scshape\bfseries Réalisé par :}\\[5pt]
   \normalsize
   \textbf{Yassir HAMRI}\\
   \textbf{Amine ESSAOUIQUI}\\
@@ -219,11 +205,11 @@ Ce travail prolonge la cartographie du Système d'Information de l'Agence Urbain
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.44\textwidth}
-  {\footnotesize\scshape\bfseries\color{acadnavy} Encadré par :}\\[5pt]
+  {\footnotesize\scshape\bfseries Encadré par :}\\[5pt]
   \normalsize
   \textbf{Pr. Redouan ABAKOUY}\\[2pt]
   {\footnotesize\color{acadmuted} Enseignant-chercheur, ENSA Al Hoceima}\\[12pt]
-  {\footnotesize\scshape\bfseries\color{acadnavy} Année universitaire :} \textbf{2026 -- 2027}
+  {\footnotesize\scshape\bfseries Année universitaire :} \textbf{2026 -- 2027}
 \end{minipage}
 
 \vspace{0.25cm}
@@ -236,25 +222,25 @@ Ce travail prolonge la cartographie du Système d'Information de l'Agence Urbain
 \chapter*{Avant-propos et lecture du dossier}
 \addcontentsline{toc}{chapter}{Avant-propos et lecture du dossier}
 
-Les Agences Urbaines marocaines occupent une position charnière dans la gouvernance territoriale du Royaume : elles garantissent à la fois la cohérence de la planification urbaine (Schémas Directeurs d'Aménagement Urbain, Plans d'Aménagement, Plans de Développement des Agglomérations Rurales) et la sécurisation juridique et technique de l'acte de bâtir. Dans un contexte marqué par la généralisation de la dématérialisation administrative (Loi 55-19), le renforcement de la cybersécurité (Loi 05-20) et la protection des données personnelles (Loi 09-08), le Système d'Information (SI) n'est plus un simple outil de soutien bureautique : il devient l'infrastructure critique de la mission de service public.
+Les Agences Urbaines marocaines assurent deux missions publiques complémentaires : la planification territoriale (Schémas Directeurs d'Aménagement Urbain, Plans d'Aménagement, Plans de Développement des Agglomérations Rurales) et le contrôle technique et juridique de l'acte de bâtir. Avec la généralisation de la dématérialisation (Loi 55-19), les obligations de cybersécurité (Loi 05-20) et la protection des données personnelles (Loi 09-08), le Système d'Information (SI) conditionne directement la continuité et la qualité de ces missions.
 
-Le présent rapport s'inscrit dans la continuité directe du projet de \textbf{Cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH)}. Alors que la cartographie avait pour vocation de décrire et documenter l'existant, la démarche d'\textbf{Urbanisation et de Schéma Directeur du SI (GUSI)} répond à une exigence supérieure : \keyterm{diagnostiquer les ruptures structurelles, concevoir une architecture cible pérenne, arbitrer entre plusieurs trajectoires d'investissement et instaurer une gouvernance durable}.
+Ce dossier fait suite au projet de cartographie du SI de l'Agence Urbaine d'Al Hoceima (AUAH) mené précédemment. À partir de cet état descriptif, la démarche d'urbanisation et de Schéma Directeur (SDSI) vise à diagnostiquer les dysfonctionnements structurels, concevoir une architecture cible modulaire, comparer plusieurs trajectoires d'investissement et mettre en place un dispositif de gouvernance pérenne.
 
-La réflexion est conduite à deux niveaux indissociables :
-\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
-  \item \textbf{Niveau 1 --- Socle commun du réseau (29 Agences Urbaines sous tutelle MATNUHPV)} : exploitation des constats consolidés du rapport diagnostique national BROME (version 6.1, avril 2024), identification des 14 processus métiers normalisés, des interfaces nationales structurantes (\texttt{rokhas.ma}, \texttt{taamir.gov.ma}, \texttt{chikaya.ma}, ANCFCC) et comparaison des modèles d'organisation mutualisé, local et hybride.
-  \item \textbf{Niveau 2 --- Cas d'étude approfondi (Agence Urbaine d'Al Hoceima --- AUAH)} : analyse complète de l'organisation issue du Décret n° 2-03-221 (50 collaborateurs, 40,44 MDH de budget moyen, taux de couverture propre de 3\%, exposition sismique documentée par la CAUA), évaluation d'un portefeuille consolidé de 14 applications (1 460 kMAD/an de coût Run), modélisation complète des 5 vues, matrice TIME, stratégie 6R, planification en 12 lots sur 4 vagues (2027--2030, CAPEX 3 790 kMAD) et dispositif de gouvernance.
+L'étude couvre deux niveaux complémentaires :
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Niveau 1 (socle commun des 29 Agences Urbaines sous tutelle MATNUHPV)} : exploitation des données du rapport diagnostique BROME (version 6.1, avril 2024), recensement des 14 processus métiers normalisés, analyse des interfaces nationales (\texttt{rokhas.ma}, \texttt{taamir.gov.ma}, \texttt{chikaya.ma}, ANCFCC) et comparaison des modèles d'organisation mutualisé, local et hybride.
+  \item \textbf{Niveau 2 (cas d'étude de l'Agence Urbaine d'Al Hoceima)} : étude de l'organisation issue du Décret n° 2-03-221 (50 collaborateurs, budget moyen de 40,44 MDH, taux de couverture financière de 3\%, contrainte sismique documentée par la CAUA), évaluation de 14 applications (1 460 kMAD/an en fonctionnement), modélisation en cinq vues, matrice TIME, stratégie 6R, planification en 12 lots sur quatre vagues (2027--2030, CAPEX de 3 790 kMAD) et gouvernance cible.
 \end{itemize}
 
-\begin{execbox}{Architecture documentaire et correspondance avec les livrables du projet}
-\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
-  \item \textbf{Chapitre 1 (Livrable L1 --- Volet A)} : Fiche de cadrage, contexte institutionnel, objectifs SMART, parties prenantes, gouvernance de projet, calendrier 12 semaines et registre des risques.
-  \item \textbf{Chapitre 2 (Livrable L2 --- Volet B)} : État des lieux complet de l'existant (As-Is) en 5 vues, fiches détaillées de processus métiers, diagrammes BPMN 2.0, inventaire applicatif, données/MCD, infrastructure et flux.
-  \item \textbf{Chapitre 3 (Livrable L2 --- Volet C)} : Diagnostic approfondi selon les 6 défis SI, complexité « spaghetti », alignement stratégique Henderson--Venkatraman, matrice TIME et évaluation de maturité.
-  \item \textbf{Chapitre 4 (Livrable L3 --- Volet D)} : Architecture cible (To-Be), 10 principes TOGAF, règles d'urbanisme, conventions de nommage, Plan d'Occupation des Sols (POS) en 6 zones, étude des 6 briques structurantes et comparaison multicritères de 3 scénarios.
-  \item \textbf{Chapitre 5 (Livrable L4 --- Volet E)} : Schéma Directeur du SI (SDSI 2027--2030), analyse des écarts, stratégie 6R, fiches détaillées des 12 lots, dossier économique TCO / ROI / VAN / coût de l'inaction, modèle hybride réseau et conformité réglementaire.
-  \item \textbf{Chapitre 6 (Livrable L4 --- Volet F)} : Dispositif de gouvernance (4 instances, 6 rôles, RACI, « permis de construire » en 3 jalons, gestion des dérogations, conduite du changement et tableau de bord).
-  \item \textbf{Chapitre 7 (Livrable L5 \& Annexes)} : Kit d'importation MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, 5 CSV), registre consolidé des hypothèses à valider et références bibliographiques.
+\begin{execbox}{Structure du rapport et correspondance avec les livrables}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Chapitre 1 (Livrable L1, Volet A)} : fiche de cadrage, contexte réglementaire, objectifs SMART, parties prenantes, gouvernance projet, calendrier sur 12 semaines et registre des risques.
+  \item \textbf{Chapitre 2 (Livrable L2, Volet B)} : état des lieux (As-Is) en cinq vues, fiches détaillées de processus, diagrammes BPMN 2.0, inventaire applicatif, données/MCD, infrastructure et flux.
+  \item \textbf{Chapitre 3 (Livrable L2, Volet C)} : diagnostic selon les six défis SI, complexité d'intégration, modèle d'alignement d'Henderson et Venkatraman, matrice TIME et maturité.
+  \item \textbf{Chapitre 4 (Livrable L3, Volet D)} : architecture cible (To-Be), dix principes TOGAF, règles d'urbanisme, conventions de nommage, Plan d'Occupation des Sols (POS) en six zones, étude des six briques structurantes et comparaison pondérée de trois scénarios.
+  \item \textbf{Chapitre 5 (Livrable L4, Volet E)} : Schéma Directeur (SDSI 2027--2030), analyse des écarts, stratégie 6R, fiches des 12 lots, dossier économique (TCO, ROI, VAN, coût de l'inaction), modèle hybride réseau et conformité réglementaire.
+  \item \textbf{Chapitre 6 (Livrable L4, Volet F)} : gouvernance cible (quatre instances, six rôles, matrice RACI, « permis de construire » en trois jalons, dérogations, conduite du changement et tableau de bord).
+  \item \textbf{Chapitre 7 (Livrable L5 et Annexes)} : kit d'importation MEGA HOPEX (BPMN 2.0, ArchiMate 3.1, cinq fichiers CSV), registre consolidé des hypothèses à valider et sources documentaires.
 \end{itemize}
 \end{execbox}
 

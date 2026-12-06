@@ -1,38 +1,33 @@
-\chapter{Architecture Cible (To-Be) et Scénarios (Livrable L3 --- Volet D)}
+\chapter{Architecture Cible (To-Be) et Scénarios (Livrable L3, Volet D)}
 
 À partir des dysfonctionnements et priorités dégagés dans le diagnostic, ce chapitre définit l'\keyterm{architecture cible à l'horizon 2030}. Il établit la vision directrice, les dix principes TOGAF, les règles d'urbanisme, le Plan d'Occupation des Sols (POS) en six zones, l'étude détaillée des six briques structurantes, puis arbitre objectivement entre trois scénarios d'évolution au moyen d'une analyse multicritères pondérée et d'un test de sensibilité.
 
 \section{Vision cible 2030 et principes d'urbanisation (format TOGAF)}
 
-La vision cible à l'horizon 2030 transforme le SI des Agences Urbaines en un \keyterm{système hybride, modulaire, souverain et piloté par la donnée}. Elle repose sur un équilibre fédéral : un \textbf{socle commun mutualisé} porté au niveau du réseau MATNUHPV (Cloud souverain DGSSI, API Gateway/ESB, GED/Parapheur, IAM/SSO, ERP support) complété par des \textbf{extensions locales paramétrables} répondant aux réalités propres à chaque territoire (à Al Hoceima, la Carte d'Aptitude à l'Urbanisation sismique --- CAUA --- et les couches foncières locales).
+La vision cible à l'horizon 2030 transforme le SI des Agences Urbaines en un \keyterm{système hybride, modulaire, souverain et piloté par la donnée}. Elle repose sur un équilibre fédéral : un \textbf{socle commun mutualisé} porté au niveau du réseau MATNUHPV (Cloud souverain DGSSI, API Gateway/ESB, GED/Parapheur, IAM/SSO, ERP support) complété par des \textbf{extensions locales paramétrables} répondant aux réalités propres à chaque territoire (à Al Hoceima, la Carte d'Aptitude à l'Urbanisation sismique, CAUA, et les couches foncières locales).
 
 Conformément au formalisme TOGAF enseigné dans le module, les \textbf{10 principes d'architecture} sont exprimés selon le trio \textit{Énoncé / Justification / Implications pratiques}.
 
 \begin{longtable}{p{2.9cm} p{4.1cm} p{4.1cm} p{4.1cm}}
 \caption{Principes d'architecture cible (format TOGAF : Énoncé, Justification, Implications)}\\
-\rowcolor{auahblue}
+\toprule
 \thead{Principe} & \thead{Énoncé} & \thead{Justification} & \thead{Implications pratiques} \\
 \midrule
 \endfirsthead
-\rowcolor{auahblue}
+\toprule
 \thead{Principe} & \thead{Énoncé} & \thead{Justification} & \thead{Implications pratiques} \\
 \midrule
 \endhead
-\textbf{P1 --- Donnée unique} & Une donnée métier a une seule application maître (\textit{golden source}). & Supprimer les doublons et incohérences (ROKHAS vs SI interne). & Désigner un Data Owner par donnée ; interdire les bases parallèles. \\
-\rowcolor{softbg}
-\textbf{P2 --- Couplage faible} & Tout échange inter-applicatif passe par le gestionnaire de flux / API. & Réduire la complexité de 91 à 14 liaisons (-84,6\%). & Interdire les accès directs en BDD et les exports manuels. \\
-\textbf{P3 --- Mutualiser d'abord} & Réutiliser le socle réseau avant d'acheter ou de développer localement. & Éviter la duplication sur 29 AU et absorber la contrainte budgétaire (3\% CA). & Vérifier le catalogue MATNUHPV avant tout marché local. \\
-\rowcolor{softbg}
-\textbf{P4 --- Security \& Privacy by Design} & La sécurité (Loi 05-20) et la protection des données (Loi 09-08) sont natives. & Remédier au déficit cyber (27\% réseau) et aux exigences CNDP/DGSSI. & MFA, chiffrement, AIPD et revue RSSI obligatoires avant MEP. \\
-\textbf{P5 --- Identité unifiée} & Toute application s'authentifie via l'annuaire IAM/SSO centralisé. & Supprimer les comptes locaux non maîtrisés et tracer les accès. & Intégration OIDC/SAML obligatoire ; bannir les comptes partagés. \\
-\rowcolor{softbg}
-\textbf{P6 --- Souveraineté Cloud} & Les données et traitements sont hébergés au Maroc sur un Cloud DGSSI. & Supprimer le risque des salles locales non normées (risque sismique). & Migration progressive vers Cloud souverain + PRA distant (RTO $\le$ 4h). \\
-\textbf{P7 --- Vecteur \& Interopérabilité} & Toutes les couches SIG/PA sont produites et échangées en vecteur (OGC). & Dépasser la limite Raster de TAAMIR et permettre l'analyse spatiale. & Contrôle topologique automatisé et moulinette DWG$\to$PostGIS. \\
-\rowcolor{softbg}
-\textbf{P8 --- Zéro papier bout-en-bout} & Tout dossier d'instruction, NR ou réclamation est dématérialisé et signé. & Conformité Loi 55-19 / Loi 43-20 et délai NR sous 24h. & Suppression des registres papier et des fiches imprimées ROKHAS. \\
-\textbf{P9 --- Autonomie des îlots} & Chaque îlot fonctionnel évolue indépendamment via ses prises API. & Permettre la bascule progressive (\textit{Strangler Pattern}) sans Big Bang. & Contrat d'interface versionné (OpenAPI 3) obligatoire. \\
-\rowcolor{softbg}
-\textbf{P10 --- Pilotage par la donnée} & Les décisions s'appuient sur un entrepôt décisionnel alimenté automatiquement. & Remplacer les consolidations Excel manuelles par la veille urbaine. & Flux ETL/ELT automatisés vers la Zone Décisionnelle. \\
+\textbf{P1 : Donnée unique} & Une donnée métier a une seule application maître (\textit{golden source}). & Supprimer les doublons et incohérences (ROKHAS vs SI interne). & Désigner un Data Owner par donnée ; interdire les bases parallèles. \\
+\textbf{P2 : Couplage faible} & Tout échange inter-applicatif passe par le gestionnaire de flux / API. & Réduire la complexité de 91 à 14 liaisons (-84,6\%). & Interdire les accès directs en BDD et les exports manuels. \\
+\textbf{P3 : Mutualiser d'abord} & Réutiliser le socle réseau avant d'acheter ou de développer localement. & Éviter la duplication sur 29 AU et absorber la contrainte budgétaire (3\% CA). & Vérifier le catalogue MATNUHPV avant tout marché local. \\
+\textbf{P4 : Security \& Privacy by Design} & La sécurité (Loi 05-20) et la protection des données (Loi 09-08) sont natives. & Remédier au déficit cyber (27\% réseau) et aux exigences CNDP/DGSSI. & MFA, chiffrement, AIPD et revue RSSI obligatoires avant MEP. \\
+\textbf{P5 : Identité unifiée} & Toute application s'authentifie via l'annuaire IAM/SSO centralisé. & Supprimer les comptes locaux non maîtrisés et tracer les accès. & Intégration OIDC/SAML obligatoire ; bannir les comptes partagés. \\
+\textbf{P6 : Souveraineté Cloud} & Les données et traitements sont hébergés au Maroc sur un Cloud DGSSI. & Supprimer le risque des salles locales non normées (risque sismique). & Migration progressive vers Cloud souverain + PRA distant (RTO $\le$ 4h). \\
+\textbf{P7 : Vecteur \& Interopérabilité} & Toutes les couches SIG/PA sont produites et échangées en vecteur (OGC). & Dépasser la limite Raster de TAAMIR et permettre l'analyse spatiale. & Contrôle topologique automatisé et moulinette DWG$\to$PostGIS. \\
+\textbf{P8 : Zéro papier bout-en-bout} & Tout dossier d'instruction, NR ou réclamation est dématérialisé et signé. & Conformité Loi 55-19 / Loi 43-20 et délai NR sous 24h. & Suppression des registres papier et des fiches imprimées ROKHAS. \\
+\textbf{P9 : Autonomie des îlots} & Chaque îlot fonctionnel évolue indépendamment via ses prises API. & Permettre la bascule progressive (\textit{Strangler Pattern}) sans Big Bang. & Contrat d'interface versionné (OpenAPI 3) obligatoire. \\
+\textbf{P10 : Pilotage par la donnée} & Les décisions s'appuient sur un entrepôt décisionnel alimenté automatiquement. & Remplacer les consolidations Excel manuelles par la veille urbaine. & Flux ETL/ELT automatisés vers la Zone Décisionnelle. \\
 \bottomrule
 \end{longtable}
 
@@ -50,17 +45,14 @@ Pour rendre les dix principes opposables lors de la revue des projets (« Permis
 \caption{Catalogue technologique cible de référence (standards ouverts et souverains)}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{3.2cm} p{4.2cm} X}
-\rowcolor{auahteal}
+\toprule
 \thead{Domaine technique} & \thead{Standards \& briques cibles} & \thead{Justification d'architecture} \\
 \midrule
 \textbf{Intégration / Flux} & API Gateway (WSO2 / Kong), OpenAPI 3, REST/JSON, Webhooks & Couplage faible, traçabilité des flux ROKHAS/ANCFCC, sécurité OAuth2. \\
-\rowcolor{softbg}
 \textbf{Identité \& Sécurité} & IAM/SSO (Keycloak), OIDC/SAML 2.0, MFA, SIEM/EDR & Authentification unique, conformité Loi 05-20 (DGSSI) et pistes d'audit. \\
 \textbf{SIG \& Données} & ArcGIS Enterprise + PostgreSQL/PostGIS, normes OGC & Continuité des compétences AUAH + puissance spatiale vecteur Lambert Maroc. \\
-\rowcolor{softbg}
 \textbf{GED \& Confiance} & GED/SAE normée NF Z42-013, E-Parapheur Loi 43-20 & Valeur probante 10 ans pour les documents d'urbanisme et enquêtes publiques. \\
 \textbf{Décisionnel / BI} & Entrepôt PostgreSQL/DWH + BI (Superset / Power BI / Pentaho) & Alimentation automatique (ETL) des indicateurs Direction, tutelle et veille. \\
-\rowcolor{softbg}
 \textbf{Hébergement / PRA} & Cloud Souverain National DGSSI (IaaS/PaaS) + PRA distant & Suppression du risque sismique local, HA multi-tenant, RTO $\le$ 4h / RPO $\le$ 1h. \\
 \bottomrule
 \end{tabularx}
@@ -71,14 +63,12 @@ Pour rendre les dix principes opposables lors de la revue des projets (« Permis
 \caption{Conventions de nommage et référentiels de valeurs normalisés (MEGA HOPEX)}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{2.7cm} p{4.3cm} X}
-\rowcolor{auahblue}
+\toprule
 \thead{Objet SI} & \thead{Convention imposée} & \thead{Exemples AUAH et valeurs autorisées} \\
 \midrule
 \textbf{Applications} & \texttt{[Domaine]\_[Fonction]\_[Nom]} & \texttt{URB\_Instruction\_Rokhas}, \texttt{SIG\_BDU\_ArcGIS}, \texttt{SUP\_GED\_SAE} \\
-\rowcolor{softbg}
 \textbf{Serveurs / Nœuds} & \texttt{[Env][Domaine][Type][Num]} & \texttt{PRDSIGDB01}, \texttt{PRDURBAP01}, \texttt{PRADWHSG01} (\texttt{PRD/REC/PRA}) \\
 \textbf{Flux d'interface} & {\tiny\texttt{[Source]\_vers\_[Cible]\_[Objet]}} & {\tiny\texttt{ROKHAS\_vers\_SIG\_Emprise}}, {\tiny\texttt{BDU\_vers\_TAAMIR\_PA}} \\
-\rowcolor{softbg}
 \textbf{Référentiels} & Cycle, Criticité, Protocoles & Cycle : \texttt{CONCEPTION | PRODUCTION | MAINTENANCE | OBSOLÈTE | DÉCOMMISSIONNÉ} ; Protocoles : \texttt{REST | OGC | MQ | SFTP | MANUEL | FICHIER} \\
 \bottomrule
 \end{tabularx}
@@ -98,13 +88,13 @@ La vue fonctionnelle cible est structurée selon le \keyterm{Plan d'Occupation d
 ]
   \fill[auahblue!12, rounded corners=4pt] (0,6.1) rectangle (15.2,7.6);
   \draw[auahblue, thick, rounded corners=4pt] (0,6.1) rectangle (15.2,7.6);
-  \node[font=\sffamily\scriptsize\bfseries\color{auahblue}, anchor=west] at (0.2,7.32) {ZONE ÉCHANGE (Unique --- Prises externes du SI)};
+  \node[font=\sffamily\scriptsize\bfseries\color{auahblue}, anchor=west] at (0.2,7.32) {ZONE ÉCHANGE (Unique, Prises externes du SI)};
   \node[qbox, minimum width=4.4cm] at (2.5,6.62) {\textbf{Portail E-Services Mutualisé}\\(\texttt{auah.ma}, NR, RDV, Paiement CMI)};
   \node[qbox, minimum width=4.8cm] at (7.6,6.62) {\textbf{Plateformes Nationales}\\(ROKHAS, TAAMIR Vecteur, Chikaya)};
   \node[qbox, minimum width=4.4cm] at (12.7,6.62) {\textbf{Portail Partenaires \& BET}\\(Dépôt PA/DWG, ANCFCC, Communes)};
 
   \fill[auahteal, rounded corners=3pt] (0,5.15) rectangle (15.2,5.85);
-  \node[font=\sffamily\tiny\bfseries\color{white}] at (7.6,5.5) {GESTIONNAIRE DE FLUX --- API GATEWAY / BUS ESB \& IAM/SSO (Couplage faible : $n$ liaisons)};
+  \node[font=\sffamily\tiny\bfseries\color{white}] at (7.6,5.5) {GESTIONNAIRE DE FLUX, API GATEWAY / BUS ESB \& IAM/SSO (Couplage faible : $n$ liaisons)};
 
   \fill[auahteal!10, rounded corners=4pt] (0,2.2) rectangle (5.6,4.9);
   \draw[auahteal, thick, rounded corners=4pt] (0,2.2) rectangle (5.6,4.9);
@@ -163,7 +153,7 @@ La vue technique cible élimine définitivement les salles serveurs locales non 
 ]
   \fill[softbg, rounded corners=6pt] (0,0) rectangle (15.6,4.5);
   \draw[auahblue, very thick, rounded corners=6pt] (0,0) rectangle (15.6,4.5);
-  \node[font=\sffamily\scriptsize\bfseries\color{auahblue}, anchor=west] at (0.3,4.2) {CLOUD SOUVERAIN NATIONAL MUTUALISÉ MATNUHPV (Certifié DGSSI --- Lois 05-20 \& 09-08)};
+  \node[font=\sffamily\scriptsize\bfseries\color{auahblue}, anchor=west] at (0.3,4.2) {CLOUD SOUVERAIN NATIONAL MUTUALISÉ MATNUHPV (Certifié DGSSI, Lois 05-20 \& 09-08)};
 
   \fill[auahorange!12, rounded corners=4pt] (0.3,2.55) rectangle (15.3,3.85);
   \draw[auahorange, thick, rounded corners=4pt] (0.3,2.55) rectangle (15.3,3.85);
@@ -194,31 +184,31 @@ La vue technique cible élimine définitivement les salles serveurs locales non 
 
 Au-delà des quatre briques minimales exigées par le cahier des charges, six éléments structurants ont fait l'objet d'une étude dédiée afin d'assurer une cohérence complète du SI cible.
 
-\subsection{Brique 1 --- Référentiel foncier et parcellaire unique (BDU Vecteur)}
-Érigée en \textit{golden source} dans la Zone Référentiel, la BDU cible repose sur une base spatiale \textbf{PostgreSQL/PostGIS} en projection \textit{Lambert Maroc}. Elle unifie les limites cadastrales issues des flux ANCFCC, le statut foncier (domaine public, privé, Melk, collectif) et l'historique intégral de toutes les demandes d'autorisation rattachées à chaque parcelle --- palliant définitivement l'absence d'historique parcellaire dans \texttt{rokhas.ma}.
+\subsection{Brique 1 : Référentiel foncier et parcellaire unique (BDU Vecteur)}
+Érigée en \textit{golden source} dans la Zone Référentiel, la BDU cible repose sur une base spatiale \textbf{PostgreSQL/PostGIS} en projection \textit{Lambert Maroc}. Elle unifie les limites cadastrales issues des flux ANCFCC, le statut foncier (domaine public, privé, Melk, collectif) et l'historique intégral de toutes les demandes d'autorisation rattachées à chaque parcelle, palliant définitivement l'absence d'historique parcellaire dans \texttt{rokhas.ma}.
 
-\subsection{Brique 2 --- SIG intégré aux processus d'instruction et CAUA sismique}
+\subsection{Brique 2 : SIG intégré aux processus d'instruction et CAUA sismique}
 Le SIG cesse d'être un outil isolé réservé aux topographes. Couplé par services OGC (WFS/GeoJSON) au SI d'instruction et au module E-Note, il croise automatiquement chaque projet avec le Plan d'Aménagement vectoriel et la \keyterm{Carte d'Aptitude à l'Urbanisation (CAUA)} sismique spécifique à Al Hoceima. En amont, une \textbf{moulinette automatisée DWG $\to$ SHP/PostGIS} (inspirée de la bonne pratique de l'AU d'Oujda) contrôle la topologie des plans livrés par les BET dès leur dépôt.
 
-\subsection{Brique 3 --- GED normée et parcours dématérialisé (Loi 43-20)}
+\subsection{Brique 3 : GED normée et parcours dématérialisé (Loi 43-20)}
 La GED mutualisée remplace les partages réseau locaux (\texttt{APP-10}) et intègre le Bureau d'Ordre (\texttt{APP-09}). Elle applique un plan de classement normalisé, assure l'archivage électronique à valeur probante pendant \textbf{10 ans} (documents d'urbanisme, rapports d'enquête publique, avis conformes) et intègre un \textbf{e-parapheur électronique conforme à la Loi 43-20}, supprimant l'impression et la signature manuscrite des notes de renseignements et fiches d'instruction.
 
-\subsection{Brique 4 --- Plateforme d'échanges (API Gateway / Bus ESB)}
-Véritable colonne vertébrale de la Zone Échange, l'API Gateway centralise, sécurise (OAuth2/mTLS) et supervise tous les flux. Elle déploie trois connecteurs prioritaires : (1) \textbf{Connecteur ROKHAS} supprimant la ressaisie manuelle (\texttt{F01}/\texttt{F02}) ; (2) \textbf{Connecteur Chikaya} injectant automatiquement les réclamations dans la GEC (\texttt{F08}) ; (3) \textbf{Connecteur TAAMIR Vecteur} publiant les PA homologués en couches vectorielles (\texttt{F07}).
+\subsection{Brique 4 : Plateforme d'échanges (API Gateway / Bus ESB)}
+Point d'entrée unique de la Zone Échange, l'API Gateway centralise, sécurise (OAuth2/mTLS) et supervise tous les flux. Elle déploie trois connecteurs prioritaires : (1) \textbf{Connecteur ROKHAS} supprimant la ressaisie manuelle (\texttt{F01}/\texttt{F02}) ; (2) \textbf{Connecteur Chikaya} injectant automatiquement les réclamations dans la GEC (\texttt{F08}) ; (3) \textbf{Connecteur TAAMIR Vecteur} publiant les PA homologués en couches vectorielles (\texttt{F07}).
 
-\subsection{Brique 5 --- Portail E-Services usagers et Veille Urbaine (BI)}
+\subsection{Brique 5 : Portail E-Services usagers et Veille Urbaine (BI)}
 Le portail \texttt{auah.ma} est refondu sur le socle e-services mutualisé afin de couvrir les 11 parcours usagers (dont prise de rendez-vous en ligne, suivi des commissions, E-Note $<$ 24h avec paiement CMI et géoportail investissement). En parallèle, l'Entrepôt Décisionnel (DWH) croise données d'instruction, données financières et imagerie satellitaire (résolution 10 m) pour doter la Direction d'une \textbf{veille urbaine} mesurant l'écart \textit{planifié vs réalisé}.
 
-\subsection{Brique 6 --- Identité unifiée (IAM/SSO), Cybersécurité et PRA}
+\subsection{Brique 6 : Identité unifiée (IAM/SSO), Cybersécurité et PRA}
 Un annuaire d'identité unifié (Keycloak) impose l'authentification unique (SSO) et la double authentification (MFA) à tous les agents et partenaires. Couplé au chiffrement AES-256, à la supervision SOC/SIEM et au PRA distant hors zone sismique, il répond intégralement aux exigences de la \textbf{Loi 05-20 (DGSSI)} et de la \textbf{Loi 09-08 (CNDP)}.
 
 \section{Comparaison multicritères des 3 scénarios et analyse de sensibilité}
 
 Trois trajectoires contrastées ont été formulées et évaluées sur une échelle de 1 (très défavorable) à 5 (excellent) :
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Scénario S1 --- Fil de l'eau (Maintien local)} : correctifs de sécurité minimaux sur l'existant, maintien des serveurs locaux et des silos applicatifs (CAPEX 950 kMAD ; OPEX 4 ans : 6 608 kMAD).
-  \item \textbf{Scénario S2 --- Modernisation hybride mutualisée (Recommandé)} : adoption du socle mutualisé MATNUHPV (Cloud souverain, API Gateway, GED, ERP support, IAM) + extensions locales paramétrables AUAH (CAUA, BDU) en 4 vagues progressives (CAPEX 3 790 kMAD ; OPEX 4 ans : 4 480 kMAD).
-  \item \textbf{Scénario S3 --- Refonte complète autonome (Big Bang AUAH)} : reconstruction spécifique et isolée à l'échelle de l'AUAH seule, sans mutualisation réseau (CAPEX 7 800 kMAD ; OPEX 4 ans : 6 400 kMAD).
+  \item \textbf{Scénario S1 : Fil de l'eau (Maintien local)} : correctifs de sécurité minimaux sur l'existant, maintien des serveurs locaux et des silos applicatifs (CAPEX 950 kMAD ; OPEX 4 ans : 6 608 kMAD).
+  \item \textbf{Scénario S2 : Modernisation hybride mutualisée (Recommandé)} : adoption du socle mutualisé MATNUHPV (Cloud souverain, API Gateway, GED, ERP support, IAM) + extensions locales paramétrables AUAH (CAUA, BDU) en 4 vagues progressives (CAPEX 3 790 kMAD ; OPEX 4 ans : 4 480 kMAD).
+  \item \textbf{Scénario S3 : Refonte complète autonome (Big Bang AUAH)} : reconstruction spécifique et isolée à l'échelle de l'AUAH seule, sans mutualisation réseau (CAPEX 7 800 kMAD ; OPEX 4 ans : 6 400 kMAD).
 \end{itemize}
 
 \begin{table}[H]
@@ -226,19 +216,16 @@ Trois trajectoires contrastées ont été formulées et évaluées sur une éche
 \caption{Scoring pondéré des 3 scénarios et test de sensibilité (poids Coût porté de 20\% à 35\%)}
 \small
 \begin{tabularx}{\textwidth}{X c c c c c}
-\rowcolor{auahblue}
+\toprule
 \thead{Critère d'évaluation} & \thead{Base} & \thead{Sens.} & \thead{S1} & \thead{S2} & \thead{S3} \\
 \midrule
 Alignement stratégique & 25\% & 20\% & 1,5 & \textbf{4,5} & 3,5 \\
-\rowcolor{softbg}
 Valeur métier \& usagers & 25\% & 20\% & 1,5 & \textbf{4,5} & 4,2 \\
 Maîtrise des coûts (5 = économique) & 20\% & \textbf{35\%} & 4,0 & 3,8 & 1,5 \\
-\rowcolor{softbg}
 Maîtrise des risques (5 = sûr) & 15\% & 15\% & 1,5 & \textbf{4,2} & 2,0 \\
 Faisabilité \& délai & 15\% & 10\% & 4,5 & 4,0 & 1,8 \\
 \midrule
 \textbf{Score pondéré (Base)} & \textbf{100\%} & -- & 2,45 & \textbf{4,24} & 2,80 \\
-\rowcolor{softbg}
 \textbf{Score pondéré (Test sensibilité)} & -- & \textbf{100\%} & 2,68 & \textbf{4,16} & 2,55 \\
 \bottomrule
 \end{tabularx}

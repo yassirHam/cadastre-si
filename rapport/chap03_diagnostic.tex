@@ -11,17 +11,14 @@ L'analyse croisée des entretiens, des flux et du diagnostic BROME montre que l'
 \caption{Synthèse des dysfonctionnements AUAH et réseau selon les 6 défis des SI modernes}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{2.7cm} X X}
-\rowcolor{auahblue}
+\toprule
 \thead{Défi SI} & \thead{Dysfonctionnements constatés (AUAH \& Réseau)} & \thead{Impacts métier \& financiers} \\
 \midrule
 \textbf{1. Dette technique} & Serveurs locaux sans salle normée ; 85\% du budget SI absorbé par le \textit{Run} ; absence de TMA sur 69\% des AU ; modules legacy isolés. & Risque de panne prolongée (RTO $>$ 48h), dérive mécanique des coûts de maintenance (+5\%/an). \\
-\rowcolor{softbg}
 \textbf{2. Agilité} & Parc peu mobile (7 portables pour 50 agents) ; cycles longs de mise à jour des PA ; 83\% des flux manuels ou par fichiers plats. & Incapacité à adapter rapidement les e-services aux nouvelles circulaires (Loi 66-12, RGC). \\
 \textbf{3. Cybersécurité} & Seules 27\% des AU ont une sécurité complète réseau/serveur ; usage de WhatsApp/mails perso (35\% réseau) ; zéro PRA distant en zone sismique. & Risque élevé de rançongiciel, fuite de dossiers d'urbanisme et perte irréversible d'archives. \\
-\rowcolor{softbg}
 \textbf{4. Conformité} & Absence de registre des traitements CNDP (Loi 09-08) ; hébergement non conforme DGSSI (Loi 05-20) ; signatures papier (hors Loi 43-20). & Exposition juridique de l'établissement et blocage des audits réglementaires. \\
 \textbf{5. Alignement} & Organigramme figé de 2004 sans DSI ; culture digitale à 29/100 malgré un leadership à 74/100 ; dossiers défavorables non facturés. & Décalage profond entre ambition stratégique et capacité d'exécution opérationnelle. \\
-\rowcolor{softbg}
 \textbf{6. Transfo. digitale} & E-services incomplets (8/11 sur \texttt{auah.ma}), rupture ROKHAS, PA Raster sur TAAMIR, absence totale de BI et veille urbaine. & Insatisfaction usagers (Expérience client : 44/100) et pilotage territorial à l'aveugle. \\
 \bottomrule
 \end{tabularx}
@@ -48,11 +45,11 @@ L'AUAH cumule sept symptômes caractéristiques d'un système d'information qui 
 \[
 L_{\text{point-à-point}} = \frac{n(n-1)}{2} = \frac{14 \times 13}{2} = 91 \text{ liaisons potentielles}
 \]
-L'introduction d'un \keyterm{gestionnaire de flux / plateforme API (Architecture cible)} ramène ce plafond à une croissance linéaire $L_{\text{bus}} = n = 14$ liaisons (une prise normalisée par application), soit une \keyterm{réduction de 84,6\% de la complexité d'intégration} --- et jusqu'à 90\% si le portefeuille s'enrichit à 20 composants.
+L'introduction d'un \keyterm{gestionnaire de flux / plateforme API (Architecture cible)} ramène ce plafond à une croissance linéaire $L_{\text{bus}} = n = 14$ liaisons (une prise normalisée par application), soit une \keyterm{réduction de 84,6\% de la complexité d'intégration}, et jusqu'à 90\% si le portefeuille s'enrichit à 20 composants.
 
 \section{Alignement stratégique : modèle d'Henderson et Venkatraman}
 
-L'application du \textit{Strategic Alignment Model} (Henderson \& Venkatraman, 1993) à l'AUAH met en lumière une double rupture de cohérence, à la fois horizontale et verticale :
+L'application du \textit{Strategic Alignment Model} (Henderson \& Venkatraman, 1993) à l'AUAH fait apparaître une double rupture de cohérence, horizontale et verticale :
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
   \item \textbf{Rupture d'intégration fonctionnelle (axe horizontal)} : au niveau externe, la \textit{Stratégie Métier} est clairement portée (Leadership 74/100, ambition de transparence et d'e-services) mais ne se traduit pas en \textit{Stratégie IT} formalisée (absence de SDSI et de stratégie Cloud). Au niveau interne, des \textit{Processus Organisationnels} structurés (norme ISO 9000) s'appuient sur une \textit{Infrastructure SI} obsolète et morcelée (score Technologie : 43/100).
   \item \textbf{Rupture d'ajustement stratégique (axe vertical)} : côté métier, l'organigramme figé de 2004 (absence de DSI) et la faiblesse de la culture digitale (29/100) freinent l'exécution de la stratégie. Côté IT, faute de stratégie formalisée, le Service Informatique gère le quotidien matériel sans vision cible.
@@ -82,36 +79,29 @@ La trajectoire de réalignement retenue suit la perspective \keyterm{Exécution 
 
 \section{Évaluation du portefeuille applicatif et matrice TIME}
 
-Conformément à la règle de notation du cours et du TD4, les 14 applications du portefeuille AUAH sont évaluées de 1 à 5 sur leur \textbf{Valeur métier} (seuil « Élevée » $\ge 4$), leur \textbf{Qualité technique} (seuil « Bonne » $\ge 3$) et leur \textbf{Risque opérationnel}. Le croisement Valeur $\times$ Qualité détermine sans ambiguïté leur quadrant \textbf{TIME} (\textit{Tolérer, Investir, Migrer, Éliminer}).
+Conformément à la règle de notation du cours et du TD4, les 14 applications du portefeuille AUAH sont évaluées de 1 à 5 sur leur \textbf{Valeur métier} (seuil « Élevée » $\ge 4$), leur \textbf{Qualité technique} (seuil « Bonne » $\ge 3$) et leur \textbf{Risque opérationnel}. Le croisement Valeur $\times$ Qualité place directement chaque application dans son quadrant \textbf{TIME} (\textit{Tolérer, Investir, Migrer, Éliminer}).
 
 \begin{table}[H]
 \centering
 \caption{Grille complète d'évaluation du portefeuille applicatif AUAH et classement TIME}
 \scriptsize
 \begin{tabularx}{\textwidth}{l X c c c c c}
-\rowcolor{auahteal}
+\toprule
 \thead{Code} & \thead{Application} & \thead{Val. /5} & \thead{Qual. /5} & \thead{Risq. /5} & \thead{kMAD/an} & \thead{TIME} \\
 \midrule
 \textbf{APP-01} & ROKHAS (Plateforme nationale DGCT) & 5 & 3 & 4 & 0 & \badge{tealc}{INVESTIR} \\
-\rowcolor{softbg}
 \textbf{APP-02} & ArcGIS Enterprise + PostGIS (BDU) & 5 & 3 & 3 & 320 & \badge{tealc}{INVESTIR} \\
 \textbf{APP-03} & AutoCAD Map 3D (DAO / Topographie) & 4 & 3 & 2 & 110 & \badge{tealc}{INVESTIR} \\
-\rowcolor{softbg}
 \textbf{APP-09} & Bureau d'Ordre / GEC & 4 & 3 & 3 & 85 & \badge{tealc}{INVESTIR} \\
 \textbf{APP-04} & Portail institutionnel \texttt{auah.ma} & 5 & 2 & 3 & 140 & \badge{amberc}{MIGRER} \\
-\rowcolor{softbg}
 \textbf{APP-05} & Module E-Note (Note de Renseignement) & 5 & 2 & 4 & 90 & \badge{amberc}{MIGRER} \\
 \textbf{APP-06} & SI Métier Interne (Suivi Instruction) & 5 & 2 & 4 & 260 & \badge{amberc}{MIGRER} \\
-\rowcolor{softbg}
 \textbf{APP-07} & TAAMIR (Géoportail national Raster) & 4 & 2 & 3 & 0 & \badge{amberc}{MIGRER} \\
 \textbf{APP-10} & Archives / GED locale & 4 & 1 & 5 & 70 & \badge{amberc}{MIGRER} \\
-\rowcolor{softbg}
 \textbf{APP-11} & Gestion Budget, Compta \& Marchés & 4 & 2 & 3 & 180 & \badge{amberc}{MIGRER} \\
 \textbf{APP-08} & CHIKAYA (Réclamations national) & 3 & 3 & 2 & 0 & \badge{slateb}{TOLÉRER} \\
-\rowcolor{softbg}
 \textbf{APP-12} & Gestion RH \& Paie locale & 3 & 2 & 3 & 95 & \badge{crimson}{ÉLIMINER} \\
 \textbf{APP-13} & Messagerie \& Collaboration locale & 3 & 2 & 4 & 65 & \badge{crimson}{ÉLIMINER} \\
-\rowcolor{softbg}
 \textbf{APP-14} & Registres Excel / Papier (Shadow IT) & 2 & 1 & 5 & 45 & \badge{crimson}{ÉLIMINER} \\
 \bottomrule
 \end{tabularx}
@@ -137,10 +127,10 @@ Conformément à la règle de notation du cours et du TD4, les 14 applications d
   \draw[auahblue, very thick, dashed] (axis cs:2.5,1.2) -- (axis cs:2.5,5.4);
   \draw[auahblue, very thick, dashed] (axis cs:0.5,3.5) -- (axis cs:5.2,3.5);
 
-  \node[font=\sffamily\bfseries\tiny\color{auahorange}] at (axis cs:1.5,5.24) {MIGRER (6 apps --- 740 kMAD)};
-  \node[font=\sffamily\bfseries\tiny\color{auahteal}]   at (axis cs:3.85,5.24) {INVESTIR (4 apps --- 515 kMAD)};
-  \node[font=\sffamily\bfseries\tiny\color{auahmagenta}]at (axis cs:1.5,1.42) {ÉLIMINER (3 apps --- 205 kMAD)};
-  \node[font=\sffamily\bfseries\tiny\color{auahblue}]   at (axis cs:3.85,1.42) {TOLÉRER (1 app --- 0 kMAD)};
+  \node[font=\sffamily\bfseries\tiny\color{auahorange}] at (axis cs:1.5,5.24) {MIGRER (6 apps, 740 kMAD)};
+  \node[font=\sffamily\bfseries\tiny\color{auahteal}]   at (axis cs:3.85,5.24) {INVESTIR (4 apps, 515 kMAD)};
+  \node[font=\sffamily\bfseries\tiny\color{auahmagenta}]at (axis cs:1.5,1.42) {ÉLIMINER (3 apps, 205 kMAD)};
+  \node[font=\sffamily\bfseries\tiny\color{auahblue}]   at (axis cs:3.85,1.42) {TOLÉRER (1 app, 0 kMAD)};
 
   \addplot[only marks, mark=*, mark size=4pt, color=auahteal] coordinates {(3.0,5.0) (3.2,4.85) (3.0,4.0) (3.25,3.88)};
   \addplot[only marks, mark=square*, mark size=4pt, color=auahorange] coordinates {(2.0,5.0) (2.15,4.82) (1.85,4.82) (2.0,4.0) (1.0,4.0) (2.15,3.85)};
@@ -157,7 +147,7 @@ Conformément à la règle de notation du cours et du TD4, les 14 applications d
   \node[font=\tiny, anchor=west] at (axis cs:3.18,3.0) {APP-08 Chikaya};
 \end{axis}
 \end{tikzpicture}
-\caption{Matrice TIME du portefeuille applicatif AUAH (14 applications --- 1 460 kMAD/an)}
+\caption{Matrice TIME du portefeuille applicatif AUAH (14 applications : 1 460 kMAD/an)}
 \end{figure}
 
 \begin{methodbox}{Enseignement budgétaire clé de la matrice TIME}
@@ -192,7 +182,7 @@ La comparaison sur les 7 axes du référentiel BROME (2024) éclaire les racines
 \caption{Positionnement de l'AUAH vs moyenne nationale des 29 AU sur les 7 axes BROME}
 \end{figure}
 
-\textbf{Diagnostic des causes racines du score Culture Digitale (29/100)} : le décrochage de 32 points par rapport à la moyenne nationale (61/100) ne s'explique pas par un manque de volonté de la Direction (Leadership à 74/100), mais par trois facteurs structurels : (1) l'absence de plan de formation numérique structuré sur les outils SIG, GED et cybersécurité ; (2) le sous-équipement en postes mobiles (7 portables pour 50 agents) et l'absence de suite collaborative moderne ; (3) l'absence de relais métiers (« ambassadeurs digitaux ») entre le Service Informatique et les départements DET/DGUR.
+\textbf{Causes racines du score Culture Digitale (29/100)} : le décrochage de 32 points par rapport à la moyenne nationale (61/100), malgré un score de Leadership élevé (74/100), résulte de trois facteurs concrets : (1) l'absence de plan de formation structuré sur les outils SIG, GED et cybersécurité ; (2) le sous-équipement en postes mobiles (7 portables pour 50 agents) et l'absence de suite collaborative moderne ; (3) l'absence de relais métiers (« ambassadeurs digitaux ») entre le Service Informatique et les départements DET et DGUR.
 
 \subsection{Matrice de maturité SI en 5 dimensions et priorisation}
 La synthèse en 5 dimensions (échelle de 1 à 5) pondérée par la criticité (1 à 3) permet de hiérarchiser mathématiquement les chantiers de transformation : $\text{Score Priorité} = \text{Écart} \times \text{Criticité}$.
@@ -202,14 +192,12 @@ La synthèse en 5 dimensions (échelle de 1 à 5) pondérée par la criticité (
 \caption{Évaluation de maturité SI de l'AUAH sur 5 dimensions (échelle 1 à 5) et priorisation}
 \small
 \begin{tabularx}{\textwidth}{X c c c c c}
-\rowcolor{auahblue}
+\toprule
 \thead{Dimension de maturité} & \thead{As-Is} & \thead{Cible 2030} & \thead{Écart} & \thead{Criticité} & \thead{Priorité} \\
 \midrule
 Gouvernance SI & 1,5 & 4,0 & 2,5 & 3 & \textbf{7,5} \\
-\rowcolor{softbg}
 Architecture \& Interopérabilité & 1,5 & 4,0 & 2,5 & 3 & \textbf{7,5} \\
 Sécurité \& Conformité (09-08 / 05-20) & 1,5 & 4,0 & 2,5 & 3 & \textbf{7,5} \\
-\rowcolor{softbg}
 Données \& SIG / Foncier & 2,0 & 4,5 & 2,5 & 3 & \textbf{7,5} \\
 Stratégie \& Alignement & 3,0 & 4,5 & 1,5 & 3 & 4,5 \\
 \bottomrule

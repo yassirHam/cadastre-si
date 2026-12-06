@@ -1,4 +1,4 @@
-\chapter{État des Lieux de l'Existant --- As-Is (Livrable L2, Volet B)}
+\chapter{État des Lieux de l'Existant : As-Is (Livrable L2, Volet B)}
 
 Ce chapitre établit la photographie de référence du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) selon les \keyterm{cinq vues fondamentales de l'urbanisation} : organisationnelle, métier/processus, applicative, données et technique/flux. Il prolonge et consolide la cartographie réalisée précédemment en réconciliant strictement les constats du rapport national BROME (2024), l'organigramme officiel (Décret n° 2-03-221) et les travaux de modélisation antérieurs.
 
@@ -20,7 +20,7 @@ L'organigramme officiel de l'AUAH, institué par le \textbf{Décret n° 2-03-221
 ]
   \node[topbox] (dir) {Directeur de l'AUAH};
   \node[box, left=1.4cm of dir, fill=auahorange!12, draw=auahorange] (cm) {Chargé de Mission\\(Qualité / Coordination)};
-  \node[box, right=1.4cm of dir, fill=auahmagenta!12, draw=auahmagenta] (it) {\textbf{Service Informatique}\\(Rattaché Direction --- pas de DSI)};
+  \node[box, right=1.4cm of dir, fill=auahmagenta!12, draw=auahmagenta] (it) {\textbf{Service Informatique}\\(Rattaché Direction, pas de DSI)};
 
   \node[deptbox, below=1.0cm of dir, xshift=-5.8cm, minimum width=4.5cm] (det) {Dépt. Études \& Topographie (DET)};
   \node[deptbox, below=1.0cm of dir, xshift=5.8cm, minimum width=4.5cm] (dgur) {Dépt. Gestion Urbaine \& Régl. (DGUR)};
@@ -57,14 +57,14 @@ L'organigramme officiel de l'AUAH, institué par le \textbf{Décret n° 2-03-221
   \draw[auahteal] (dg2.south) -- (s5.north);
 \end{tikzpicture}%
 }
-\caption{Organigramme structurel de l'AUAH (Décret n° 2-03-221) --- Modèle Org-Chart MEGA HOPEX}
+\caption{Organigramme structurel de l'AUAH (Décret n° 2-03-221) : Modèle Org-Chart MEGA HOPEX}
 \end{figure}
 
 \subsection{Rôle et enjeux SI de chaque entité organisationnelle}
-À la manière de la cartographie initiale de l'AUAH, il convient de caractériser le rôle opérationnel et les besoins SI propres à chaque pôle :
+Chaque direction et service de l'AUAH porte des responsabilités précises qui déterminent ses besoins en système d'information :
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Département des Études et de la Topographie (DET)} : cœur producteur de la donnée géographique et réglementaire. Il pilote l'élaboration des documents d'urbanisme (SDAU, PA, PDAR, PZ, CAUA), les études foncières, la gestion de la Banque de Données Urbaines (BDU) et la délivrance des Notes de Renseignements (Service Topographie). Son enjeu SI majeur est l'\keyterm{unicité du référentiel foncier vecteur} et la fin des conversions manuelles DWG/SHP.
-  \item \textbf{Département de la Gestion Urbaine et de la Réglementation (DGUR)} : bras opérationnel de l'acte de bâtir. Il instruit les demandes d'autorisation (construire, lotir, morceler), suit les grands projets et les infractions (adapté à la Loi 66-12), et gère le contentieux juridique ainsi que l'orientation des usagers. Son enjeu SI critique est l'\keyterm{élimination de la rupture manuelle avec ROKHAS} et la traçabilité juridique complète des dossiers.
+  \item \textbf{Département des Études et de la Topographie (DET)} : producteur principal de la donnée géographique et réglementaire. Il pilote l'élaboration des documents d'urbanisme (SDAU, PA, PDAR, PZ, CAUA), les études foncières, la gestion de la Banque de Données Urbaines (BDU) et la délivrance des Notes de Renseignements (Service Topographie). Son enjeu SI prioritaire porte sur l'\keyterm{unicité du référentiel foncier vecteur} et l'arrêt des conversions manuelles DWG/SHP.
+  \item \textbf{Département de la Gestion Urbaine et de la Réglementation (DGUR)} : chargé de l'instruction des demandes d'autorisation (construire, lotir, morceler), du suivi des grands projets et des infractions (adapté à la Loi 66-12), ainsi que du contentieux juridique et de l'orientation des usagers. Son besoin prioritaire concerne l'\keyterm{élimination de la rupture manuelle avec ROKHAS} et la traçabilité juridique complète des dossiers.
   \item \textbf{Division des Affaires Administratives et Financières (DAAF)} : garante des ressources (budget de 40,44 MDH, marchés publics, comptabilité, paie et formation des 50 agents, documentation et archives). Elle souffre aujourd'hui d'un fonctionnement en silos locaux et d'une absence d'interface automatique entre facturation métier et comptabilité.
   \item \textbf{Service Informatique (rattaché au Directeur)} : entité de taille réduite ne disposant ni du statut de Division DSI, ni de ressource RSSI ou Urbaniste à temps plein. Il assure la maintenance quotidienne des postes, du réseau, du portail \texttt{auah.ma} et des serveurs locaux dans un mode majoritairement réactif.
 \end{itemize}
@@ -79,23 +79,18 @@ Le référentiel BROME identifie \textbf{14 processus métiers normalisés} comm
 \caption{Carte des capacités métier de l'AUAH et analyse des écarts (Importance -- Maturité)}
 \scriptsize
 \begin{tabularx}{\textwidth}{l X l c c c c}
-\rowcolor{auahteal}
+\toprule
 \thead{Code} & \thead{Capacité métier} & \thead{Propriétaire} & \thead{Imp.} & \thead{Mat.} & \thead{Écart} & \thead{Priorité} \\
 \midrule
 \textbf{CAP-10} & Sécurité, conformité (09-08/05-20) \& continuité SI & Service IT / RSSI & 5 & 1 & \textbf{+4} & \badge{crimson}{CRITIQUE} \\
-\rowcolor{softbg}
 \textbf{CAP-02} & Gestion foncière, cadastrale \& topographique (BDU) & DET / Foncier-Topo & 5 & 2 & \textbf{+3} & \badge{crimson}{CRITIQUE} \\
 \textbf{CAP-03} & Instruction des autorisations (construire, lotir, morceler) & DGUR / Instruction & 5 & 2 & \textbf{+3} & \badge{crimson}{CRITIQUE} \\
-\rowcolor{softbg}
 \textbf{CAP-06} & Relation usagers, e-services \& réclamations & Direction / DAAF & 5 & 2 & \textbf{+3} & \badge{crimson}{CRITIQUE} \\
 \textbf{CAP-08} & Veille territoriale, BI \& pilotage stratégique & Direction / CM & 4 & 1 & \textbf{+3} & \badge{crimson}{CRITIQUE} \\
-\rowcolor{softbg}
 \textbf{CAP-01} & Planification urbaine (SDAU, PA, PDAR, PZ, CAUA) & DET / Div. Études & 5 & 3 & +2 & \badge{amberc}{HAUTE} \\
 \textbf{CAP-04} & Délivrance des Notes de Renseignements ($<$48h) & DET / Topographie & 5 & 3 & +2 & \badge{amberc}{HAUTE} \\
-\rowcolor{softbg}
 \textbf{CAP-05} & Suivi des grands projets \& infractions (Loi 66-12) & DGUR / Contrôle & 4 & 2 & +2 & \badge{amberc}{HAUTE} \\
 \textbf{CAP-07} & Gestion juridique, réglementaire \& contentieux & DGUR / Juridique & 4 & 2 & +2 & \badge{amberc}{HAUTE} \\
-\rowcolor{softbg}
 \textbf{CAP-09} & Fonctions support (RH, Budget, Marchés, GEC, Archives) & DAAF & 3 & 2 & +1 & \badge{slateb}{MODÉRÉE} \\
 \bottomrule
 \end{tabularx}
@@ -109,7 +104,7 @@ Cinq capacités affichent un \textbf{écart critique ($\ge +3$)} : la sécurité
 
 Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, quatre processus critiques sont documentés selon le schéma structuré : \textit{Déclenchement $\to$ Activités principales $\to$ Livrables $\to$ Enjeu SI}.
 
-\subsubsection{Fiche Processus P01 --- Instruction des demandes d'autorisation d'urbanisme (As-Is)}
+\subsubsection{Fiche Processus P01 : Instruction des demandes d'autorisation d'urbanisme (As-Is)}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
   \item \textbf{Phase de déclenchement} : dépôt dématérialisé d'un dossier de demande d'autorisation (construire, lotir, morceler) par l'architecte ou le pétitionnaire sur la plateforme nationale \texttt{rokhas.ma}.
   \item \textbf{Description détaillée des activités} : (1) réception de la notification ROKHAS par le Bureau de Suivi ; (2) \warnterm{impression papier et paraphe de la fiche de suivi} ; (3) \warnterm{ressaisie manuelle complète} des métadonnées du dossier dans le SI interne de l'AUAH ; (4) vérification technique de l'emprise foncière, du zonage PA et de la zone sismique CAUA sous ArcGIS (sans lien automatique avec ROKHAS) ; (5) passage en commission d'instruction (petit ou grand projet) ; (6) émission de l'avis favorable (avec facturation manuelle) ou défavorable (non facturé à ce jour, induisant un manque à gagner annuel évalué par BROME) ; (7) saisie de la décision finale sur \texttt{rokhas.ma}.
@@ -162,10 +157,10 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
   \draw[arr] (t5) -| (e);
 \end{tikzpicture}%
 }
-\caption{BPMN 2.0 (P01) --- Instruction des autorisations en As-Is : mise en évidence de la rupture ROKHAS}
+\caption{BPMN 2.0 (P01) : Instruction des autorisations en As-Is : mise en évidence de la rupture ROKHAS}
 \end{figure}
 
-\subsubsection{Fiche Processus P02 --- Délivrance de la Note de Renseignement Urbanistique (To-Be cible)}
+\subsubsection{Fiche Processus P02 : Délivrance de la Note de Renseignement Urbanistique (To-Be cible)}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
   \item \textbf{Phase de déclenchement} : soumission d'une demande de Note de Renseignement sur le portail e-services \texttt{auah.ma} avec localisation directe de la parcelle sur le WebSIG (coordonnées Lambert ou référence de titre foncier).
   \item \textbf{Description détaillée des activités} : (1) authentification SSO et paiement électronique en ligne (TPE/CMI) ; (2) exécution automatique d'une requête d'intersection spatiale entre la parcelle, le Plan d'Aménagement vectoriel (BDU), le cadastre ANCFCC et les contraintes sismiques CAUA ; (3) contrôle qualité réglementaire par le Service Topographie et apposition de la \keyterm{signature électronique conforme Loi 43-20} ; (4) génération automatisée du PDF sécurisé muni d'un QR Code de vérification et archivage probant en GED (10 ans).
@@ -210,10 +205,10 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
   \draw[arr] (a4) -| (e);
 \end{tikzpicture}%
 }
-\caption{BPMN 2.0 (P02) --- Note de Renseignement Urbanistique cible (parcours automatisé $<$ 24h)}
+\caption{BPMN 2.0 (P02) : Note de Renseignement Urbanistique cible (parcours automatisé $<$ 24h)}
 \end{figure}
 
-\subsubsection{Fiche Processus P03 --- Élaboration et homologation d'un Plan d'Aménagement (PA)}
+\subsubsection{Fiche Processus P03 : Élaboration et homologation d'un Plan d'Aménagement (PA)}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
   \item \textbf{Déclenchement} : programmation annuelle du DET ou demande des collectivités territoriales pour couvrir ou réviser un territoire communal.
   \item \textbf{Activités clés} : lancement du marché d'études (BET), collecte des fonds topographiques et fonciers (ANCFCC), intégration des contraintes géotechniques CAUA, concertation locale (CLL), enquête publique, intégration des remarques, homologation par décret et publication.
@@ -221,7 +216,7 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
   \item \textbf{Enjeu SI} : absence actuelle de contrôle topologique automatisé des livrables DWG des BET (importations manuelles laborieuses) et publication dégradée en format Raster sur TAAMIR.
 \end{itemize}
 
-\subsubsection{Fiche Processus P06 --- Gestion des réclamations et relation usagers}
+\subsubsection{Fiche Processus P06 : Gestion des réclamations et relation usagers}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
   \item \textbf{Déclenchement} : dépôt d'une réclamation par un citoyen via le portail national \texttt{chikaya.ma}, par courrier physique au Bureau d'Ordre ou directement au guichet.
   \item \textbf{Activités clés} : enregistrement (recopie manuelle sur registre papier ou tableur Excel), orientation vers le département concerné (DET/DGUR), instruction de la réponse, validation directoriale et clôture sur \texttt{chikaya.ma}.
@@ -233,55 +228,50 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
 
 Le portefeuille consolidé de l'AUAH recense \textbf{14 applications et ensembles applicatifs} représentant un coût annuel estimé de fonctionnement (\textit{Run}) de \textbf{1 460 kMAD/an} (hors plateformes nationales mises à disposition gratuitement par l'État). Chaque application porte son code canonique et sa dénomination normalisée \textbf{MEGA HOPEX} (\texttt{[Domaine]\_[Fonction]\_[Nom]}).
 
-\begin{longtable}{l p{4.1cm} p{2.0cm} p{2.1cm} c c c}
+{\footnotesize
+\begin{longtable}{l p{3.6cm} p{1.8cm} p{1.8cm} c c c}
 \caption{Inventaire du portefeuille applicatif As-Is de l'AUAH (importé dans MEGA HOPEX)}\\
-\rowcolor{auahblue}
+\toprule
 \thead{Code} & \thead{Application (Nom HOPEX)} & \thead{Famille} & \thead{Hébergement} & \thead{Crit.} & \thead{kMAD} & \thead{Preuve} \\
 \midrule
 \endfirsthead
-\rowcolor{auahblue}
+\toprule
 \thead{Code} & \thead{Application} & \thead{Famille} & \thead{Hébergement} & \thead{Crit.} & \thead{kMAD} & \thead{Preuve} \\
 \midrule
 \endhead
 \textbf{APP-01} & ROKHAS\\{\scriptsize\texttt{URB\_Instruction\_Rokhas}} & E-Instruction & Cloud DGCT & Crit. & 0 & Avéré \\
-\rowcolor{softbg}
 \textbf{APP-02} & ArcGIS + PostGIS\\{\scriptsize\texttt{SIG\_BDU\_ArcGIS}} & SIG / BDU & On-Premise & Crit. & 320 & Avéré \\
 \textbf{APP-03} & AutoCAD Map 3D\\{\scriptsize\texttt{SIG\_DAO\_AutoCAD}} & SIG / DAO & Postes locaux & Imp. & 110 & Avéré \\
-\rowcolor{softbg}
 \textbf{APP-04} & Portail \texttt{auah.ma}\\{\scriptsize\texttt{EXG\_Portail\_AUAH}} & E-Services & Web / Local & Crit. & 140 & Avéré \\
 \textbf{APP-05} & Module E-Note\\{\scriptsize\texttt{URB\_NoteRens\_ENote}} & E-Serv./SIG & On-Premise & Crit. & 90 & Avéré \\
-\rowcolor{softbg}
 \textbf{APP-06} & SI Métier Interne\\{\scriptsize\texttt{URB\_Suivi\_Interne}} & Métier & On-Premise & Crit. & 260 & Avéré \\
 \textbf{APP-07} & TAAMIR\\{\scriptsize\texttt{EXG\_Geoportail\_Taamir}} & SIG National & Cloud Tutelle & Imp. & 0 & Avéré \\
-\rowcolor{softbg}
 \textbf{APP-08} & CHIKAYA\\{\scriptsize\texttt{EXG\_Reclamation\_Chikaya}} & E-Serv. Nat. & Cloud National & Std. & 0 & Avéré \\
 \textbf{APP-09} & Bureau d'Ordre / GEC\\{\scriptsize\texttt{SUP\_Courrier\_GEC}} & GED / GEC & On-Premise & Imp. & 85 & Avéré \\
-\rowcolor{softbg}
 \textbf{APP-10} & Archives / GED locale\\{\scriptsize\texttt{SUP\_Archives\_GED}} & GED / Arch. & On-Premise & Imp. & 70 & Hyp. H-06 \\
 \textbf{APP-11} & Budget, Compta, Marchés\\{\scriptsize\texttt{SUP\_Finance\_Compta}} & Admin. \& Fin. & On-Premise & Imp. & 180 & Hyp. H-07 \\
-\rowcolor{softbg}
 \textbf{APP-12} & Gestion RH \& Paie\\{\scriptsize\texttt{SUP\_RH\_Paie}} & Admin. \& Fin. & On-Premise & Std. & 95 & Hyp. H-08 \\
 \textbf{APP-13} & Messagerie \& Collab.\\{\scriptsize\texttt{SUP\_Messagerie\_Collab}} & Messagerie & Local / Mixte & Imp. & 65 & Avéré \\
-\rowcolor{softbg}
 \textbf{APP-14} & Registres Excel / Papier\\{\scriptsize\texttt{URB\_Shadow\_Bureautique}} & Shadow IT & Postes locaux & Faib. & 45 & Avéré \\
 \midrule
 \multicolumn{5}{r}{\textbf{Coût annuel de fonctionnement estimé (Run As-Is) :}} & \textbf{1 460} & \\
 \bottomrule
 \end{longtable}
+}
 
-\begin{methodbox}{Lecture par famille applicative}
-La structure budgétaire du Run (1 460 kMAD/an) met en lumière trois foyers de dépenses : le pôle \textbf{SIG / DAO} (\texttt{APP-02} + \texttt{APP-03} = 430 kMAD, soit 29,5\%), le pôle \textbf{Métier \& E-Services locaux} (\texttt{APP-04} + \texttt{APP-05} + \texttt{APP-06} = 490 kMAD, soit 33,6\%) et les \textbf{fonctions Support isolées} (\texttt{APP-09} à \texttt{APP-13} = 495 kMAD, soit 33,9\%). Plus d'un tiers du budget SI local sert ainsi à maintenir des outils supports non mutualisés, redondants avec les 28 autres Agences Urbaines.
+\begin{methodbox}{Répartition budgétaire par famille applicative}
+La structure du Run (1 460 kMAD/an) fait ressortir trois postes de dépenses : le pôle \textbf{SIG / DAO} (\texttt{APP-02} + \texttt{APP-03} = 430 kMAD, soit 29,5\%), le pôle \textbf{Métier \& E-Services locaux} (\texttt{APP-04} + \texttt{APP-05} + \texttt{APP-06} = 490 kMAD, soit 33,6\%) et les \textbf{fonctions Support isolées} (\texttt{APP-09} à \texttt{APP-13} = 495 kMAD, soit 33,9\%). Plus d'un tiers du budget SI local sert à maintenir des outils supports non mutualisés, redondants avec ceux des 28 autres Agences Urbaines.
 \end{methodbox}
 
 \section{Vue Données : BDU et analyse des 5 MCD officiels AUAH}
 
 La \keyterm{Banque de Données Urbaines (BDU)} constitue le patrimoine informationnel critique de l'AUAH. Elle regroupe les couches géographiques (projection officielle \textit{Lambert Maroc}), les documents d'urbanisme homologués, la Carte d'Aptitude à l'Urbanisation (CAUA) et les cinq Modèles Conceptuels de Données (MCD) recensés dans le rapport de cartographie antérieur :
 \begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
-  \item \textbf{MCD Gestion des Dossiers d'Instruction} : entités \textit{Dossier, Pétitionnaire, Architecte, Commission, Avis, Commune} --- aujourd'hui dupliqué manuellement depuis \texttt{rokhas.ma} sans clé parcellaire unifiée ;
+  \item \textbf{MCD Gestion des Dossiers d'Instruction} : entités \textit{Dossier, Pétitionnaire, Architecte, Commission, Avis, Commune}, aujourd'hui dupliqué manuellement depuis \texttt{rokhas.ma} sans clé parcellaire unifiée ;
   \item \textbf{MCD Études Urbaines} : suivi des marchés de planification (PA, SDAU, PDAR), phasage des BET, enquêtes publiques et dates d'homologation ;
-  \item \textbf{MCD Études Foncières} : parcelles, titres fonciers, statuts juridiques (domaine public, domaine privé de l'État, collectif, Melk) --- actuellement non synchronisé automatiquement avec l'ANCFCC ;
-  \item \textbf{MCD Suivi des Infractions (Loi 66-12)} : constats, procès-verbaux, zones concernées et suivi contentieux --- fortement dépendant d'extractions manuelles ;
-  \item \textbf{MCD GED / Courrier} : enregistrement du courrier entrant/sortant et pièces jointes --- déconnecté des dossiers métier et sans valeur probante normalisée sur 10 ans.
+  \item \textbf{MCD Études Foncières} : parcelles, titres fonciers, statuts juridiques (domaine public, domaine privé de l'État, collectif, Melk), actuellement non synchronisé automatiquement avec l'ANCFCC ;
+  \item \textbf{MCD Suivi des Infractions (Loi 66-12)} : constats, procès-verbaux, zones concernées et suivi contentieux, fortement dépendant d'extractions manuelles ;
+  \item \textbf{MCD GED / Courrier} : enregistrement du courrier entrant/sortant et pièces jointes, déconnecté des dossiers métier et sans valeur probante normalisée sur 10 ans.
 \end{enumerate}
 
 L'audit révèle quatre anomalies majeures de gouvernance des données : \textbf{absence d'identifiant parcellaire maître unique} entre instruction, SIG et facturation ; \textbf{duplication systématique} des dossiers entre ROKHAS et \texttt{APP-06} ; \textbf{volatilité des archives ROKHAS} (6 mois) ; et \textbf{absence de registre des traitements CNDP} (Loi 09-08) pour les données personnelles des pétitionnaires et usagers.
@@ -289,7 +279,7 @@ L'audit révèle quatre anomalies majeures de gouvernance des données : \textbf
 \section{Vue Technique et Matrice des Flux (As-Is)}
 
 \subsection{Infrastructure matérielle et hébergement local}
-Selon le diagnostic BROME (2024), l'AUAH dispose d'un parc composé de \textbf{46 ordinateurs fixes, 7 ordinateurs portables (soit seulement 14\% de taux de mobilité), 21 imprimantes, 6 scanners et 2 traceurs grand format} pour 50 collaborateurs. À l'instar des 29 Agences Urbaines (100\% du réseau), l'hébergement des serveurs critiques (\texttt{APP-02}, \texttt{APP-05}, \texttt{APP-06}, \texttt{APP-09} à \texttt{APP-12}) demeure local dans une salle serveur non normée (absence de redondance électrique/climatique conforme, absence de PRA distant). Compte tenu de l'\warnterm{exposition sismique historique de la province d'Al Hoceima}, cette concentration locale constitue un risque majeur d'indisponibilité prolongée (RTO estimé $>$ 48h) et de perte irréversible d'archives foncières.
+Selon le diagnostic BROME (2024), l'AUAH dispose d'un parc composé de \textbf{46 ordinateurs fixes, 7 ordinateurs portables (soit 14\% de taux de mobilité), 21 imprimantes, 6 scanners et 2 traceurs grand format} pour 50 collaborateurs. Comme dans l'ensemble des 29 Agences Urbaines (100\% du réseau), l'hébergement des serveurs critiques (\texttt{APP-02}, \texttt{APP-05}, \texttt{APP-06}, \texttt{APP-09} à \texttt{APP-12}) demeure local dans une salle serveur non normée (sans redondance électrique/climatique conforme ni PRA distant). Compte tenu de l'\warnterm{exposition sismique de la province d'Al Hoceima}, cette concentration locale expose l'agence à une indisponibilité prolongée (RTO estimé $>$ 48h) et à une perte d'archives foncières.
 
 \subsection{Cartographie détaillée des 12 flux inter-applicatifs As-Is}
 L'inventaire des échanges recense \textbf{12 flux inter-applicatifs majeurs} (\texttt{F01} à \texttt{F12}) : \textbf{6 sont purement manuels (50\%)}, \textbf{4 transitent par transfert de fichiers plats (33\%)}, \textbf{1 est semi-automatique (8\%)} et \textbf{1 seul est réellement automatique (8\%)}. Au total, \warnterm{83\% des échanges reposent sur des ressaisies ou des transferts de fichiers non supervisés}.
@@ -299,26 +289,20 @@ L'inventaire des échanges recense \textbf{12 flux inter-applicatifs majeurs} (\
 \caption{Matrice détaillée des 12 flux inter-applicatifs As-Is et anomalies constatées}
 \scriptsize
 \begin{tabularx}{\textwidth}{l l l p{3.1cm} c X}
-\rowcolor{auahteal}
+\toprule
 \thead{Flux} & \thead{Source} & \thead{Cible} & \thead{Objet échangé} & \thead{Mode} & \thead{Anomalie / Règle violée} \\
 \midrule
 \textbf{F01} & APP-01 & APP-06 & Dossiers d'instruction & \badge{crimson}{Manuel} & Double saisie quotidienne ; zéro API ROKHAS \\
-\rowcolor{softbg}
 \textbf{F02} & APP-01 & APP-02 & Emprises projets SIG & \badge{crimson}{Manuel} & Aucune liaison géographique ROKHAS $\leftrightarrow$ ArcGIS \\
 \textbf{F03} & APP-03 & APP-02 & Plans DWG $\to$ BDU & \badge{amberc}{Fichier} & Conversion manuelle risquée (erreurs topologiques) \\
-\rowcolor{softbg}
 \textbf{F04} & APP-02 & APP-05 & Zonage PA / CAUA & \badge{amberc}{Fichier} & Synchronisation périodique non temps réel \\
 \textbf{F05} & APP-04 & APP-05 & Demandes E-Note & \badge{tealc}{Auto} & Seul flux automatisé mais sans paiement intégré complet \\
-\rowcolor{softbg}
 \textbf{F06} & APP-04 & APP-06 & E-services usagers & \badge{amberc}{Semi-au.} & Couplage partiel ; traitement final manuel \\
 \textbf{F07} & APP-02 & APP-07 & Plans PA vers TAAMIR & \badge{amberc}{Fichier} & Publication dégradée en format Raster sans cadastre \\
-\rowcolor{softbg}
 \textbf{F08} & APP-08 & APP-14 & Réclamations Chikaya & \badge{crimson}{Manuel} & Recopie manuelle sur registre papier / Excel \\
 \textbf{F09} & APP-06 & APP-11 & Ordres de recette & \badge{crimson}{Manuel} & Rupture facturation/compta ; défavorables non facturés \\
-\rowcolor{softbg}
 \textbf{F10} & APP-06 & APP-14 & Statistiques activité & \badge{crimson}{Manuel} & Consolidations Excel manuelles (absence de BI) \\
 \textbf{F11} & APP-09 & APP-10 & Courriers vers archives & \badge{crimson}{Manuel} & Classement manuel sans valeur probante 10 ans \\
-\rowcolor{softbg}
 \textbf{F12} & APP-12 & APP-11 & États de paie / budget & \badge{amberc}{Fichier} & Transfert fichier plat sans contrôle d'intégrité \\
 \bottomrule
 \end{tabularx}
@@ -381,14 +365,12 @@ Afin d'éviter toute confusion entre faits établis et extrapolations issues de 
 \caption{Hypothèses explicites de l'état des lieux As-Is (à valider par audit terrain)}
 \scriptsize
 \begin{tabularx}{\textwidth}{l X X p{2.3cm}}
-\rowcolor{auahorange}
+\toprule
 \thead{ID} & \thead{Hypothèse formulée} & \thead{Justification factuelle} & \thead{Action} \\
 \midrule
 \textbf{H-02} & Les briques ESB, WSO2, Keycloak, Zabbix, Pentaho et Odoo mentionnées dans le rapport étudiant 2025 ne sont pas en production complète à l'AUAH. & Contradiction manifeste avec le score Technologie BROME (43/100), l'absence de salle normée et l'absence d'API ROKHAS. & Audit technique sur site \\
-\rowcolor{softbg}
 \textbf{H-05} & Le SI métier interne (\texttt{APP-06}) repose sur des modules hétérogènes locaux dont le coût Run annuel est estimé à 260 kMAD. & BROME confirme l'existence de 9/10 modules mais sans détail d'éditeur ni ventilation financière par brique. & Inventaire licences DAAF \\
 \textbf{H-06} & L'archivage électronique (\texttt{APP-10}) repose sur des partages réseau locaux sans SAE à valeur probante. & Seules 30\% des AU disposent d'une politique d'archivage documentée (BROME p. 33). & Audit DAAF / Doc. \\
-\rowcolor{softbg}
 \textbf{H-07} & La gestion budgétaire/marchés (\texttt{APP-11}) et la paie (\texttt{APP-12}) opèrent en silos locaux sans interface comptable automatique. & Non-harmonisation facturation et recouvrement confirmée par BROME (p. 182). & Entretien DAAF \\
 \bottomrule
 \end{tabularx}

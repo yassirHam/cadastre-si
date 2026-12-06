@@ -1,4 +1,4 @@
-\chapter{Schéma Directeur du SI --- SDSI 2027--2030 (Livrable L4, Volet E)}
+\chapter{Schéma Directeur du SI : SDSI 2027--2030 (Livrable L4, Volet E)}
 
 Le Schéma Directeur du Système d'Information (SDSI) traduit l'architecture cible du scénario S2 en une feuille de route opérationnelle, budgétée et priorisée sur quatre années (\textbf{2027--2030}). Il répond à trois exigences : sécuriser immédiatement les vulnérabilités critiques, livrer de la valeur visible dès la première année et démontrer la rentabilité économique face au coût de l'inaction.
 
@@ -11,11 +11,11 @@ Le Schéma Directeur du Système d'Information (SDSI) traduit l'architecture cib
 
 Cinq orientations stratégiques guident l'ensemble du portefeuille de projets :
 \begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Axe 1 --- Sécurité, Souveraineté et Conformité} : conformité Loi 09-08 (CNDP), migration vers le Cloud souverain DGSSI (Loi 05-20), généralisation du MFA et déploiement d'un PRA distant hors zone sismique ;
-  \item \textbf{Axe 2 --- Interopérabilité et Dématérialisation bout-en-bout} : API Gateway connectée à ROKHAS/Chikaya, GED normée 10 ans, signature électronique Loi 43-20 et Note de Renseignement en moins de 24h ;
-  \item \textbf{Axe 3 --- Référentiel Foncier et Intelligence Territoriale (SIG/BI)} : BDU vecteur unifiée synchronisée avec l'ANCFCC, intégration native de la CAUA, flux vecteur vers TAAMIR et veille urbaine ;
-  \item \textbf{Axe 4 --- Mutualisation Réseau et Rationalisation} : convergence des applications support (Budget, Marchés, SIRH) et du noyau métier sur un modèle mutualisé type ROKHAS/MAJALISS ;
-  \item \textbf{Axe 5 --- Compétences, Culture Digitale et Gouvernance} : plan de formation massif pour porter la Culture Digitale de 29 à $\ge$ 65/100 et instauration du « permis de construire » d'architecture.
+  \item \textbf{Axe 1 : Sécurité, Souveraineté et Conformité} : conformité Loi 09-08 (CNDP), migration vers le Cloud souverain DGSSI (Loi 05-20), généralisation du MFA et déploiement d'un PRA distant hors zone sismique ;
+  \item \textbf{Axe 2 : Interopérabilité et Dématérialisation bout-en-bout} : API Gateway connectée à ROKHAS/Chikaya, GED normée 10 ans, signature électronique Loi 43-20 et Note de Renseignement en moins de 24h ;
+  \item \textbf{Axe 3 : Référentiel Foncier et Intelligence Territoriale (SIG/BI)} : BDU vecteur unifiée synchronisée avec l'ANCFCC, intégration native de la CAUA, flux vecteur vers TAAMIR et veille urbaine ;
+  \item \textbf{Axe 4 : Mutualisation Réseau et Rationalisation} : convergence des applications support (Budget, Marchés, SIRH) et du noyau métier sur un modèle mutualisé type ROKHAS/MAJALISS ;
+  \item \textbf{Axe 5 : Compétences, Culture Digitale et Gouvernance} : plan de formation massif pour porter la Culture Digitale de 29 à $\ge$ 65/100 et instauration du « permis de construire » d'architecture.
 \end{enumerate}
 
 \section{Analyse des écarts par couche et stratégie 6R}
@@ -25,14 +25,12 @@ Cinq orientations stratégiques guident l'ensemble du portefeuille de projets :
 \caption{Analyse des écarts As-Is $\to$ To-Be par couche d'architecture}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{2.3cm} X X p{2.8cm}}
-\rowcolor{auahblue}
+\toprule
 \thead{Couche} & \thead{Situation As-Is (2026)} & \thead{Cible To-Be (2030)} & \thead{Lots associés} \\
 \midrule
 \textbf{Métier} & Ressaisies manuelles ROKHAS, registres papier Chikaya, délai NR 48--72h. & Parcours 100\% dématérialisés, signature Loi 43-20, NR $<$ 24h. & L05, L07, L08, L09 \\
-\rowcolor{softbg}
 \textbf{Applicative} & 14 applis en silos, 83\% flux manuels/fichiers, Shadow IT actif. & Socle mutualisé + API Gateway (100\% flux supervisés), zéro Shadow IT. & L05, L08, L09, L10 \\
 \textbf{Données} & 5 MCD cloisonnés, PA Raster sur TAAMIR, zéro historique parcellaire. & BDU vecteur unique (Lambert Maroc), flux ANCFCC, DWH Veille Urbaine. & L03, L06, L11, L12 \\
-\rowcolor{softbg}
 \textbf{Technique} & Serveurs locaux non normés en zone sismique, 14\% mobilité, zéro PRA. & Cloud Souverain DGSSI HA, IAM/MFA, PRA distant (RTO $\le$ 4h). & L01, L02, L03, L04 \\
 \bottomrule
 \end{tabularx}
@@ -45,29 +43,22 @@ La stratégie \keyterm{6R} (\textit{Conserver, Replateformer, Refondre, Racheter
 \caption{Stratégie 6R par application du portefeuille AUAH (lien direct avec la matrice TIME)}
 \scriptsize
 \begin{tabularx}{\textwidth}{l p{2.9cm} c c X}
-\rowcolor{auahteal}
+\toprule
 \thead{Code} & \thead{Application} & \thead{TIME} & \thead{Stratégie 6R} & \thead{Justification opérationnelle} \\
 \midrule
 \textbf{APP-01} & ROKHAS & Investir & \textbf{Conserver} & Plateforme nationale imposée ; interfacer via API Gateway (L05). \\
-\rowcolor{softbg}
 \textbf{APP-02} & ArcGIS + PostGIS (BDU) & Investir & \textbf{Replateformer} & Migrer sur Cloud souverain (L04) et ériger en référentiel vecteur (L06). \\
 \textbf{APP-03} & AutoCAD Map 3D & Investir & \textbf{Conserver} & Maintenir + moulinette automatisée DWG$\to$PostGIS (L03). \\
-\rowcolor{softbg}
 \textbf{APP-04} & Portail \texttt{auah.ma} & Migrer & \textbf{Refondre} & Basculer sur le portail e-services mutualisé bout-en-bout (L08). \\
 \textbf{APP-05} & Module E-Note & Migrer & \textbf{Refondre} & Automatiser via BDU vecteur + signature Loi 43-20 (L08). \\
-\rowcolor{softbg}
 \textbf{APP-06} & SI Métier Interne & Migrer & \textbf{Racheter} & Remplacer par le SI métier mutualisé AU connecté ROKHAS (L09). \\
 \textbf{APP-07} & TAAMIR & Migrer & \textbf{Conserver} & Alimenter automatiquement en couches vecteur depuis la BDU (L12). \\
-\rowcolor{softbg}
 \textbf{APP-08} & CHIKAYA & Tolérer & \textbf{Conserver} & Connecter par API à la GEC/GED pour supprimer le registre papier (L05). \\
 \textbf{APP-09} & Bureau d'Ordre / GEC & Investir & \textbf{Replateformer} & Intégrer au socle GED + E-Parapheur mutualisé (L07). \\
-\rowcolor{softbg}
 \textbf{APP-10} & Archives locales & Migrer & \textbf{Racheter} & Remplacer par une GED/SAE normée conservation 10 ans (L07). \\
 \textbf{APP-11} & Budget / Compta / Marchés & Migrer & \textbf{Racheter} & Basculer sur l'ERP support mutualisé du réseau AU (L10). \\
-\rowcolor{softbg}
 \textbf{APP-12} & RH \& Paie (50 agents) & Éliminer & \textbf{Racheter} & Basculer sur le SIRH mutualisé incluant le suivi formations (L10). \\
 \textbf{APP-13} & Messagerie locale & Éliminer & \textbf{Racheter} & Remplacer dès V1 par une suite collaborative souveraine + MFA (L02). \\
-\rowcolor{softbg}
 \textbf{APP-14} & Registres Excel / Papier & Éliminer & \textbf{Retirer} & Décommissionner par reprise dans SI Métier, GED et BI (L09/L11). \\
 \bottomrule
 \end{tabularx}
@@ -79,29 +70,23 @@ Le programme est découpé en \textbf{12 lots cohérents} répartis en \textbf{4
 
 \begin{table}[H]
 \centering
-\caption{Vue synthétique des 12 lots du SDSI (2027--2030) --- Enveloppe totale 3 790 kMAD}
+\caption{Vue synthétique des 12 lots du SDSI (2027--2030) : Enveloppe totale 3 790 kMAD}
 \scriptsize
 \begin{tabularx}{\textwidth}{l X c c c c l}
-\rowcolor{auahblue}
+\toprule
 \thead{Lot} & \thead{Intitulé et périmètre} & \thead{Vague} & \thead{kMAD} & \thead{Val.} & \thead{Risq.} & \thead{Dépendances} \\
 \midrule
 \textbf{L01} & Conformité Loi 09-08 (CNDP) \& PSSI / Audit Loi 05-20 & V1 & 220 & 5 & 2 & Aucune \\
-\rowcolor{softbg}
 \textbf{L02} & Messagerie souveraine, MFA \& Annuaire IAM/SSO & V1 & 260 & 5 & 2 & L01 \\
 \textbf{L03} & Quick Win : Moulinette DWG$\to$SHP, +15 portables, Formation & V1 & 240 & 4 & 1 & Aucune \\
-\rowcolor{softbg}
 \textbf{L04} & Migration Cloud Souverain DGSSI \& PRA distant & V2 & 480 & 5 & 3 & L01, L02 \\
 \textbf{L05} & Socle d'intégration (API Gateway / ESB) \& Connecteur ROKHAS & V2 & 450 & 5 & 4 & L02, L04 \\
-\rowcolor{softbg}
 \textbf{L06} & Référentiel Foncier \& Parcellaire Unique (BDU + ANCFCC) & V2 & 420 & 5 & 3 & L04, L05 \\
 \textbf{L07} & GED Normée, E-Parapheur (Loi 43-20) \& GEC / Archives 10 ans & V2 & 320 & 4 & 2 & L02, L04 \\
-\rowcolor{softbg}
 \textbf{L08} & Refonte Portail \texttt{auah.ma} \& E-Note automatisée ($<$24h) & V3 & 340 & 5 & 2 & L05, L06, L07 \\
 \textbf{L09} & SI Métier Mutualisé (Instruction, CAUA, Factur.) \& Arrêt Shadow IT & V3 & 380 & 5 & 3 & L05, L06, L07 \\
-\rowcolor{softbg}
 \textbf{L10} & Mutualisation ERP Support (Budget, Marchés, SIRH) & V3 & 260 & 4 & 2 & L02, L04 \\
 \textbf{L11} & Entrepôt de Données, Veille Urbaine (SIG/Imagerie) \& BI & V4 & 240 & 4 & 2 & L06, L09 \\
-\rowcolor{softbg}
 \textbf{L12} & Alimentation Vecteur TAAMIR \& Certification ISO 27001 ciblée & V4 & 180 & 4 & 2 & L01, L04, L11 \\
 \midrule
 \multicolumn{3}{r}{\textbf{Total CAPEX Lots (hors réserve 10\% de 379 kMAD) :}} & \textbf{3 790} & & & \\
@@ -109,32 +94,32 @@ Le programme est découpé en \textbf{12 lots cohérents} répartis en \textbf{4
 \end{tabularx}
 \end{table}
 
-\subsection{Vague 1 (2027 --- 720 kMAD) : Fondations sécurité, conformité et Quick Wins}
+\subsection{Vague 1 (2027 : 720 kMAD) : Fondations sécurité, conformité et Quick Wins}
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt]
-  \item \textbf{Lot L01 --- Conformité Loi 09-08 (CNDP) \& PSSI / Audit Loi 05-20 (220 kMAD | Responsable : RSSI / Juridique)} : cartographie complète des traitements de données personnelles, nomination du Correspondant CNDP, dépôts des déclarations/autorisations, rédaction de la PSSI alignée ISO 27002 et audit de sécurité initial. \textit{Livrables} : registre CNDP, PSSI validée, plan de remédiation cyber.
-  \item \textbf{Lot L02 --- Messagerie souveraine, MFA \& Annuaire IAM/SSO (260 kMAD | Responsable : Service IT)} : remplacement de la messagerie locale (\texttt{APP-13}), déploiement de l'annuaire fédéré Keycloak, activation obligatoire du MFA et interdiction des messageries personnelles/WhatsApp pour les dossiers métier. \textit{Livrables} : 50 boîtes souveraines, portail SSO opérationnel, charte d'usage.
-  \item \textbf{Lot L03 --- Quick Win : Moulinette DWG$\to$SHP, +15 portables \& Formation (240 kMAD | Responsable : DET / DAAF)} : déploiement de la moulinette de contrôle topologique DWG (gain immédiat pour les topographes), dotation de 15 ordinateurs portables sécurisés (mobilité portée de 14\% à 44\%) et lancement du cycle de formation SIG/GED/Cyber. \textit{Effet attendu} : amorcer le relèvement de la Culture Digitale (29 $\to$ 45/100).
+  \item \textbf{Lot L01 : Conformité Loi 09-08 (CNDP) \& PSSI / Audit Loi 05-20 (220 kMAD | Responsable : RSSI / Juridique)} : cartographie complète des traitements de données personnelles, nomination du Correspondant CNDP, dépôts des déclarations/autorisations, rédaction de la PSSI alignée ISO 27002 et audit de sécurité initial. \textit{Livrables} : registre CNDP, PSSI validée, plan de remédiation cyber.
+  \item \textbf{Lot L02 : Messagerie souveraine, MFA \& Annuaire IAM/SSO (260 kMAD | Responsable : Service IT)} : remplacement de la messagerie locale (\texttt{APP-13}), déploiement de l'annuaire fédéré Keycloak, activation obligatoire du MFA et interdiction des messageries personnelles/WhatsApp pour les dossiers métier. \textit{Livrables} : 50 boîtes souveraines, portail SSO opérationnel, charte d'usage.
+  \item \textbf{Lot L03 : Quick Win : Moulinette DWG$\to$SHP, +15 portables \& Formation (240 kMAD | Responsable : DET / DAAF)} : déploiement de la moulinette de contrôle topologique DWG (gain immédiat pour les topographes), dotation de 15 ordinateurs portables sécurisés (mobilité portée de 14\% à 44\%) et lancement du cycle de formation SIG/GED/Cyber. \textit{Effet attendu} : amorcer le relèvement de la Culture Digitale (29 $\to$ 45/100).
 \end{itemize}
 
-\subsection{Vague 2 (2028 --- 1 670 kMAD) : Socle Cloud souverain, API, BDU et GED}
+\subsection{Vague 2 (2028 : 1 670 kMAD) : Socle Cloud souverain, API, BDU et GED}
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt]
-  \item \textbf{Lot L04 --- Migration Cloud Souverain DGSSI \& PRA distant (480 kMAD | Dépendances : L01, L02)} : sortie des serveurs locaux non normés, migration de l'infrastructure sur le Cloud souverain mutualisé MATNUHPV et mise en service du site PRA hors zone sismique avec test de bascule (RTO $\le$ 4h, RPO $\le$ 1h).
-  \item \textbf{Lot L05 --- API Gateway / ESB \& Connecteurs ROKHAS / Chikaya (450 kMAD | Dépendances : L02, L04)} : mise en place du bus d'échanges centralisé et industrialisation des connecteurs ROKHAS (fin de la ressaisie manuelle) et Chikaya (injection automatique dans la GEC). \textit{Risque majeur} : délai de signature de la convention API DGCT (mitigé par portage ministériel).
-  \item \textbf{Lot L06 --- Référentiel Foncier \& Parcellaire Unique BDU + ANCFCC (420 kMAD | Dépendances : L04, L05)} : consolidation de la BDU vecteur (PostGIS Lambert Maroc), reprise de la qualité topologique, intégration de la CAUA sismique et synchronisation périodique automatisée avec le cadastre ANCFCC.
-  \item \textbf{Lot L07 --- GED Normée, E-Parapheur (Loi 43-20) \& Archives 10 ans (320 kMAD | Dépendances : L02, L04)} : remplacement de \texttt{APP-10}, intégration de la GEC (\texttt{APP-09}), déploiement de la signature électronique conforme Loi 43-20 et mise en conformité de l'archivage probant sur 10 ans.
+  \item \textbf{Lot L04 : Migration Cloud Souverain DGSSI \& PRA distant (480 kMAD | Dépendances : L01, L02)} : sortie des serveurs locaux non normés, migration de l'infrastructure sur le Cloud souverain mutualisé MATNUHPV et mise en service du site PRA hors zone sismique avec test de bascule (RTO $\le$ 4h, RPO $\le$ 1h).
+  \item \textbf{Lot L05 : API Gateway / ESB \& Connecteurs ROKHAS / Chikaya (450 kMAD | Dépendances : L02, L04)} : mise en place du bus d'échanges centralisé et industrialisation des connecteurs ROKHAS (fin de la ressaisie manuelle) et Chikaya (injection automatique dans la GEC). \textit{Risque majeur} : délai de signature de la convention API DGCT (mitigé par portage ministériel).
+  \item \textbf{Lot L06 : Référentiel Foncier \& Parcellaire Unique BDU + ANCFCC (420 kMAD | Dépendances : L04, L05)} : consolidation de la BDU vecteur (PostGIS Lambert Maroc), reprise de la qualité topologique, intégration de la CAUA sismique et synchronisation périodique automatisée avec le cadastre ANCFCC.
+  \item \textbf{Lot L07 : GED Normée, E-Parapheur (Loi 43-20) \& Archives 10 ans (320 kMAD | Dépendances : L02, L04)} : remplacement de \texttt{APP-10}, intégration de la GEC (\texttt{APP-09}), déploiement de la signature électronique conforme Loi 43-20 et mise en conformité de l'archivage probant sur 10 ans.
 \end{itemize}
 
-\subsection{Vague 3 (2029 --- 980 kMAD) : E-Services, SI Métier et ERP Support mutualisé}
+\subsection{Vague 3 (2029 : 980 kMAD) : E-Services, SI Métier et ERP Support mutualisé}
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt]
-  \item \textbf{Lot L08 --- Refonte Portail \texttt{auah.ma} \& E-Note automatisée $<$ 24h (340 kMAD | Dépendances : L05, L06, L07)} : refonte du portail sur le socle mutualisé (11 e-services complets, prise de RDV, suivi commissions, paiement CMI) et automatisation de bout en bout de la Note de Renseignement grâce à l'intersection spatiale BDU.
-  \item \textbf{Lot L09 --- SI Métier Mutualisé \& Décommissionnement Shadow IT (380 kMAD | Dépendances : L05, L06, L07)} : remplacement de \texttt{APP-06} par le SI d'instruction mutualisé connecté à ROKHAS, intégration du contrôle Loi 66-12, facturation automatisée et extinction définitive des registres Excel/papier (\texttt{APP-14}).
-  \item \textbf{Lot L10 --- Mutualisation ERP Support : Budget, Marchés \& SIRH (260 kMAD | Dépendances : L02, L04)} : convergence de \texttt{APP-11} et \texttt{APP-12} sur l'ERP support du réseau AU, automatisant le lien entre facturation métier, comptabilité publique et gestion des compétences/formations.
+  \item \textbf{Lot L08 : Refonte Portail \texttt{auah.ma} \& E-Note automatisée $<$ 24h (340 kMAD | Dépendances : L05, L06, L07)} : refonte du portail sur le socle mutualisé (11 e-services complets, prise de RDV, suivi commissions, paiement CMI) et automatisation de bout en bout de la Note de Renseignement grâce à l'intersection spatiale BDU.
+  \item \textbf{Lot L09 : SI Métier Mutualisé \& Décommissionnement Shadow IT (380 kMAD | Dépendances : L05, L06, L07)} : remplacement de \texttt{APP-06} par le SI d'instruction mutualisé connecté à ROKHAS, intégration du contrôle Loi 66-12, facturation automatisée et extinction définitive des registres Excel/papier (\texttt{APP-14}).
+  \item \textbf{Lot L10 : Mutualisation ERP Support : Budget, Marchés \& SIRH (260 kMAD | Dépendances : L02, L04)} : convergence de \texttt{APP-11} et \texttt{APP-12} sur l'ERP support du réseau AU, automatisant le lien entre facturation métier, comptabilité publique et gestion des compétences/formations.
 \end{itemize}
 
-\subsection{Vague 4 (2030 --- 420 kMAD) : Intelligence territoriale et excellence opérationnelle}
+\subsection{Vague 4 (2030 : 420 kMAD) : Intelligence territoriale et excellence opérationnelle}
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt]
-  \item \textbf{Lot L11 --- Entrepôt de Données, Veille Urbaine (SIG/Imagerie) \& BI (240 kMAD | Dépendances : L06, L09)} : déploiement du DWH, alimentation ETL automatisée des tableaux de bord Direction/MATNUHPV et mise en œuvre de la veille urbaine (croisement PA homologué vs bâti détecté par imagerie satellitaire 10 m).
-  \item \textbf{Lot L12 --- Alimentation Vecteur TAAMIR \& Certification ISO 27001 ciblée (180 kMAD | Dépendances : L01, L04, L11)} : publication automatisée des couches PA vectorielles vers \texttt{taamir.gov.ma} et obtention de la certification ISO/IEC 27001 sur le périmètre BDU/Instruction/E-Services.
+  \item \textbf{Lot L11 : Entrepôt de Données, Veille Urbaine (SIG/Imagerie) \& BI (240 kMAD | Dépendances : L06, L09)} : déploiement du DWH, alimentation ETL automatisée des tableaux de bord Direction/MATNUHPV et mise en œuvre de la veille urbaine (croisement PA homologué vs bâti détecté par imagerie satellitaire 10 m).
+  \item \textbf{Lot L12 : Alimentation Vecteur TAAMIR \& Certification ISO 27001 ciblée (180 kMAD | Dépendances : L01, L04, L11)} : publication automatisée des couches PA vectorielles vers \texttt{taamir.gov.ma} et obtention de la certification ISO/IEC 27001 sur le périmètre BDU/Instruction/E-Services.
 \end{itemize}
 
 \begin{figure}[H]
@@ -168,7 +153,7 @@ Le programme est découpé en \textbf{12 lots cohérents} répartis en \textbf{4
   \draw[auahblue, thick] (0,0.3) -- (8,0.3);
 \end{tikzpicture}%
 }
-\caption{Feuille de route SDSI 2027--2030 en 4 vagues (Diagramme de Gantt --- montants en kMAD)}
+\caption{Feuille de route SDSI 2027--2030 en 4 vagues (Diagramme de Gantt : montants en kMAD)}
 \end{figure}
 
 \section{Dossier économique, TCO et coût de l'inaction}
@@ -180,14 +165,12 @@ Sans urbanisation (\textit{statu quo}), la dépense annuelle de fonctionnement (
 \caption{Trajectoire financière comparative 2027--2030 (en kMAD, hors réserve 10\% de 379 kMAD)}
 \small
 \begin{tabularx}{\textwidth}{X c c c c c}
-\rowcolor{auahteal}
+\toprule
 \thead{Poste financier (kMAD)} & \thead{2027 (V1)} & \thead{2028 (V2)} & \thead{2029 (V3)} & \thead{2030 (V4)} & \thead{Total 4 ans} \\
 \midrule
 Coût de l'inaction (OPEX +5\%/an) & 1 533 & 1 610 & 1 690 & 1 775 & \textbf{6 608} \\
-\rowcolor{softbg}
 CAPEX Projet SDSI (Scénario S2) & 720 & 1 670 & 980 & 420 & \textbf{3 790} \\
 OPEX Cible Run (Scénario S2) & 1 240 & 1 150 & 1 060 & 1 030 & \textbf{4 480} \\
-\rowcolor{softbg}
 Coût Total S2 (CAPEX + OPEX) & 1 960 & 2 820 & 2 040 & 1 450 & \textbf{8 270} \\
 \textbf{Économie OPEX annuelle vs Inaction} & +293 & +460 & +630 & +745 & \textbf{+2 128} \\
 \bottomrule
@@ -232,14 +215,12 @@ L'une des questions centrales posées par le cahier des charges concerne l'organ
 \caption{Comparaison des trois modèles d'organisation du SI à l'échelle des 29 Agences Urbaines}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{2.5cm} X X X}
-\rowcolor{auahblue}
+\toprule
 \thead{Critère} & \thead{100\% Local (Statu quo)} & \thead{100\% Mutualisé (Central)} & \thead{Hybride (Recommandé)} \\
 \midrule
 \textbf{Coûts \& TMA} & Duplication $\times$ 29 AU ; insoutenable pour l'AUAH (3\% CA). & Économies d'échelle maximales (modèle ROKHAS/MAJALISS). & Socle mutualisé (75--80\% du SI) + partage des coûts Cloud/TMA. \\
-\rowcolor{softbg}
 \textbf{Spécificités locales} & Forte liberté locale mais chaos applicatif et silos. & Rigidité face aux spécificités (CAUA sismique, littoral, médinas). & Extensions locales paramétrables encadrées par les règles API. \\
 \textbf{Gouvernance} & Anarchie / féodale ; zéro standard commun. & Monarchie centrale ; risque de rejet par les agences. & \textbf{Gouvernance fédérale} (MATNUHPV + Comité des 29 AU). \\
-\rowcolor{softbg}
 \textbf{Sécurité \& PRA} & Salles locales non normées (100\% AU) ; exposition critique. & Sécurité homogène DGSSI et PRA centralisé. & Sécurité homogène DGSSI et PRA mutualisé pour toutes les AU. \\
 \bottomrule
 \end{tabularx}
@@ -251,8 +232,8 @@ L'une des questions centrales posées par le cahier des charges concerne l'organ
 
 \subsection{Plan de conformité Loi 09-08 (CNDP) et Loi 05-20 (DGSSI)}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
-  \item \textbf{Loi 09-08 (Protection des données personnelles --- CNDP)} : nomination d'un Correspondant CNDP dès V1 (L01), tenue du registre des traitements (pétitionnaires, architectes, réclamants, personnel), déclarations/autorisations préalables, limitation des durées de conservation (10 ans en SAE) et réalisation d'AIPD pour les e-services.
-  \item \textbf{Loi 05-20 (Cybersécurité --- DGSSI / DNSSI)} : classification des actifs informationnels (BDU, dossiers d'instruction classés sensibles), hébergement exclusivement au Maroc sur Cloud souverain qualifié, PSSI alignée ISO/IEC 27001--27002, notification obligatoire des incidents au maCERT et audits annuels de vulnérabilité.
+  \item \textbf{Loi 09-08 (Protection des données personnelles : CNDP)} : nomination d'un Correspondant CNDP dès V1 (L01), tenue du registre des traitements (pétitionnaires, architectes, réclamants, personnel), déclarations/autorisations préalables, limitation des durées de conservation (10 ans en SAE) et réalisation d'AIPD pour les e-services.
+  \item \textbf{Loi 05-20 (Cybersécurité : DGSSI / DNSSI)} : classification des actifs informationnels (BDU, dossiers d'instruction classés sensibles), hébergement exclusivement au Maroc sur Cloud souverain qualifié, PSSI alignée ISO/IEC 27001--27002, notification obligatoire des incidents au maCERT et audits annuels de vulnérabilité.
 \end{itemize}
 
 \subsection{Registre des risques SDSI et indicateurs clés de performance}
@@ -262,20 +243,16 @@ L'une des questions centrales posées par le cahier des charges concerne l'organ
 \caption{Registre des 8 risques majeurs du SDSI et responsables de mitigation}
 \scriptsize
 \begin{tabularx}{\textwidth}{l p{3.5cm} X p{2.3cm}}
-\rowcolor{auahmagenta}
+\toprule
 \thead{ID} & \thead{Risque SDSI} & \thead{Parade opérationnelle} & \thead{Responsable} \\
 \midrule
 \textbf{RS1} & Retard de financement MATNUHPV & Lissage pluriannuel des vagues + réserve 10\% (379 kMAD). & Sponsor / DAAF \\
-\rowcolor{softbg}
 \textbf{RS2} & Indisponibilité API ROKHAS (DGCT) & Convention interministérielle + connecteur semi-auto de transition. & MATNUHPV / IT \\
 \textbf{RS3} & Cyberattaque / Rançongiciel & Lot L01/L02 en V1 (MFA, EDR, PSSI) + PRA externalisé (L04). & RSSI / Service IT \\
-\rowcolor{softbg}
 \textbf{RS4} & Non-conformité CNDP (Loi 09-08) & Nomination Correspondant CNDP + registre des traitements en V1. & Juridique / DPO \\
 \textbf{RS5} & Qualité dégradée des données foncières & Contrôles topologiques à la saisie (règle 1-10-100) + flux ANCFCC. & DET / Foncier \\
-\rowcolor{softbg}
 \textbf{RS6} & Rejet utilisateurs (Culture 29/100) & Plan de formation ciblé (L03), ambassadeurs métiers, accompagnement UX. & Direction / DAAF \\
 \textbf{RS7} & Défaillance prestataire / dépendance & Clauses de réversibilité, formats ouverts (OGC/OpenAPI) et TMA sous SLA. & DAAF / Service IT \\
-\rowcolor{softbg}
 \textbf{RS8} & Sinistre physique (zone sismique) & Sortie complète de l'hébergement local vers Cloud souverain + PRA. & RSSI / MATNUHPV \\
 \bottomrule
 \end{tabularx}
@@ -286,23 +263,18 @@ L'une des questions centrales posées par le cahier des charges concerne l'organ
 \caption{Les 10 indicateurs clés de performance (KPI) du SDSI AUAH}
 \scriptsize
 \begin{tabularx}{\textwidth}{l X l l l}
-\rowcolor{auahteal}
+\toprule
 \thead{Code} & \thead{Indicateur de pilotage} & \thead{As-Is (2026)} & \thead{Cible (2030)} & \thead{Responsable} \\
 \midrule
 \textbf{KPI-01} & Part des flux critiques via API/Bus (0 ressaisie) & 8\% (1/12) & 100\% & Urbaniste / IT \\
-\rowcolor{softbg}
 \textbf{KPI-02} & Délai moyen délivrance Note de Renseignement & 72h (est.) & $<$ 24h (légal 48h) & DET / Topo \\
 \textbf{KPI-03} & Taux de PA en format vecteur reliés BDU & 35\% (est.) & 100\% & DET / Foncier \\
-\rowcolor{softbg}
 \textbf{KPI-04} & Conformité Loi 09-08 (traitements CNDP) & 15\% (est.) & 100\% & DPO / Juridique \\
 \textbf{KPI-05} & Disponibilité \& RTO services critiques & 95\% / $>$48h & $\ge$99,5\% / $\le$4h & RSSI / IT \\
-\rowcolor{softbg}
 \textbf{KPI-06} & Projets soumis au permis de construire SI & 0\% & 100\% & Comité Archi. \\
 \textbf{KPI-07} & Ratio budget BUILD / RUN du SI & 15\% / 85\% & 35\% / 65\% & DAAF / Sponsor \\
-\rowcolor{softbg}
 \textbf{KPI-08} & Score Culture Digitale AUAH (BROME) & 29 / 100 & $\ge$ 65 / 100 & Direction / DAAF \\
 \textbf{KPI-09} & Dématérialisation bout-en-bout e-services & 45\% & 100\% & DGUR / IT \\
-\rowcolor{softbg}
 \textbf{KPI-10} & Applications redondantes / Shadow IT actives & 4+ & 0 & Service IT \\
 \bottomrule
 \end{tabularx}

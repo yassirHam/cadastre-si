@@ -14,7 +14,7 @@ Approche à deux niveaux : **Socle commun du réseau (29 Agences Urbaines sous t
 | Livrable | Contenu | Emplacement |
 |---|---|---|
 | **L1** | Fiche de cadrage (Volet A) | `livrables/L1-fiche-de-cadrage.md` + Chapitre I du rapport |
-| **L2–L4** | Rapport consolidé LaTeX / PDF (**47 pages**, style article de recherche Palatino, logos UAE/ENSAH, 13 diagrammes TikZ/PGFPlots, 26 tableaux) | `rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf` |
+| **L2–L4** | Rapport consolidé LaTeX / PDF (**48 pages**, style article de recherche Palatino, tableaux `booktabs` épurés, logos UAE/ENSAH, 13 diagrammes TikZ/PGFPlots, 26 tableaux) | `rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf` |
 | **L5** | Kit d'import **MEGA HOPEX** (2 BPMN 2.0 XML + DI, 1 ArchiMate 3.1 XML + vue 4 couches, 5 CSV UTF-8 BOM) | `hopex/` (généré par `scripts/generate_hopex_kit.py`) |
 | **L6** | Support de soutenance orale Beamer PDF (**14 diapositives**, 20 min + annexe Q&R) | `livrables/L6_Soutenance_GUSI_AUAH.pdf` |
 | **Atelier Web** | Visualiseur interactif (TIME/6R, Spaghetti vs Bus API, POS 6 zones, Simulateur sensibilité S1/S2/S3, Gantt, lecteur BPMN `bpmn-js` & explorateur ArchiMate) | `web/index.html` |

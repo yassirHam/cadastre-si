@@ -1,6 +1,6 @@
 \chapter{Annexes : Référentiel MEGA HOPEX, Hypothèses et Sources}
 
-\section{Annexe A --- Guide d'importation et de visualisation du kit MEGA HOPEX (Livrable L5)}
+\section{Annexe A, Guide d'importation et de visualisation du kit MEGA HOPEX (Livrable L5)}
 
 Afin de rendre la démarche immédiatement exploitable dans \textbf{MEGA HOPEX} ainsi que dans des outils standards ouverts, l'ensemble des modèles est généré automatiquement à partir de la source canonique \texttt{data/auah\_gusi\_data.json} dans le répertoire \texttt{hopex/} :
 
@@ -9,14 +9,12 @@ Afin de rendre la démarche immédiatement exploitable dans \textbf{MEGA HOPEX} 
 \caption{Inventaire du kit de modélisation MEGA HOPEX et outils de visualisation}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{3.4cm} p{3.6cm} X}
-\rowcolor{auahblue}
+\toprule
 \thead{Fichier livré (\texttt{hopex/})} & \thead{Import MEGA HOPEX} & \thead{Visualisation immédiate hors HOPEX} \\
 \midrule
 {\tiny\texttt{bpmn/P01\_Instruction\_}}\\ {\tiny\texttt{Autorisations\_AsIs.bpmn}} & \textit{HOPEX BPA} $\to$ \textit{Import BPMN 2.0 XML} (avec coordonnées graphiques DI) & \texttt{demo.bpmn.io} (glisser-déposer), Camunda Modeler, Bizagi Modeler, ou onglet \textbf{Modèles} du portail web \texttt{web/index.html}. \\
-\rowcolor{softbg}
 {\tiny\texttt{bpmn/P02\_Note\_}}\\ {\tiny\texttt{Renseignement\_ToBe.bpmn}} & \textit{HOPEX BPA} $\to$ \textit{Import BPMN 2.0 XML} (avec coordonnées graphiques DI) & \texttt{demo.bpmn.io}, Camunda Modeler, Bizagi Modeler, ou onglet \textbf{Modèles} du portail web \texttt{web/index.html}. \\
 \texttt{archimate/}\\ \texttt{AUAH\_Urbanisation\_}\\ \texttt{SI\_ArchiMate31.xml} & \textit{HOPEX EA / ITA} $\to$ \textit{Import ArchiMate 3.1 Open Exchange} & \textbf{Archi} (gratuit, \textit{File $\to$ Import $\to$ Model From Open Exchange File}), ou onglet \textbf{Modèles} du portail web. \\
-\rowcolor{softbg}
 \texttt{csv/01\_applications\_...}\\ \texttt{à 05\_indicateurs\_...csv} & \textit{HOPEX Excel / CSV Import Wizard} (UTF-8 BOM, séparateur \texttt{;}) & Microsoft Excel, LibreOffice Calc, ou importation directe dans les tables de référentiel HOPEX ITBM/ITA. \\
 \bottomrule
 \end{tabularx}
@@ -32,36 +30,33 @@ Afin de rendre la démarche immédiatement exploitable dans \textbf{MEGA HOPEX} 
 \end{enumerate}
 \end{methodbox}
 
-\section{Annexe B --- Registre consolidé des hypothèses à valider}
+\section{Annexe B, Registre consolidé des hypothèses à valider}
 
 \begin{table}[H]
 \centering
 \caption{Liste complète des hypothèses structurantes et techniques du dossier}
 \scriptsize
 \begin{tabularx}{\textwidth}{l X X p{2.4cm}}
-\rowcolor{auahorange}
+\toprule
 \thead{ID} & \thead{Hypothèse} & \thead{Justification} & \thead{Validation} \\
 \midrule
 \textbf{H-01} & Les indicateurs BROME 2024 (50 agents, 40,44 MDH, maturité 49/100) représentent la base de départ 2026. & Source officielle MATNUHPV la plus récente (données déclaratives). & Direction AUAH \\
-\rowcolor{softbg}
 \textbf{H-02} & Les composants avancés du rapport étudiant 2025 (ESB, WSO2, Keycloak, Zabbix, Pentaho, Odoo) ne sont pas en production complète. & Incompatibilité avec le score Technologie (43/100) et l'absence de salle normée. & Audit IT sur site \\
 \textbf{H-03} & Cofinancement MATNUHPV / mutualisation pour l'enveloppe CAPEX de 3 790 kMAD. & Autonomie financière AUAH limitée à 3\%. & MATNUHPV / DAAF \\
-\rowcolor{softbg}
 \textbf{H-04} & Conventions API interministérielles obtenues avec DGCT (ROKHAS) et ANCFCC (Cadastre). & Prérequis à la suppression des ressaisies et au référentiel parcellaire. & MATNUHPV / DGCT \\
 \textbf{H-05} & Coût Run annuel estimé des 14 applications locales : 1 460 kMAD/an (dérive +5\%/an en inaction). & Ventilation réaliste basée sur le budget de fonctionnement (20,66 MDH). & Contrôle gestion \\
-\rowcolor{softbg}
 \textbf{H-06--08} & Détail des progiciels locaux Archives, Compta/Marchés et Paie à confirmer par inventaire licences. & Non publics dans les documents sources disponibles. & DAAF / Service IT \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Annexe C --- Sources documentaires et références réglementaires}
+\section{Annexe C, Sources documentaires et références réglementaires}
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
   \item \textbf{Pr. Redouan ABAKOUY}, \textit{Cours de Gouvernance et Urbanisation des Systèmes d'Information} (321 diapositives) et \textit{Cours de Cartographie des SI} (239 diapositives), ENSAH, Université Abdelmalek Essaâdi, 2025--2027.
-  \item \textbf{MATNUHPV / Cabinet BROME}, \textit{Étude relative à la mise en place des Agences Urbaines Numériques 2.0 --- Rapport de diagnostic général et spécifique}, version 6.1, 19 avril 2024 (183 pages).
+  \item \textbf{MATNUHPV / Cabinet BROME}, \textit{Étude relative à la mise en place des Agences Urbaines Numériques 2.0 : Rapport de diagnostic général et spécifique}, version 6.1, 19 avril 2024 (183 pages).
   \item \textbf{Agence Urbaine d'Al Hoceima (AUAH)}, \textit{Organigramme structurel} (Décret n° 2-03-221 du 4 mai 2004, effectif au 25 avril 2005).
   \item \textbf{ENSAH (Filière TDIA)}, \textit{Rapport de Cartographie du Système d'Information de l'AUAH} (87 pages, incluant les 5 MCD officiels AUAH et la description détaillée des processus).
-  \item \textbf{Cadre législatif et réglementaire marocain} : Dahir portant loi n° 1-93-51 (Agences Urbaines), Lois 12-90 et 25-90 (urbanisme et lotissements), Loi 66-12 (contrôle et répression des infractions), Loi 55-19 (simplification des procédures administratives), \textbf{Loi 09-08} (protection des personnes physiques à l'égard du traitement des données à caractère personnel --- CNDP), \textbf{Loi 05-20} (cybersécurité --- DGSSI / DNSSI), \textbf{Loi 43-20} (services de confiance pour les transactions électroniques).
+  \item \textbf{Cadre législatif et réglementaire marocain} : Dahir portant loi n° 1-93-51 (Agences Urbaines), Lois 12-90 et 25-90 (urbanisme et lotissements), Loi 66-12 (contrôle et répression des infractions), Loi 55-19 (simplification des procédures administratives), \textbf{Loi 09-08} (protection des personnes physiques à l'égard du traitement des données à caractère personnel, CNDP), \textbf{Loi 05-20} (cybersécurité, DGSSI / DNSSI), \textbf{Loi 43-20} (services de confiance pour les transactions électroniques).
   \item \textbf{Standards et référentiels internationaux} : TOGAF 10, ArchiMate 3.1, BPMN 2.0, COBIT 2019, ITIL 4, ISO/IEC 38500, ISO/IEC 27001/27002:2022, ISO 22301, DAMA-DMBOK.
 \end{enumerate}
