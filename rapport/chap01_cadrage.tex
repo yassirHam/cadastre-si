@@ -26,8 +26,8 @@ Le diagnostic national conduit par le cabinet \keyterm{BROME pour le MATNUHPV} d
 \subsection{Spécificités de l'Agence Urbaine d'Al Hoceima}
 Instituée par le \keyterm{Décret n° 2-03-221 du 4 mai 2004} et opérationnelle depuis avril 2005, l'Agence Urbaine d'Al Hoceima intervient sur un territoire à forte sensibilité géotechnique et sismique, matérialisée par la \textbf{Carte d'Aptitude à l'Urbanisation} dite CAUA. Les indicateurs établis par BROME en 2024 font ressortir un profil particulièrement contraint :
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Taille et contrainte financière} : \textbf{50 collaborateurs}, un budget annuel moyen de \textbf{40,44 MDH} sur 2019--2021 dont 20,66 MDH de fonctionnement, mais un chiffre d'affaires propre limité à \textbf{1,01 MDH}, soit un taux de couverture de \warnterm{3\%}, dernier rang national avec 97\% de dépendance aux subventions de l'État.
-  \item \textbf{Paradoxe de maturité digitale} : l'AUAH obtient un score global de \textbf{49/100}. Elle affiche une volonté managériale affirmée, avec 74/100 en \textit{Leadership et Stratégie} contre 64/100 en moyenne nationale et 72/100 en \textit{Data et Analytique}, mais souffre d'un déficit sévère en \warnterm{Organisation et Culture digitale} à 29/100, dernier rang sur 29 agences, ainsi qu'en \textit{Innovation} à 30/100 et en \textit{Technologie} à 43/100.
+  \item \textbf{Taille et contrainte financière} : \textbf{50 collaborateurs}, un budget annuel moyen de \textbf{40,44 MDH}, soit \texttt{40 435,0 kDH} sur 2019--2021 dont \texttt{20 664,73 kDH} de fonctionnement d'après BROME p. 22, mais un chiffre d'affaires propre limité à \textbf{1,01 MDH}, soit \texttt{1 008,05 kDH} en p. 18. Le taux de couverture exact s'établit à \warnterm{2,49 \%, arrondi à 3 \% par BROME}, dernier rang national avec plus de 97 \% de dépendance aux subventions de l'État.
+  \item \textbf{Paradoxe de maturité digitale} : l'AUAH obtient un score global de \textbf{49/100}, pour une moyenne exacte de 49,29 sur les sept axes BROME, pp. 40--54. Elle affiche une volonté managériale affirmée, avec 74/100 en \textit{Leadership et Stratégie} contre 64/100 en moyenne nationale et 72/100 en \textit{Data et Analytique}, mais souffre d'un déficit sévère en \warnterm{Organisation et Culture digitale} à 29/100, dernier rang sur 29 agences, ainsi qu'en \textit{Innovation} à 30/100 et en \textit{Technologie} à 43/100.
   \item \textbf{Absence de Division DSI} : l'organigramme de 2004 ne prévoit qu'un \textbf{Service Informatique} rattaché au Directeur, sans entité d'architecture, de maîtrise d'ouvrage ou de sécurité dédiée.
 \end{itemize}
 
@@ -49,16 +49,16 @@ L'urbanisation du SI des Agences Urbaines et de l'AUAH répond à cinq enjeux ma
 \begin{table}[H]
 \centering
 \caption{Déclinaison des objectifs d'urbanisation au format SMART (horizon 2027--2030)}
-\small
-\begin{tabularx}{\textwidth}{l X L{4.6cm} c}
+\scriptsize
+\begin{tabularx}{\textwidth}{l L{3.1cm} L{2.6cm} X L{1.8cm}}
 \toprule
-\thead{Code} & \thead{Objectif d'urbanisation} & \thead{Cible mesurable} & \thead{Horizon} \\
+\thead{Code} & \thead{Objectif et propriétaire} & \thead{Baseline 2026} & \thead{Cible mesurable} & \thead{Horizon} \\
 \midrule
-\textbf{OBJ-1} & Interopérabilité et fin des ressaisies & 100\% des flux critiques via passerelle API, zéro ressaisie ROKHAS & Fin 2028, V2 \\
-\textbf{OBJ-2} & Référentiel foncier et SIG vecteur & 100\% des Plans d'Aménagement en vecteur reliés à la BDU & Fin 2028, V2 \\
-\textbf{OBJ-3} & Dématérialisation bout-en-bout & 100\% des e-services en ligne, délai moyen NR $<$ 24h & Fin 2029, V3 \\
-\textbf{OBJ-4} & Sécurité, continuité et conformité & 100\% conforme loi 09-08, Cloud souverain DGSSI, RTO $\le$ 4h & Fin 2028, V2 \\
-\textbf{OBJ-5} & Gouvernance et culture digitale & 100\% des projets soumis au permis SI, Culture $\ge$ 65/100 & Fin 2030, V4 \\
+\textbf{OBJ-1} & Interopérabilité et fin des ressaisies \newline \textit{Service IT / Urbaniste} & 8,3 \% (1/12 flux auto) ; double saisie ROKHAS & 100 \% des flux critiques via passerelle API ; zéro ressaisie ROKHAS. & Fin 2028, V2 \\
+\textbf{OBJ-2} & Référentiel foncier et SIG vecteur \newline \textit{DET Foncier / Topo} & 35 \% (est.) PA vecteur ; TAAMIR Raster & 100 \% des Plans d'Aménagement en vecteur OGC reliés à la BDU et à la CAUA. & Fin 2028, V2 \\
+\textbf{OBJ-3} & Dématérialisation bout-en-bout \newline \textit{DGUR / DET Topo} & 45 \% (8/11) e-services ; délai NR est. 72h & 100 \% des 11 e-services en ligne ; délai moyen NR $<$ 24h pour un plafond légal de 48h. & Fin 2029, V3 \\
+\textbf{OBJ-4} & Sécurité, continuité et conformité \newline \textit{RSSI / DPO / IT} & 15 \% (est.) CNDP ; 0 PRA ; RTO $>$ 48h & 100 \% conforme loi 09-08 ; Cloud souverain DGSSI loi 05-20 ; RTO $\le$ 4h et RPO $\le$ 1h. & Fin 2028, V2 \\
+\textbf{OBJ-5} & Gouvernance et culture digitale \newline \textit{Direction / Com. Archi} & 0 \% permis SI ; Culture 29/100 ; 85 \% RUN & 100 \% des projets soumis au permis SI ; Culture $\ge$ 65/100 (45 en V1, 55 en V3) ; 35 \% BUILD. & Fin 2030, V4 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -163,7 +163,7 @@ La conduite du projet d'urbanisation repose sur un dispositif léger et hiérarc
 \thead{Activité clé du projet} & \thead{Sponsor} & \thead{COPIL} & \thead{Éq. Urba.} & \thead{Sce IT} & \thead{Métiers} \\
 \midrule
 Valider la fiche de cadrage (L1) & \textbf{A} & C & \textbf{R} & C & C \\
-Réaliser l'état des lieux As-Is \& modèles HOPEX (L2/L5) & I & I & \textbf{R} & \textbf{R} & C \\
+Réaliser l'état des lieux As-Is \& modèles HOPEX (L2/L5) & I & \textbf{A} & \textbf{R} & \textbf{R} & C \\
 Valider le diagnostic et la matrice TIME (L2) & I & \textbf{A} & \textbf{R} & C & C \\
 Concevoir la cible To-Be et arbitrer le scénario (L3) & I & \textbf{A} & \textbf{R} & C & C \\
 Approuver le Schéma Directeur SI et le budget (L4) & \textbf{A} & C & \textbf{R} & C & I \\
@@ -171,6 +171,8 @@ Valider la gouvernance cible et la RACI (L4) & \textbf{A} & C & \textbf{R} & C &
 \bottomrule
 \end{tabularx}
 \end{table}
+
+Chaque ligne de la matrice RACI projet respecte la règle d'unicité d'un seul \textbf{A}. Sur l'état des lieux As-Is L2/L5, l'approbation collégiale revient au \textbf{COPIL}, réunissant DET, DGUR, DAAF et Service Informatique, afin de valider la photographie contradictoire co-réalisée par l'Équipe d'Urbanisation et le Service IT avant le passage au diagnostic.
 
 Le projet se déroule sur \textbf{12 semaines} organisées en cinq phases séquentielles jalonnées par les livrables L1 à L6 :
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]

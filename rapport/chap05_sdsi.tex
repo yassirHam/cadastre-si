@@ -6,7 +6,7 @@ Ce chapitre correspond au volet E du livrable L4. Le Schéma Directeur du Systè
 
 \begin{execbox}{Synthèse : Vision et grands choix du SDSI 2027--2030}
 \textbf{Ambition} : Faire évoluer l'AUAH d'un SI local fragmenté, marqué par une maturité de 49/100, une culture digitale de 29/100, 83\% de flux non automatisés et l'absence de PRA, vers un SI \textbf{hybride mutualisé, souverain et piloté par la donnée}, sans interruption de service.\\[4pt]
-\textbf{Grands choix structurants} : adoption du \textbf{scénario S2 hybride} combinant socle mutualisé MATNUHPV et extensions locales pour la CAUA sismique ; bascule progressive en \textbf{quatre vagues de 2027 à 2030} selon le \textit{Strangler Pattern} ; enveloppe CAPEX de \textbf{3 790 kMAD}, portée à \textbf{4 169 kMAD} avec 10\% de réserve, générant \textbf{2 128 kMAD d'économies OPEX cumulées} sur quatre ans face au coût de l'inaction, pour un retour sur investissement en \textbf{4,3 ans}.
+\textbf{Grands choix structurants} : adoption du \textbf{scénario S2 hybride} combinant socle mutualisé MATNUHPV et extensions locales pour la CAUA sismique ; bascule progressive en \textbf{quatre vagues de 2027 à 2030} selon le \textit{Strangler Pattern} ; enveloppe CAPEX de \textbf{3 790 kMAD}, portée à \textbf{4 169 kMAD} avec 10 \% de réserve, générant \textbf{2 127,4 kMAD d'économies OPEX cumulées} sur quatre ans face au coût de l'inaction, pour un retour sur investissement consolidé de \textbf{4,40 ans} (et \textbf{5,19 ans} en vue strictement budgétaire hors valorisation ETP).
 \end{execbox}
 
 Cinq orientations stratégiques guident l'ensemble du portefeuille de projets :
@@ -122,6 +122,36 @@ Le programme est découpé en \textbf{12 lots cohérents} répartis en \textbf{4
   \item \textbf{Lot L12 : Alimentation Vecteur TAAMIR \& Certification ISO 27001 ciblée (180 kMAD | Dépendances : L01, L04, L11)} : publication automatisée des couches PA vectorielles vers \texttt{taamir.gov.ma} et obtention de la certification ISO/IEC 27001 sur le périmètre BDU/Instruction/E-Services.
 \end{itemize}
 
+\subsection{Critères d'acceptation mesurables et rattachement des lots (L01--L12)}
+Chaque lot du Schéma Directeur est rattaché à ses objectifs SMART, ses indicateurs de performance et des critères d'acceptation vérifiables en recette avant clôture.
+
+{\scriptsize
+\begin{longtable}{l L{1.9cm} L{2.2cm} L{1.8cm} X}
+\caption{Rattachement des 12 lots aux objectifs, KPIs et critères d'acceptation mesurables}\\
+\toprule
+\thead{Lot} & \thead{Objectifs} & \thead{Responsable} & \thead{KPIs} & \thead{Critères d'acceptation mesurables} \\
+\midrule
+\endfirsthead
+\toprule
+\thead{Lot} & \thead{Objectifs} & \thead{Responsable} & \thead{KPIs} & \thead{Critères d'acceptation mesurables} \\
+\midrule
+\endhead
+\textbf{L01} & OBJ-4 & RSSI / Juridique & KPI-04 & Correspondant CNDP nommé ; 100 \% traitements prioritaires déclarés ; PSSI signée en COSI. \\
+\textbf{L02} & OBJ-4 & Service IT & KPI-04, 05 & 50 boîtes souveraines actives avec MFA obligatoire ; annuaire OIDC/SAML en production. \\
+\textbf{L03} & OBJ-2, 5 & DET / DAAF & KPI-03, 08 & Moulinette DWG validée sur 10 plans ; 15 portables déployés ; $\ge$ 60 \% des agents formés V1. \\
+\textbf{L04} & OBJ-4 & Service IT / Tutelle & KPI-05 & Serveurs critiques migrés ; test bascule PRA réussi (RTO $\le$ 4h, RPO $\le$ 1h) ; attestation DGSSI. \\
+\textbf{L05} & OBJ-1 & Architecte / IT & KPI-01 & Passerelle API OAuth2/OpenAPI 3 en production ; flux F01/F02/F08 supervisés sans ressaisie. \\
+\textbf{L06} & OBJ-2 & DET (Foncier/SIG) & KPI-03 & 100 \% PA homologués en PostGIS vecteur ; CAUA intégrée ; synchronisation ANCFCC active. \\
+\textbf{L07} & OBJ-3, 4 & DAAF / DGUR & KPI-04, 09 & Plan classement validé ; parapheur Loi 43-20 actif ; reprise archives actives achevée. \\
+\textbf{L08} & OBJ-3 & DET Topo / IT & KPI-02, 09 & 11/11 e-services avec CMI ; délai moyen NR mesuré $<$ 24h sur 3 mois ; QR-Code vérifiable. \\
+\textbf{L09} & OBJ-1, 3 & DGUR / IT & KPI-01, 09, 10 & Bascule complète APP-06 sans rupture ; 0 registre papier/Excel (APP-14 retiré) ; facturation auto. \\
+\textbf{L10} & OBJ-1, 5 & DAAF & KPI-01, 07, 10 & Budget, marchés et paie basculés ; flux F09 et F12 automatisés ; APP-11/12 décommissionnés. \\
+\textbf{L11} & OBJ-5 & Direction / CM & KPI-06, 08, 10 & ETL automatisés ; 10 KPIs COSI générés sans Excel ; veille urbaine par imagerie 10 m active. \\
+\textbf{L12} & OBJ-2, 4, 5 & RSSI / DET & KPI-03, 05, 08 & Flux F07 vecteur OGC vers TAAMIR actif ; audit ISO/IEC 27001 réussi sur BDU/E-Services. \\
+\bottomrule
+\end{longtable}
+}
+
 \begin{figure}[H]
 \centering
 \resizebox{\textwidth}{!}{%
@@ -158,21 +188,21 @@ Le programme est découpé en \textbf{12 lots cohérents} répartis en \textbf{4
 
 \section{Dossier économique, TCO et coût de l'inaction}
 
-Sans urbanisation (\textit{statu quo}), la dépense annuelle de fonctionnement (1 460 kMAD en 2026) dérive mécaniquement d'environ \textbf{+5\% par an} sous l'effet de l'obsolescence matérielle, des pannes non couvertes par TMA et de la croissance des ressaisies manuelles : \textbf{1 533 kMAD (2027), 1 610 (2028), 1 690 (2029) et 1 775 (2030)}, soit \warnterm{6 608 kMAD cumulés sur 4 ans} sans aucune amélioration de sécurité ni de service public.
+L'ensemble des calculs économiques est reproduit sans valeurs figées dans le classeur Excel à formules vives \texttt{livrables/Modele\_Financier\_SDSI\_AUAH.xlsx}, structuré en 10 onglets et 351 formules vérifiées sans erreur. Sans urbanisation, la dépense annuelle estimée de fonctionnement de 1 460,0 kMAD en 2026, posée sous l'hypothèse \texttt{H-05}, dérive de \textbf{+5 \% par an} composé : \textbf{1 533,0 kMAD en 2027, 1 609,7 en 2028, 1 690,1 en 2029 et 1 774,6 en 2030}, soit \warnterm{6 607,4 kMAD cumulés sur 4 ans}, puis 1 863,4 kMAD en 2031 et 1 956,5 kMAD en 2032 sans aucune amélioration de sécurité ni de service public.
 
 \begin{table}[H]
 \centering
-\caption{Trajectoire financière comparative 2027--2030 (en kMAD, hors réserve 10\% de 379 kMAD)}
-\small
-\begin{tabularx}{\textwidth}{X c c c c c}
+\caption{Trajectoire financière comparative 2027--2032 (en kMAD, hors réserve 10 \% de 379 kMAD)}
+\scriptsize
+\begin{tabularx}{\textwidth}{X c c c c c c c}
 \toprule
-\thead{Poste financier (kMAD)} & \thead{2027 (V1)} & \thead{2028 (V2)} & \thead{2029 (V3)} & \thead{2030 (V4)} & \thead{Total 4 ans} \\
+\thead{Poste financier (kMAD)} & \thead{2027} & \thead{2028} & \thead{2029} & \thead{2030} & \thead{2031} & \thead{2032} & \thead{Total 4 ans} \\
 \midrule
-Coût de l'inaction (OPEX +5\%/an) & 1 533 & 1 610 & 1 690 & 1 775 & \textbf{6 608} \\
-CAPEX Projet SDSI (Scénario S2) & 720 & 1 670 & 980 & 420 & \textbf{3 790} \\
-OPEX Cible Run (Scénario S2) & 1 240 & 1 150 & 1 060 & 1 030 & \textbf{4 480} \\
-Coût Total S2 (CAPEX + OPEX) & 1 960 & 2 820 & 2 040 & 1 450 & \textbf{8 270} \\
-\textbf{Économie OPEX annuelle vs Inaction} & +293 & +460 & +630 & +745 & \textbf{+2 128} \\
+Coût de l'inaction (+5 \%/an exact) & 1 533,0 & 1 609,7 & 1 690,1 & 1 774,6 & 1 863,4 & 1 956,5 & \textbf{6 607,4} \\
+CAPEX Projet SDSI (Scénario S2) & 720,0 & 1 670,0 & 980,0 & 420,0 & 0,0 & 0,0 & \textbf{3 790,0} \\
+OPEX Cible Run (Scénario S2) & 1 240,0 & 1 150,0 & 1 060,0 & 1 030,0 & 1 030,0 & 1 030,0 & \textbf{4 480,0} \\
+Coût Total S2 (CAPEX + OPEX) & 1 960,0 & 2 820,0 & 2 040,0 & 1 450,0 & 1 030,0 & 1 030,0 & \textbf{8 270,0} \\
+\textbf{Économie OPEX vs Inaction} & +293,0 & +459,7 & +630,1 & +744,6 & +833,4 & +926,5 & \textbf{+2 127,4} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -188,7 +218,7 @@ Coût Total S2 (CAPEX + OPEX) & 1 960 & 2 820 & 2 040 & 1 450 & \textbf{8 270} \
   legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\scriptsize},
   ymajorgrids=true, grid style={dashed, linegray}
 ]
-  \addplot[color=auahmagenta, very thick, mark=triangle*, dashed] coordinates {(2027,1533) (2028,1610) (2029,1690) (2030,1775)};
+  \addplot[color=auahmagenta, very thick, mark=triangle*, dashed] coordinates {(2027,1533.0) (2028,1609.65) (2029,1690.13) (2030,1774.64)};
   \addplot[color=auahteal, very thick, mark=*] coordinates {(2027,1240) (2028,1150) (2029,1060) (2030,1030)};
   \addplot[color=auahblue, very thick, mark=square*] coordinates {(2027,1960) (2028,2820) (2029,2040) (2030,1450)};
   \legend{Coût de l'inaction (OPEX +5\%/an), OPEX Cible S2, Coût total S2 (CAPEX + OPEX)}
@@ -197,14 +227,31 @@ Coût Total S2 (CAPEX + OPEX) & 1 960 & 2 820 & 2 040 & 1 450 & \textbf{8 270} \
 \caption{Trajectoire financière 2027--2030 : OPEX cible et coût total S2 vs dérive du coût de l'inaction}
 \end{figure}
 
-\begin{methodbox}{Rentabilité, ROI, VAN (6\%) et seuil d'alerte RUN/BUILD}
-\textbf{Alerte dette technique} : en 2026, le ratio \textbf{RUN / BUILD = 85\% / 15\%} dépasse le seuil critique du module ($\text{RUN} \ge 80\%$). Le SDSI ramène ce ratio à \textbf{65\% / 35\%} dès 2030, avec un OPEX réduit de \textbf{42\%} (1 030 vs 1 775 kMAD).\\[4pt]
-\textbf{Calcul du ROI et de la VAN (horizon 5 ans 2027--2031, taux d'actualisation secteur public $r = 6\%$)} : en cumulant les économies OPEX (2 128 kMAD sur 2027--2030 + 790 kMAD en 2031), les gains de productivité liés à la fin des ressaisies ROKHAS (2,5 ETP $\approx$ 350 kMAD/an à partir de fin 2028, soit 1 050 kMAD) et la facturation des dossiers défavorables (+203 kMAD/an sur 3 ans, soit 609 kMAD), les gains cumulés atteignent \textbf{4 577 kMAD} pour un CAPEX de \textbf{3 790 kMAD} :
+\begin{methodbox}{Rentabilité, séparation cash / productivité et sensibilité en 3 cas}
+\textbf{Alerte dette technique} : en 2026, le ratio \textbf{RUN / BUILD de 85 \% / 15 \%} dépasse le seuil critique du module fixé à 80 \%. Le SDSI ramène ce ratio à \textbf{65 \% / 35 \%} dès 2030, avec un OPEX réduit de \textbf{42,0 \%}, soit 1 030 contre 1 774,6 kMAD.\\[4pt]
+\textbf{Séparation anti-double comptage} : conformément aux bonnes pratiques financières publiques, le modèle distingue les \textbf{flux budgétaires directs}, constitués des économies OPEX et des recettes propres sur dossiers défavorables BROME de 203,12 kMAD par an dès 2029, de la \textbf{valorisation de productivité}, correspondant à 2,5 ETP libérés par la fin des ressaisies ROKHAS et évalués à 350 kMAD par an dès 2029 comme gain d'opportunité non encaissé. La valeur résiduelle est fixée prudemment à zéro et les bénéfices publics non financiers tels que l'évitement d'un sinistre sismique ou cyber, le délai NR inférieur à 24 heures et la conformité CNDP et DGSSI restent hors calcul monétaire.\\[4pt]
+En \textbf{cas central consolidé sur 5 ans de 2027 à 2031}, au taux d'actualisation public $r = 6\%$, les gains cumulés atteignent \textbf{4 620,2 kMAD} — soit 2 960,8 kMAD d'OPEX, 609,4 kMAD de recettes et 1 050,0 kMAD de productivité — pour un CAPEX de \textbf{3 790,0 kMAD} :
 \[
-\text{ROI}_{5\text{ ans}} = \frac{4\,577 - 3\,790}{3\,790} \times 100 = \mathbf{+20,8\%} \quad ; \quad \text{Payback} = \mathbf{4,3\text{ ans}} \quad ; \quad \text{VAN}_{6\%} \approx \mathbf{+285\text{ kMAD}}
+\text{ROI}_{5\text{ ans}} = \frac{4\,620,2 - 3\,790,0}{3\,790,0} = \mathbf{+21,9\%} \quad ; \quad \text{VAN}_{6\%} = \mathbf{+422,0\text{ kMAD}} \quad ; \quad \text{Payback} = \mathbf{4,40\text{ ans}}
 \]
-Ce bilan positif n'intègre pas encore la valeur d'évitement d'un sinistre cyber ou sismique sur la BDU.
+En \textbf{vue budgétaire stricte hors ETP}, l'équilibre est atteint au début de la sixième année avec un \textbf{Payback de 5,19 ans}, un $\text{ROI}_{6\text{ ans}}$ de \textbf{+24,0 \%} et une $\text{VAN}_{6\%,6\text{ ans}}$ de \textbf{+385,7 kMAD}.
 \end{methodbox}
+
+\begin{table}[H]
+\centering
+\caption{Analyse de sensibilité financière en 3 cas et vue budgétaire stricte (2027--2032, $r = 6\%$)}
+\scriptsize
+\begin{tabularx}{\textwidth}{X c c c c c c}
+\toprule
+\thead{Cas financier (source : \texttt{Modele\_Financier\_SDSI\_AUAH.xlsx})} & \thead{CAPEX} & \thead{ROI 5a} & \thead{VAN 5a} & \thead{ROI 6a} & \thead{VAN 6a} & \thead{Payback} \\
+\midrule
+\textbf{Cas Prudent} (+10 \% réserve CAPEX, +3 \% inact., 50 \% gains) & 4 169,0 & -20,8 \% & -961,0 & +3,0 \% & -263,2 & 5,87 ans \\
+\textbf{Cas Central consolidé} (Référence : OPEX + Recettes + ETP) & \textbf{3 790,0} & \textbf{+21,9 \%} & \textbf{+422,0} & \textbf{+60,9 \%} & \textbf{+1 465,1} & \textbf{4,40 ans} \\
+\textbf{Vue Budgétaire Stricte} (Cash uniquement, hors ETP) & 3 790,0 & -5,8 \% & -410,7 & +24,0 \% & +385,7 & 5,19 ans \\
+\textbf{Cas Optimiste} (-5 \% CAPEX mutualisé, +6 \% inact., +50 sinistres) & 3 600,5 & +39,5 \% & +911,0 & +85,2 \% & +2 070,0 & 4,07 ans \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Gouvernance réseau : Mutualisé vs Local vs Hybride}
 
@@ -266,7 +313,7 @@ L'une des questions centrales posées par le cahier des charges concerne l'organ
 \toprule
 \thead{Code} & \thead{Indicateur de pilotage} & \thead{As-Is (2026)} & \thead{Cible (2030)} & \thead{Responsable} \\
 \midrule
-\textbf{KPI-01} & Part des flux critiques via API/Bus (0 ressaisie) & 8\% (1/12) & 100\% & Urbaniste / IT \\
+\textbf{KPI-01} & Part des flux critiques via API/Bus (0 ressaisie) & 8,3 \% (1/12) & 100 \% & Urbaniste / IT \\
 \textbf{KPI-02} & Délai moyen délivrance Note de Renseignement & 72h (est.) & $<$ 24h (légal 48h) & DET / Topo \\
 \textbf{KPI-03} & Taux de PA en format vecteur reliés BDU & 35\% (est.) & 100\% & DET / Foncier \\
 \textbf{KPI-04} & Conformité Loi 09-08 (traitements CNDP) & 15\% (est.) & 100\% & DPO / Juridique \\

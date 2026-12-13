@@ -1,6 +1,6 @@
 \chapter{État des Lieux de l'Existant}
 
-Ce chapitre correspond au volet B du livrable L2. Il établit la photographie de référence du Système d'Information de l'Agence Urbaine d'Al Hoceima selon les \keyterm{cinq vues fondamentales de l'urbanisation} : organisationnelle, métier et processus, applicative, données et technique. Il prolonge et consolide la cartographie antérieure en réconciliant les constats du diagnostic national BROME de 2024, l'organigramme du Décret n° 2-03-221 et les travaux de modélisation existants.
+Ce chapitre correspond au volet B du livrable L2. Il établit la photographie de référence du Système d'Information de l'Agence Urbaine d'Al Hoceima en articulant le cadrage organisationnel (Décret n° 2-03-221) avec les \keyterm{cinq vues obligatoires de l'urbanisation} : métier, fonctionnelle, applicative, données et technique. Il prolonge la cartographie antérieure en réconciliant les données déclaratives du diagnostic national BROME d'avril 2024 avec les constats locaux, tout en isolant explicitement toute hypothèse non auditée sur site.
 
 \section{Vue Organisationnelle : structure de l'AUAH}
 
@@ -88,7 +88,7 @@ Le référentiel BROME identifie \textbf{14 processus métiers normalisés} comm
 \textbf{CAP-06} & Relation usagers, e-services \& réclamations & Direction / DAAF & 5 & 2 & \textbf{+3} & \badge{crimson}{CRITIQUE} \\
 \textbf{CAP-08} & Veille territoriale, BI \& pilotage stratégique & Direction / CM & 4 & 1 & \textbf{+3} & \badge{crimson}{CRITIQUE} \\
 \textbf{CAP-01} & Planification urbaine (SDAU, PA, PDAR, PZ, CAUA) & DET / Div. Études & 5 & 3 & +2 & \badge{amberc}{HAUTE} \\
-\textbf{CAP-04} & Délivrance des Notes de Renseignements ($<$48h) & DET / Topographie & 5 & 3 & +2 & \badge{amberc}{HAUTE} \\
+\textbf{CAP-04} & Délivrance des Notes de Renseignements ($<$24h cible / 48h légal) & DET / Topographie & 5 & 3 & +2 & \badge{amberc}{HAUTE} \\
 \textbf{CAP-05} & Suivi des grands projets \& infractions (Loi 66-12) & DGUR / Contrôle & 4 & 2 & +2 & \badge{amberc}{HAUTE} \\
 \textbf{CAP-07} & Gestion juridique, réglementaire \& contentieux & DGUR / Juridique & 4 & 2 & +2 & \badge{amberc}{HAUTE} \\
 \textbf{CAP-09} & Fonctions support (RH, Budget, Marchés, GEC, Archives) & DAAF & 3 & 2 & +1 & \badge{slateb}{MODÉRÉE} \\
@@ -157,7 +157,7 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
   \draw[arr] (t5) -| (e);
 \end{tikzpicture}%
 }
-\caption{BPMN 2.0 (P01) : Instruction des autorisations en As-Is : mise en évidence de la rupture ROKHAS}
+\caption{BPMN 2.0 (P01) : Instruction As-Is : rupture ROKHAS (export multi-pools avec MessageFlows dans \texttt{hopex/bpmn/})}
 \end{figure}
 
 \subsubsection{Fiche Processus P02 : Délivrance de la Note de Renseignement Urbanistique (To-Be cible)}
@@ -205,7 +205,7 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
   \draw[arr] (a4) -| (e);
 \end{tikzpicture}%
 }
-\caption{BPMN 2.0 (P02) : Note de Renseignement Urbanistique cible (parcours automatisé $<$ 24h)}
+\caption{BPMN 2.0 (P02) : Note de Renseignement cible $<$ 24h (export multi-pools dans \texttt{hopex/bpmn/})}
 \end{figure}
 
 \subsubsection{Fiche Processus P03 : Élaboration et homologation d'un Plan d'Aménagement (PA)}
@@ -224,6 +224,27 @@ Conformément à la tradition rédactionnelle du rapport de cartographie AUAH, q
   \item \textbf{Enjeu SI} : rupture totale entre \texttt{chikaya.ma} et la GEC interne, favorisant le \textit{Shadow IT} (registres parallèles) et empêchant le suivi consolidé de la satisfaction usagers (score Expérience Client : 44/100).
 \end{itemize}
 
+\section{Vue Fonctionnelle As-Is : domaines et blocs existants}
+
+Distincte de la vue organisationnelle qui décrit les directions, la \keyterm{vue fonctionnelle existante} représente les grandes fonctions rendues par le SI actuel indépendamment des outils, en prolongeant la carte fonctionnelle du rapport de cartographie antérieur (pp. 62--65). Elle met en lumière les recouvrements fonctionnels, les zones orphelines et les ruptures qui justifient le découpage cible en six zones POS.
+
+\begin{table}[H]
+\centering
+\caption{Cartographie fonctionnelle existante de l'AUAH par zone, blocs couverts et carences}
+\scriptsize
+\begin{tabularx}{\textwidth}{L{2.4cm} L{3.3cm} L{2.8cm} X}
+\toprule
+\thead{Zone fonctionnelle} & \thead{Blocs présents en As-Is} & \thead{Applications support} & \thead{Couverture et carences fonctionnelles} \\
+\midrule
+\textbf{Échange externe} & Portail vitrine et 8/11 e-services ; dépôts nationaux & \texttt{APP-01}, \texttt{APP-04}, \texttt{APP-07}, \texttt{APP-08} & Aucun bus d'intégration ni portail partenaires BET ; paiement CMI incomplet ; rupture ROKHAS et Chikaya. \\
+\textbf{Opération métier} & Planification urbaine ; instruction ; pré-instruction ; E-Note & \texttt{APP-03}, \texttt{APP-05}, \texttt{APP-06} & Recopie manuelle des dossiers ; absence de lien natif entre instruction et couches CAUA ; contrôle loi 66-12 peu outillé. \\
+\textbf{Référentiel} & Couches SIG et BDU partielle ; textes réglementaires & \texttt{APP-02} & Absence d'identifiant parcellaire maître unique partagé ; aucune synchronisation ANCFCC ; aucun annuaire IAM centralisé. \\
+\textbf{Ressources support} & Courrier GEC ; archives fichiers ; budget/compta ; RH/paie ; mail & \texttt{APP-09} à \texttt{APP-13} & Silos locaux non mutualisés absorbant 33,9 \% du Run ; archives sans valeur probante 10 ans ; messagerie sans MFA. \\
+\textbf{Décisionnel et Pilotage} & Tableaux de suivi ad hoc sur tableurs & \texttt{APP-14} (Shadow IT) & Absence totale d'entrepôt de données, de veille urbaine satellitaire et de tableau de bord COSI automatisé. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Vue applicative : inventaire consolidé de 14 applications}
 
 Le portefeuille consolidé de l'AUAH recense \textbf{14 applications et ensembles applicatifs} représentant un coût annuel estimé de fonctionnement de \textbf{1 460 kMAD par an}, hors plateformes nationales mises à disposition gratuitement par l'État. Chaque application porte son code canonique et sa dénomination normalisée \textbf{MEGA HOPEX}.
@@ -239,20 +260,20 @@ Le portefeuille consolidé de l'AUAH recense \textbf{14 applications et ensemble
 \thead{Code} & \thead{Application} & \thead{Famille} & \thead{Hébergement} & \thead{Crit.} & \thead{kMAD} & \thead{Preuve} \\
 \midrule
 \endhead
-\textbf{APP-01} & ROKHAS\\{\scriptsize\texttt{URB\_Instruction\_Rokhas}} & E-Instruction & Cloud DGCT & Crit. & 0 & Avéré \\
-\textbf{APP-02} & ArcGIS + PostGIS\\{\scriptsize\texttt{SIG\_BDU\_ArcGIS}} & SIG / BDU & On-Premise & Crit. & 320 & Avéré \\
-\textbf{APP-03} & AutoCAD Map 3D\\{\scriptsize\texttt{SIG\_DAO\_AutoCAD}} & SIG / DAO & Postes locaux & Imp. & 110 & Avéré \\
-\textbf{APP-04} & Portail \texttt{auah.ma}\\{\scriptsize\texttt{EXG\_Portail\_AUAH}} & E-Services & Web / Local & Crit. & 140 & Avéré \\
-\textbf{APP-05} & Module E-Note\\{\scriptsize\texttt{URB\_NoteRens\_ENote}} & E-Serv./SIG & On-Premise & Crit. & 90 & Avéré \\
-\textbf{APP-06} & SI Métier Interne\\{\scriptsize\texttt{URB\_Suivi\_Interne}} & Métier & On-Premise & Crit. & 260 & Avéré \\
-\textbf{APP-07} & TAAMIR\\{\scriptsize\texttt{EXG\_Geoportail\_Taamir}} & SIG National & Cloud Tutelle & Imp. & 0 & Avéré \\
-\textbf{APP-08} & CHIKAYA\\{\scriptsize\texttt{EXG\_Reclamation\_Chikaya}} & E-Serv. Nat. & Cloud National & Std. & 0 & Avéré \\
-\textbf{APP-09} & Bureau d'Ordre / GEC\\{\scriptsize\texttt{SUP\_Courrier\_GEC}} & GED / GEC & On-Premise & Imp. & 85 & Avéré \\
-\textbf{APP-10} & Archives / GED locale\\{\scriptsize\texttt{SUP\_Archives\_GED}} & GED / Arch. & On-Premise & Imp. & 70 & Hyp. H-06 \\
-\textbf{APP-11} & Budget, Compta, Marchés\\{\scriptsize\texttt{SUP\_Finance\_Compta}} & Admin. \& Fin. & On-Premise & Imp. & 180 & Hyp. H-07 \\
-\textbf{APP-12} & Gestion RH \& Paie\\{\scriptsize\texttt{SUP\_RH\_Paie}} & Admin. \& Fin. & On-Premise & Std. & 95 & Hyp. H-08 \\
-\textbf{APP-13} & Messagerie \& Collab.\\{\scriptsize\texttt{SUP\_Messagerie\_Collab}} & Messagerie & Local / Mixte & Imp. & 65 & Avéré \\
-\textbf{APP-14} & Registres Excel / Papier\\{\scriptsize\texttt{URB\_Shadow\_Bureautique}} & Shadow IT & Postes locaux & Faib. & 45 & Avéré \\
+\textbf{APP-01} & ROKHAS \newline {\scriptsize\texttt{URB\_Instruction\_Rokhas}} & E-Instruction & Cloud DGCT & Crit. & 0 & Avéré \\
+\textbf{APP-02} & ArcGIS + PostGIS \newline {\scriptsize\texttt{SIG\_BDU\_ArcGIS}} & SIG / BDU & On-Premise & Crit. & 320 & Avéré \\
+\textbf{APP-03} & AutoCAD Map 3D \newline {\scriptsize\texttt{SIG\_DAO\_AutoCAD}} & SIG / DAO & Postes locaux & Imp. & 110 & Avéré \\
+\textbf{APP-04} & Portail \texttt{auah.ma} \newline {\scriptsize\texttt{EXG\_Portail\_AUAH}} & E-Services & Web / Local & Crit. & 140 & Avéré \\
+\textbf{APP-05} & Module E-Note \newline {\scriptsize\texttt{URB\_NoteRens\_ENote}} & E-Serv./SIG & On-Premise & Crit. & 90 & Avéré \\
+\textbf{APP-06} & SI Métier Interne \newline {\scriptsize\texttt{URB\_Suivi\_Interne}} & Métier & On-Premise & Crit. & 260 & Hyp. H-05 \\
+\textbf{APP-07} & TAAMIR \newline {\scriptsize\texttt{EXG\_Geoportail\_Taamir}} & SIG National & Cloud Tutelle & Imp. & 0 & Avéré \\
+\textbf{APP-08} & CHIKAYA \newline {\scriptsize\texttt{EXG\_Reclamation\_Chikaya}} & E-Serv. Nat. & Cloud National & Std. & 0 & Avéré \\
+\textbf{APP-09} & Bureau d'Ordre / GEC \newline {\scriptsize\texttt{SUP\_Courrier\_GEC}} & GED / GEC & On-Premise & Imp. & 85 & Avéré \\
+\textbf{APP-10} & Archives / GED locale \newline {\scriptsize\texttt{SUP\_Archives\_GED}} & GED / Arch. & On-Premise & Imp. & 70 & Hyp. H-06 \\
+\textbf{APP-11} & Budget, Compta, Marchés \newline {\scriptsize\texttt{SUP\_Finance\_Compta}} & Admin. \& Fin. & On-Premise & Imp. & 180 & Hyp. H-07 \\
+\textbf{APP-12} & Gestion RH \& Paie \newline {\scriptsize\texttt{SUP\_RH\_Paie}} & Admin. \& Fin. & On-Premise & Std. & 95 & Hyp. H-08 \\
+\textbf{APP-13} & Messagerie \& Collab. \newline {\scriptsize\texttt{SUP\_Messagerie\_Collab}} & Messagerie & Local / Mixte & Imp. & 65 & Avéré \\
+\textbf{APP-14} & Registres Excel / Papier \newline {\scriptsize\texttt{URB\_Shadow\_Bureautique}} & Shadow IT & Postes locaux & Faib. & 45 & Avéré \\
 \midrule
 \multicolumn{5}{r}{\textbf{Coût annuel de fonctionnement estimé (Run As-Is) :}} & \textbf{1 460} & \\
 \bottomrule
@@ -282,7 +303,7 @@ L'audit révèle quatre anomalies majeures de gouvernance des données : \textbf
 Selon le diagnostic BROME de 2024, l'AUAH dispose d'un parc composé de \textbf{46 ordinateurs fixes, 7 ordinateurs portables, soit 14\% de taux de mobilité, 21 imprimantes, 6 scanners et 2 traceurs grand format} pour 50 collaborateurs. Comme dans l'ensemble des 29 Agences Urbaines, l'hébergement des serveurs critiques \texttt{APP-02}, \texttt{APP-05}, \texttt{APP-06} et \texttt{APP-09} à \texttt{APP-12} demeure local dans une salle serveur non normée, sans redondance électrique ou climatique conforme ni PRA distant. Compte tenu de l'\warnterm{exposition sismique de la province d'Al Hoceima}, cette concentration locale expose l'agence à une indisponibilité prolongée dépassant 48 heures et à une perte d'archives foncières.
 
 \subsection{Cartographie détaillée des 12 flux inter-applicatifs}
-L'inventaire des échanges recense \textbf{12 flux inter-applicatifs majeurs}, de \texttt{F01} à \texttt{F12} : \textbf{6 sont purement manuels}, soit 50\%, \textbf{4 transitent par fichiers plats}, soit 33\%, \textbf{1 est semi-automatique} et \textbf{1 seul est réellement automatique}. Au total, \warnterm{83\% des échanges reposent sur des ressaisies ou des transferts de fichiers non supervisés}.
+L'inventaire des échanges recense \textbf{12 flux inter-applicatifs majeurs}, de \texttt{F01} à \texttt{F12} : \textbf{6 sont purement manuels}, soit 50,0 \%, \textbf{4 transitent par fichiers plats}, soit 33,3 \%, \textbf{1 est semi-automatique}, soit 8,3 \%, et \textbf{1 seul est automatisé}, soit 8,3 \% (\texttt{F05}). Ainsi, \warnterm{83,3 \% des flux (10 sur 12) sont manuels ou par fichiers plats}, et \textbf{91,7 \% (11 sur 12)} ne sont pas entièrement automatisés. Les qualifications de \texttt{F04} et \texttt{F06}, non précisées littéralement dans les sources primaires, sont explicitement isolées sous l'hypothèse \texttt{H-09}.
 
 \begin{table}[H]
 \centering
@@ -295,9 +316,9 @@ L'inventaire des échanges recense \textbf{12 flux inter-applicatifs majeurs}, d
 \textbf{F01} & APP-01 & APP-06 & Dossiers d'instruction & \badge{crimson}{Manuel} & Double saisie quotidienne ; aucune API ROKHAS \\
 \textbf{F02} & APP-01 & APP-02 & Emprises projets SIG & \badge{crimson}{Manuel} & Aucune liaison géographique entre ROKHAS et ArcGIS \\
 \textbf{F03} & APP-03 & APP-02 & Plans DWG vers BDU & \badge{amberc}{Fichier} & Conversion manuelle exposée aux erreurs topologiques \\
-\textbf{F04} & APP-02 & APP-05 & Zonage PA et CAUA & \badge{amberc}{Fichier} & Synchronisation périodique non temps réel \\
+\textbf{F04} & APP-02 & APP-05 & Zonage PA et CAUA & \badge{amberc}{Fichier} & Synchronisation périodique non temps réel (Hyp. H-09) \\
 \textbf{F05} & APP-04 & APP-05 & Demandes E-Note & \badge{tealc}{Auto} & Seul flux automatisé, mais paiement en ligne incomplet \\
-\textbf{F06} & APP-04 & APP-06 & E-services usagers & \badge{amberc}{Semi-au.} & Couplage partiel ; traitement final manuel \\
+\textbf{F06} & APP-04 & APP-06 & E-services usagers & \badge{amberc}{Semi-au.} & Soumission formulaire web puis traitement manuel (Hyp. H-09) \\
 \textbf{F07} & APP-02 & APP-07 & Plans PA vers TAAMIR & \badge{amberc}{Fichier} & Publication dégradée en format image sans cadastre \\
 \textbf{F08} & APP-08 & APP-14 & Réclamations Chikaya & \badge{crimson}{Manuel} & Recopie manuelle sur registre papier ou Excel \\
 \textbf{F09} & APP-06 & APP-11 & Ordres de recette & \badge{crimson}{Manuel} & Rupture facturation et comptabilité ; défavorables non facturés \\
@@ -371,7 +392,8 @@ Afin d'éviter toute confusion entre faits établis et extrapolations issues de 
 \textbf{H-02} & Les briques ESB, WSO2, Keycloak, Zabbix, Pentaho et Odoo citées dans le rapport étudiant de 2025 ne sont pas en production complète à l'AUAH. & Contradiction avec le score Technologie BROME de 43/100, l'absence de salle normée et l'absence d'API ROKHAS. & Audit technique sur site \\
 \textbf{H-05} & Le SI métier interne \texttt{APP-06} repose sur des modules hétérogènes locaux dont le coût annuel est estimé à 260 kMAD. & BROME confirme l'existence de neuf modules sur dix sans détail d'éditeur ni ventilation par brique. & Inventaire licences DAAF \\
 \textbf{H-06} & L'archivage électronique \texttt{APP-10} repose sur des partages réseau locaux sans système d'archivage probant. & Seules 30\% des agences disposent d'une politique d'archivage documentée selon BROME. & Audit DAAF et documentation \\
-\textbf{H-07} & La gestion budgétaire \texttt{APP-11} et la paie \texttt{APP-12} opèrent en silos locaux sans interface comptable automatique. & Non-harmonisation de la facturation et du recouvrement confirmée par BROME. & Entretien DAAF \\
+\textbf{H-07} & La gestion budgétaire \texttt{APP-11} et la paie \texttt{APP-12} opèrent en silos locaux sans interface comptable automatique. & Non-harmonisation de la facturation et du recouvrement confirmée par BROME p. 25. & Entretien DAAF \\
+\textbf{H-09} & Qualification de travail des flux \texttt{F04} en mode fichier périodique et \texttt{F06} en mode semi-automatique. & Modes exacts non documentés dans les sources PDF primaires ; alignés entre rapport, JSON, CSV et ArchiMate. & Audit technique flux IT \\
 \bottomrule
 \end{tabularx}
 \end{table}

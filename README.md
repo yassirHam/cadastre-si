@@ -4,87 +4,54 @@ Projet académique de **Gouvernance et Urbanisation des Systèmes d'Information 
 
 - **Réalisé par** : Yassir HAMRI, Amine ESSAOUIQUI, Jalal GRINI, Amal DADDA AMAMI
 - **Encadré par** : Pr. Redouan ABAKOUY
-
-Approche à deux niveaux : **Socle commun du réseau (29 Agences Urbaines sous tutelle MATNUHPV, hors Casablanca)** + **Cas d'étude approfondi : Agence Urbaine d'Al Hoceima (AUAH)**, en continuité directe de la cartographie SI existante, avec modélisation **MEGA HOPEX**, **BPMN 2.0** et **ArchiMate 3.1**.
+- **Périmètre à deux niveaux** : Socle commun du réseau des **29 Agences Urbaines sous tutelle MATNUHPV** (hors Casablanca) + Étude de cas approfondie de l'**Agence Urbaine d'Al Hoceima (AUAH)**, horizon **2027–2030** (extension financière 2031–2032).
 
 ---
 
-## Livrables du projet (L1 à L6)
+## Index complet des livrables
 
-| Livrable | Contenu | Emplacement |
+| Catégorie | Livrable / Description | Fichier |
 |---|---|---|
-| **L1** | Fiche de cadrage (Volet A) | `livrables/L1-fiche-de-cadrage.md` + Chapitre I du rapport |
-| **L2–L4** | Rapport consolidé LaTeX / PDF (**47 pages**, style article de recherche Palatino, tableaux `booktabs` épurés, logos UAE/ENSAH, 13 diagrammes TikZ/PGFPlots, 26 tableaux) | `rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf` |
-| **L5** | Kit d'import **MEGA HOPEX** (2 BPMN 2.0 XML + DI, 1 ArchiMate 3.1 XML + vue 4 couches, 5 CSV UTF-8 BOM) | `hopex/` (généré par `scripts/generate_hopex_kit.py`) |
-| **L6** | Support de soutenance orale Beamer PDF (**14 diapositives**, 20 min + annexe Q&R) | `livrables/L6_Soutenance_GUSI_AUAH.pdf` |
-| **Atelier Web** | Visualiseur interactif (TIME/6R, Spaghetti vs Bus API, POS 6 zones, Simulateur sensibilité S1/S2/S3, Gantt, lecteur BPMN `bpmn-js` & explorateur ArchiMate) | `web/index.html` |
+| **L1 (Volet A)** | Fiche de cadrage autonome (SMART unifiés, RACI 1 seul A/ligne, 8 risques, 12 semaines) | [`livrables/L1-fiche-de-cadrage.md`](livrables/L1-fiche-de-cadrage.md) |
+| **L2–L4 (Rapport)** | Rapport consolidé LaTeX / PDF (**52 p. totales : 42 p. corps hors annexes**, police Latin Modern, `booktabs` pur, logos UAE/ENSAH, 5 vues obligatoires, POS 6 niveaux, traçabilité) | [`rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf`](rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf) |
+| **Modèle Financier** | Classeur Excel reproductible (**10 onglets, 351 formules vives, 0 erreur**, cas Prudent/Central/Optimiste + vue budgétaire stricte hors ETP) | [`livrables/Modele_Financier_SDSI_AUAH.xlsx`](livrables/Modele_Financier_SDSI_AUAH.xlsx) |
+| **L5 (MEGA HOPEX)** | Kit d'import standardisé : 2 BPMN 2.0 multi-pools + MessageFlows, 1 ArchiMate 3.1 (47 éléments, 44 relations, 2 vues As-Is/To-Be), 6 CSV UTF-8 BOM | [`hopex/`](hopex/) & [`docs/VALIDATION_HOPEX.md`](docs/VALIDATION_HOPEX.md) |
+| **L6 (Soutenance 20 min)** | Support officiel **20 min + 10 min Q&R** (Beamer PDF + PowerPoint 20 min synchronisé + Guide orateurs / démo / 20 Q&R) | [`livrables/L6_Soutenance_GUSI_AUAH.pdf`](livrables/L6_Soutenance_GUSI_AUAH.pdf), [`livrables/L6_Soutenance_GUSI_AUAH_20min.pptx`](livrables/L6_Soutenance_GUSI_AUAH_20min.pptx), [`docs/GUIDE_SOUTENANCE_20MIN.md`](docs/GUIDE_SOUTENANCE_20MIN.md) |
+| **Variante 15 min** | Variante compacte alternative (explicitement étiquetée hors durée officielle) | [`Presentation_GUSI_AUAH_15min.pptx`](Presentation_GUSI_AUAH_15min.pptx) |
+| **Atelier Web** | Démonstrateur décisionnel 7 onglets (TIME/6R, Spaghetti vs Bus API, POS, sensibilité S1–S3, Traçabilité & Hypothèses, lecteur BPMN hors ligne) | [`web/index.html`](web/index.html) |
+| **Traçabilité & Audit** | Registre canonique, traçabilité bout-en-bout, sources vérifiées, sources manquantes, audit initial et rapport final | [`data/auah_gusi_data.json`](data/auah_gusi_data.json), [`data/traceability.json`](data/traceability.json), [`docs/MATRICE_TRACABILITE.md`](docs/MATRICE_TRACABILITE.md), [`docs/REGISTRE_SOURCES.md`](docs/REGISTRE_SOURCES.md), [`docs/SOURCES_MANQUANTES.md`](docs/SOURCES_MANQUANTES.md), [`docs/AUDIT_ACADEMIQUE.md`](docs/AUDIT_ACADEMIQUE.md), [`docs/FINAL_READINESS_REPORT.md`](docs/FINAL_READINESS_REPORT.md) |
+| **QA Automatisée** | Suite de 16 contrôles bloquants (`exit code 0` requis) + workflow GitHub Actions | [`scripts/validate_project.py`](scripts/validate_project.py), [`docs/RAPPORT_VALIDATION_AUTO.md`](docs/RAPPORT_VALIDATION_AUTO.md), [`.github/workflows/validate.yml`](.github/workflows/validate.yml) |
 
 ---
 
-## Structure du dépôt
-
-```text
-CadastreSI/
-├── AGENTS.md                        # Guide d'exploitation du dépôt
-├── README.md                        # Présentation et commandes
-├── data/
-│   └── auah_gusi_data.json          # Source canonique unique (14 apps, 12 flux, 12 lots, TCO, RACI, KPIs)
-├── docs/
-│   ├── methodologie-professeur.md   # Cadres, formules et exigences Pr. ABAKOUY
-│   ├── socle-factuel-auah.md        # Réconciliation factuelle BROME 2024 / Décret 2-03-221 / Cartographie
-│   └── guide-mega-hopex.md          # Correspondance des vues et objets MEGA HOPEX
-├── hopex/
-│   ├── archimate/                   # AUAH_Urbanisation_SI_ArchiMate31.xml (44 éléments, 20 relations, 1 vue)
-│   ├── bpmn/                        # P01_Instruction_Autorisations_AsIs.bpmn & P02_Note_Renseignement_ToBe.bpmn
-│   └── csv/                         # 5 tables CSV d'import en masse (UTF-8 BOM, séparateur ;)
-├── livrables/
-│   ├── L1-fiche-de-cadrage.md       # Livrable L1 autonome
-│   └── L6_Soutenance_GUSI_AUAH.pdf  # Diaporama de soutenance Beamer (L6)
-├── rapport/
-│   ├── main.tex                     # Rapport consolidé LaTeX (style AUAH)
-│   ├── chap01_cadrage.tex .. chap07_annexes.tex
-│   ├── soutenance_L6.tex            # Source LaTeX Beamer L6
-│   └── Rapport_GUSI_Urbanisation_SI_AUAH.pdf
-├── scripts/
-│   └── generate_hopex_kit.py        # Générateur reproductible du kit MEGA HOPEX
-├── tasks/
-│   └── urbanisation-si-auah.md      # Journal de suivi et vérifications
-└── web/
-    ├── index.html                   # Atelier web interactif (ouvrable directement ou via serveur HTTP)
-    ├── styles.css
-    ├── app.js
-    ├── data.js
-    └── models.js                    # Modèles BPMN & ArchiMate embarqués pour fonctionnement hors ligne
-```
-
----
-
-## Commandes utiles
+## Commandes de reproduction complète
 
 ```powershell
-# 1. Régénérer le kit MEGA HOPEX (CSV, ArchiMate 3.1 + vue, BPMN 2.0 + DI)
+# 1. Régénérer le modèle financier Excel (351 formules vives)
+python scripts/generate_financial_model.py
+
+# 2. Régénérer le kit MEGA HOPEX (6 CSV, ArchiMate 3.1 2 vues, BPMN 2.0 multi-pools)
 python scripts/generate_hopex_kit.py
 
-# 2. Recompiler le rapport consolidé PDF (MiKTeX / TeX Live)
-cd rapport
+# 3. Synchroniser les données embarquées de l'atelier web (web/data.js et web/models.js)
+python scripts/sync_web_assets.py
+
+# 4. Exécuter la suite de validation QA automatisée (16 contrôles)
+python scripts/validate_project.py
+
+# 5. Recompiler le rapport consolidé PDF (MiKTeX / TeX Live, 2 passes)
+Push-Location rapport
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 Copy-Item main.pdf Rapport_GUSI_Urbanisation_SI_AUAH.pdf -Force
 
-# 3. Recompiler le support de soutenance L6 (Beamer)
+# 6. Recompiler le diaporama officiel L6 (Beamer 20 min)
 pdflatex -interaction=nonstopmode soutenance_L6.tex
 pdflatex -interaction=nonstopmode soutenance_L6.tex
 Copy-Item soutenance_L6.pdf ../livrables/L6_Soutenance_GUSI_AUAH.pdf -Force
+Pop-Location
 
-# 4. Lancer l'atelier web en local
+# 7. Ouvrir l'atelier web (fonctionne aussi directement hors ligne en double-clic sur web/index.html)
 python -m http.server 8080
-# Puis ouvrir http://localhost:8080/web/
+# URL locale : http://localhost:8080/web/
 ```
-
----
-
-## Visualisation des modèles BPMN, ArchiMate et MEGA HOPEX
-
-- **BPMN 2.0 (`.bpmn`)** : ouvrir `web/index.html` (onglet *Modèles BPMN et ArchiMate*), ou glisser-déposer sur https://demo.bpmn.io, Camunda Modeler, Bizagi Modeler, ou importer dans *MEGA HOPEX BPA*.
-- **ArchiMate 3.1 (`.xml`)** : ouvrir dans **Archi** (*File → Import → Model From Open Exchange File*), ou importer dans *MEGA HOPEX EA / ITA*. Une vue graphique 4 couches pré-construite est incluse dans le fichier XML.
-- **CSV MEGA HOPEX (`hopex/csv/*.csv`)** : importer via *HOPEX Excel/CSV Import Wizard* ou ouvrir dans Excel / LibreOffice Calc.

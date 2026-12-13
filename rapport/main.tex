@@ -1,13 +1,12 @@
 \documentclass[11pt,a4paper]{report}
 
-% --- Encodage, Langue & Typographie académique classique (Palatino) ---
+% --- Encodage, Langue & Typographie d'article scientifique (Latin Modern : standard revue académique) ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[sc]{mathpazo}
-\usepackage[scaled=0.90]{helvet}
-\usepackage{courier}
+\usepackage{lmodern}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{microtype}
 \usepackage{graphicx}
 
@@ -140,55 +139,55 @@
 \thispagestyle{empty}
 
 \noindent
-\begin{minipage}[c]{0.20\textwidth}
-  \includegraphics[height=2.1cm]{assets/logo_uae.png}
+\begin{minipage}[c]{0.19\textwidth}
+  \includegraphics[height=2.0cm]{assets/logo_uae.png}
 \end{minipage}%
 \hfill
-\begin{minipage}[c]{0.56\textwidth}
+\begin{minipage}[c]{0.60\textwidth}
   \centering
   {\footnotesize\scshape\bfseries Royaume du Maroc}\\[2pt]
   {\small\bfseries Université Abdelmalek Essaâdi}\\[2pt]
   {\footnotesize École Nationale des Sciences Appliquées d'Al Hoceima}\\[4pt]
-  {\footnotesize\itshape Filière : Transformation Digitale et Intelligence Artificielle (TDIA3)}
+  {\scriptsize\itshape Filière : Transformation Digitale et Intelligence Artificielle --- TDIA3}
 \end{minipage}%
 \hfill
-\begin{minipage}[c]{0.20\textwidth}
+\begin{minipage}[c]{0.19\textwidth}
   \raggedleft
-  \includegraphics[height=1.9cm]{assets/logo_ensah.png}
+  \includegraphics[height=1.85cm]{assets/logo_ensah.png}
 \end{minipage}
 
-\vspace{0.45cm}
+\vspace{0.35cm}
 \noindent\rule{\textwidth}{1.0pt}\\[-10pt]
 \noindent\rule{\textwidth}{0.4pt}
 
-\vspace{1.2cm}
+\vspace{0.65cm}
 
 \begin{center}
-  {\footnotesize\scshape Rapport de Projet : Gouvernance et Urbanisation des Systèmes d'Information (GUSI)}\\[0.55cm]
+  {\footnotesize\scshape Rapport de Projet : Gouvernance et Urbanisation des Systèmes d'Information}\\[0.40cm]
 
-  {\fontsize{21}{27}\selectfont\bfseries
+  {\fontsize{21}{26}\selectfont\bfseries
     Urbanisation du Système d'Information\\
     et Schéma Directeur des Agences Urbaines
-  }\\[0.45cm]
+  }\\[0.35cm]
 
   {\large\itshape
-    Approche Réseau (29 Agences Urbaines sous tutelle MATNUHPV)\\
-    et Étude de Cas : Agence Urbaine d'Al Hoceima (AUAH)
+    Approche Réseau sur 29 Agences Urbaines sous tutelle MATNUHPV\\
+    et Étude de Cas : Agence Urbaine d'Al Hoceima
   }
 \end{center}
 
-\vspace{0.65cm}
+\vspace{0.40cm}
 \begin{center}
   \rule{0.32\textwidth}{0.6pt}
 \end{center}
-\vspace{0.5cm}
+\vspace{0.35cm}
 
 % Résumé académique classique (sans boîte colorée)
 \noindent\rule{\textwidth}{0.5pt}
 \vspace{4pt}
 
 \noindent\textbf{Résumé.} \small
-Ce rapport prolonge la cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima (AUAH) par une démarche d'urbanisation, d'architecture cible et de Schéma Directeur 2027--2030. En croisant le diagnostic national BROME de 2024 portant sur 29 Agences Urbaines et l'organigramme issu du Décret n° 2-03-221, l'étude évalue un portefeuille de 14 applications représentant 1 460 kMAD par an. Elle formalise les ruptures d'alignement selon Henderson et Venkatraman, classe le portefeuille dans la matrice TIME, définit un Plan d'Occupation des Sols en six zones hébergé sur Cloud souverain DGSSI, puis compare trois scénarios pondérés. Le scénario hybride mutualisé est retenu : 12 lots sur 4 vagues, 3 790 kMAD d'investissement, un retour sur investissement de +20,8\% à cinq ans et un délai de retour de 4,3 ans. Une gouvernance conforme à la norme ISO/IEC 38500 et un jeu de modèles MEGA HOPEX complètent le dossier.
+Ce rapport prolonge la cartographie du Système d'Information de l'Agence Urbaine d'Al Hoceima par une démarche d'urbanisation, d'architecture cible et de Schéma Directeur 2027--2030. En croisant le diagnostic national BROME d'avril 2024 portant sur 29 Agences Urbaines et l'organigramme issu du Décret n° 2-03-221, l'étude évalue un portefeuille de 14 applications représentant une estimation analytique de 1 460 kMAD par an. Elle formalise les ruptures d'alignement selon Henderson et Venkatraman, classe le portefeuille dans la matrice TIME, définit un Plan d'Occupation des Sols en six zones et quatorze îlots hébergé sur Cloud souverain qualifié DGSSI, puis compare trois scénarios pondérés. Le scénario hybride mutualisé est retenu : 12 lots sur 4 vagues, 3 790 kMAD d'investissement hors réserve de 10 \%, un retour sur investissement consolidé de +21,9 \% à cinq ans, une VAN actualisée à 6 \% de +422,0 kMAD et un délai de retour de 4,40 ans, ou 5,19 ans en vue budgétaire stricte hors valorisation ETP, vérifiés par un modèle Excel à 351 formules. Une gouvernance conforme à la norme ISO/IEC 38500, une matrice de traçabilité bout-en-bout et un kit d'import standardisé MEGA HOPEX complètent le dossier.
 
 \vspace{4pt}
 \noindent\textbf{Mots-clés :} \textit{Urbanisation SI, Schéma Directeur, Agences Urbaines, AUAH, TOGAF, Matrice TIME, Stratégie 6R, MEGA HOPEX, ArchiMate 3.1, BPMN 2.0, Lois 09-08 et 05-20.}
@@ -238,7 +237,7 @@ Ce dossier fait suite au projet de cartographie du SI de l'Agence Urbaine d'Al H
 L'étude articule deux niveaux complémentaires :
 \begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=1pt]
   \item \textbf{Niveau 1, socle commun des 29 Agences Urbaines sous tutelle MATNUHPV} : exploitation du diagnostic BROME d'avril 2024, recensement des 14 processus métiers normalisés, analyse des interfaces nationales \texttt{rokhas.ma}, \texttt{taamir.gov.ma}, \texttt{chikaya.ma} et ANCFCC, et arbitrage entre organisation mutualisée, locale ou hybride.
-  \item \textbf{Niveau 2, étude de cas de l'Agence Urbaine d'Al Hoceima} : analyse de la structure issue du Décret n° 2-03-221 comptant 50 collaborateurs pour un budget moyen de 40,44 MDH et un taux de couverture financière de 3\%, prise en compte du risque sismique de la CAUA, évaluation de 14 applications pour 1 460 kMAD par an, modélisation en cinq vues, matrice TIME, stratégie 6R, planification en 12 lots sur 2027--2030 pour 3 790 kMAD et gouvernance cible.
+  \item \textbf{Niveau 2, étude de cas de l'Agence Urbaine d'Al Hoceima} : analyse de la structure issue du Décret n° 2-03-221 comptant 50 collaborateurs pour un budget moyen de 40,44 MDH sur 2019--2021 et un taux de couverture propre exact de 2,49 \%, arrondi à 3 \% par BROME, prise en compte du risque sismique de la CAUA, évaluation de 14 applications pour 1 460 kMAD estimés par an, modélisation selon les cinq vues obligatoires, matrice TIME, stratégie 6R, planification en 12 lots sur 2027--2030 pour 3 790 kMAD et gouvernance cible.
 \end{itemize}
 
 \begin{execbox}{Structure du rapport et correspondance avec les livrables}

@@ -97,9 +97,9 @@
     \column{0.44\textwidth}
     \begin{block}{Livrables du projet (2026--2027)}
       \scriptsize
-      \textbullet\; Rapport consolidé L1--L4 (47 pages)\\
-      \textbullet\; Kit MEGA HOPEX L5 (BPMN / ArchiMate / CSV)\\
-      \textbullet\; Atelier Web interactif \& Soutenance L6
+      \textbullet\; Rapport consolidé L1--L4 (corps 40--50 p. hors annexes)\\
+      \textbullet\; Modèle financier Excel (351 formules vives) \& Traçabilité\\
+      \textbullet\; Kit MEGA HOPEX L5 (BPMN / ArchiMate / 6 CSV) \& Atelier Web
     \end{block}
   \end{columns}
 \end{frame}
@@ -125,7 +125,7 @@
       \footnotesize 10 principes TOGAF, POS 6 zones, Cloud souverain DGSSI + PRA, arbitrage pondéré S1/S2/S3.
     \end{exampleblock}
     \begin{exampleblock}{5. SDSI 2027--2030 \& TCO (4 min)}
-      \footnotesize Stratégie 6R, 12 lots en 4 vagues (3 790 kMAD), ROI +20,8\%, payback 4,3 ans, modèle hybride réseau.
+      \footnotesize Stratégie 6R, 12 lots en 4 vagues (3 790 kMAD), ROI +21,9 \%, payback 4,40 ans (5,19 ans cash strict), modèle hybride.
     \end{exampleblock}
     \begin{exampleblock}{6. Gouvernance \& MEGA HOPEX (2 min)}
       \footnotesize 4 instances, RACI (1 A/ligne), permis de construire 3 jalons, démonstration kit L5.
@@ -147,7 +147,7 @@
     \end{itemize}
     \vspace{4pt}
     \begin{alertblock}{Profil critique AUAH (Décret 2-03-221)}
-      \footnotesize 50 agents | Budget 40,44 MDH | CA propre 1,01 MDH (\textbf{3\%}, 29\textsuperscript{e}/29) | Pas de DSI | Zone sismique (\textbf{CAUA}).
+      \footnotesize 50 agents | Budget 40,44 MDH | CA propre 1,01 MDH (\textbf{2,49 \% $\approx$ 3 \%}, 29\textsuperscript{e}/29) | Pas de DSI | Zone sismique (\textbf{CAUA}).
     \end{alertblock}
 
     \column{0.45\textwidth}
@@ -172,26 +172,26 @@
 % ====================================================================
 % SLIDE 4 : ETAT DES LIEUX AS-IS
 % ====================================================================
-\begin{frame}{2. État des lieux As-Is : 14 applications et 83\% de flux non automatisés}
+\begin{frame}{2. État des lieux As-Is : 5 vues, 14 applications et 83,3 \% de flux manuels/fichiers}
   \begin{columns}[T]
     \column{0.52\textwidth}
-    \textbf{\color{auahblue}Portefeuille consolidé (1 460 kMAD/an de Run)}
+    \textbf{\color{auahblue}Portefeuille consolidé (1 460 kMAD/an, Hyp. H-05)}
     \begin{itemize}\footnotesize
-      \item \textbf{SIG / DAO} (\texttt{APP-02/03}) : 430 kMAD (29,5\%).
-      \item \textbf{Métier \& E-Services} (\texttt{APP-04/05/06}) : 490 kMAD (33,6\%).
-      \item \textbf{Support en silos} (\texttt{APP-09}--\texttt{13}) : 495 kMAD (33,9\%).
-      \item \textbf{Shadow IT} (\texttt{APP-14}) : registres papier Chikaya \& Excel.
-      \item \textbf{Hypothèses isolées} : \texttt{H-01} à \texttt{H-08} (les briques To-Be du rapport 2025 ne sont pas traitées comme As-Is).
+      \item \textbf{5 vues obligatoires} : Métier, Fonctionnelle, Applicative, Données (5 MCD), Technique (+ Org. Décret 2-03-221).
+      \item \textbf{SIG / DAO} (\texttt{APP-02/03}) : 430 kMAD (29,5 \%).
+      \item \textbf{Métier \& E-Services} (\texttt{APP-04/05/06}) : 490 kMAD (33,6 \%).
+      \item \textbf{Support en silos} (\texttt{APP-09}--\texttt{13}) : 495 kMAD (33,9 \%).
+      \item \textbf{Hypothèses isolées} : \texttt{H-01} à \texttt{H-09} (séparation stricte As-Is vs To-Be et qualification \texttt{F04}/\texttt{F06}).
     \end{itemize}
     \column{0.45\textwidth}
-    \begin{alertblock}{Rupture BPMN P01 (Instruction ROKHAS)}
+    \begin{alertblock}{Rupture BPMN P01 (Multi-Pools ROKHAS)}
       \footnotesize
-      Dépôt \texttt{rokhas.ma} $\to$ \textbf{Impression \& paraphe papier} $\to$ \textbf{Ressaisie manuelle} SI interne $\to$ Vérif. ArcGIS déconnectée $\to$ Avis défavorable \textbf{non facturé} (-203 kMAD/an).
+      Pool Externe \texttt{rokhas.ma} $\to$ \textit{MessageFlow} $\to$ \textbf{Impression papier} $\to$ \textbf{Ressaisie} \texttt{APP-06} $\to$ ArcGIS isolé $\to$ Défavorable \textbf{non facturé} (-203,1 kMAD/an).
     \end{alertblock}
     \begin{block}{Complexité « Spaghetti »}
       \footnotesize
-      6/12 flux manuels + 5/12 fichiers/semi-auto.\\
-      $L_{\text{p2p}} = \frac{14 \times 13}{2} = \mathbf{91}$ liaisons vs $\mathbf{14}$ via Bus API (\textbf{-84,6\%}).
+      10/12 (83,3 \%) manuels/fichiers ; 11/12 (91,7 \%) non auto.\\
+      $L_{\text{p2p}} = \frac{14 \times 13}{2} = \mathbf{91}$ liaisons vs $\mathbf{14}$ via Bus API (\textbf{-84,6 \%}).
     \end{block}
   \end{columns}
 \end{frame}
@@ -406,19 +406,20 @@
     \end{tikzpicture}
 
     \column{0.46\textwidth}
-    \begin{block}{Indicateurs financiers clés}
+    \begin{block}{Indicateurs financiers clés (Modèle Excel 351 formules)}
       \footnotesize
       \begin{itemize}
-        \item \textbf{Coût inaction 4 ans} : 6 608 kMAD.
-        \item \textbf{Économie OPEX 4 ans} : \textbf{+2 128 kMAD} (-42\% en 2030).
-        \item \textbf{Gains productivité} : 2,5 ETP $\approx$ 350 kMAD/an.
-        \item \textbf{Recettes propres BROME} : +203 kMAD/an (dossiers défavorables).
+        \item \textbf{Coût inaction 4 ans (+5 \%/an)} : 6 607,4 kMAD.
+        \item \textbf{Économie OPEX 4 ans} : \textbf{+2 127,4 kMAD} (-42 \% en 2030).
+        \item \textbf{Recettes propres BROME} : +203,1 kMAD/an (dès 2029).
+        \item \textbf{Productivité valorisée} : 2,5 ETP $\approx$ 350 kMAD/an (séparée du cash).
       \end{itemize}
     \end{block}
-    \begin{exampleblock}{Rentabilité 5 ans ($r = 6\%$)}
-      \footnotesize
-      \textbf{ROI} = \textbf{+20,8\%} \,|\, \textbf{Payback} = \textbf{4,3 ans}\\
-      \textbf{VAN (6\%)} $\approx$ \textbf{+285 kMAD} (hors évitement sinistre).
+    \begin{exampleblock}{Rentabilité vérifiée ($r = 6\%$, hors évitement sinistre)}
+      \scriptsize
+      \textbf{Central consolidé (5 ans)} : ROI \textbf{+21,9 \%} | VAN \textbf{+422,0 kMAD} | Payback \textbf{4,40 ans}.\\
+      \textbf{Cash budgétaire strict (hors ETP)} : Payback \textbf{5,19 ans} | VAN 6 ans \textbf{+385,7 kMAD}.\\
+      \textbf{Sensibilité 3 cas} : Prudent (+10 \% CAPEX) 5,87 ans \,|\, Optimiste 4,07 ans.
     \end{exampleblock}
   \end{columns}
 \end{frame}
@@ -484,24 +485,24 @@
 \begin{frame}{6. Démonstration opérationnelle : Kit MEGA HOPEX (L5) \& Atelier Web}
   \begin{columns}[T]
     \column{0.50\textwidth}
-    \begin{block}{Référentiel MEGA HOPEX généré (\texttt{hopex/})}
+    \begin{block}{Référentiel MEGA HOPEX standardisé (\texttt{hopex/})}
       \scriptsize
       \begin{itemize}
-        \item \textbf{2 modèles BPMN 2.0 XML + DI} : \texttt{P01\_Instruction\_AsIs.bpmn} et \texttt{P02\_Note\_Renseignement\_ToBe.bpmn} (ouvrables dans HOPEX BPA, \texttt{demo.bpmn.io}, Camunda).
-        \item \textbf{1 modèle ArchiMate 3.1 XML + Vue 4 couches} : 44 éléments, 20 relations (ouvrable dans HOPEX EA et Archi).
-        \item \textbf{5 CSV UTF-8 BOM} : Applications TIME/6R, Flux, Capacités, Lots SDSI et KPIs.
+        \item \textbf{2 BPMN 2.0 multi-pools + MessageFlows} : \texttt{P01} As-Is et \texttt{P02} To-Be ($<$ 24h), coordonnées DI vérifiées.
+        \item \textbf{1 ArchiMate 3.1 Open Exchange} : \textbf{47 éléments, 44 relations, 2 vues} (As-Is \& To-Be 4 couches).
+        \item \textbf{6 CSV UTF-8 BOM} + \textbf{16/16 tests QA auto} (\texttt{validate\_project.py}).
+        \item \textit{Statut honnête} : import natif logiciel HOPEX documenté comme étape manuelle (\texttt{VALIDATION\_HOPEX.md}).
       \end{itemize}
     \end{block}
 
     \column{0.48\textwidth}
-    \begin{exampleblock}{Atelier Web Interactif (\texttt{web/index.html})}
+    \begin{exampleblock}{Atelier Web Hors Ligne (\texttt{web/index.html})}
       \scriptsize
       \begin{itemize}
-        \item Synthèse BROME \& Maturité 5D.
-        \item Matrice TIME cliquable + fiches 6R.
-        \item Bascule \textbf{Spaghetti As-Is / Bus API To-Be} + POS 6 zones.
-        \item Simulateur de sensibilité Coût (10\%--50\%) en direct.
-        \item Lecteur \textbf{BPMN 2.0 (\texttt{bpmn-js})} et explorateur ArchiMate intégrés.
+        \item 7 onglets synchronisés (dont \textbf{Traçabilité \& Hypothèses}).
+        \item Badges épistémologiques (\textit{Fait vérifié / Déclaratif / Hypothèse}).
+        \item Bascule \textbf{Spaghetti / Bus API} + Simulateur Coût 10--50 \%.
+        \item Lecteur \textbf{BPMN 2.0} avec repli SVG multi-pools hors ligne.
       \end{itemize}
     \end{exampleblock}
   \end{columns}
@@ -515,7 +516,7 @@
   \begin{tabularx}{\textwidth}{l X c c}
     \rowcolor{auahblue}\textcolor{white}{\textbf{KPI}} & \textcolor{white}{\textbf{Indicateur de transformation}} & \textcolor{white}{\textbf{As-Is (2026)}} & \textcolor{white}{\textbf{Cible (2030)}} \\
     \midrule
-    \textbf{KPI-01} & Part des flux critiques via API/Bus (0 ressaisie ROKHAS) & 8\% (1/12) & \textbf{100\%} \\
+    \textbf{KPI-01} & Part des flux critiques via API/Bus (0 ressaisie ROKHAS) & 8,3 \% (1/12) & \textbf{100 \%} \\
     \rowcolor{softbg}\textbf{KPI-02} & Délai moyen Note de Renseignement (légal : 48h) & 72h (est.) & \textbf{$<$ 24h} \\
     \textbf{KPI-04} & Conformité Loi 09-08 (traitements CNDP) & 15\% (est.) & \textbf{100\%} \\
     \rowcolor{softbg}\textbf{KPI-05} & Disponibilité \& RTO (Cloud DGSSI + PRA hors sismique) & 95\% / $>$48h & \textbf{$\ge$99,5\% / $\le$4h} \\
@@ -535,8 +536,8 @@
 \begin{frame}{Annexe Q\&R : Réponses préparées aux questions clés du jury}
   \scriptsize
   \begin{itemize}
-    \item \textbf{Q1 --- Comment financer 3 790 kMAD avec 3\% d'autonomie financière ?}\\
-    Cofinancement MATNUHPV via mutualisation sur 29 AU (socle commun amorti sur le réseau), lissage sur 4 vagues, économies OPEX (+2 128 kMAD) et facturation des dossiers défavorables (+203 kMAD/an BROME).
+    \item \textbf{Q1 --- Comment financer 3 790 kMAD avec 2,49 \% (3 \%) d'autofinancement ?}\\
+    Cofinancement MATNUHPV via mutualisation sur 29 AU, lissage sur 4 vagues, économies OPEX (+2 127,4 kMAD) et recettes défavorables (+203,1 kMAD/an BROME). Payback cash strict : 5,19 ans (4,40 ans consolidé).
     \item \textbf{Q2 --- Que faire si la DGCT refuse l'API ROKHAS en 2028 ?}\\
     Portage ministériel au COSI réseau (convention DGCT/MATNUHPV) + palier transitoire par connecteur structuré d'import/export supervisé (dérogation tracée $\le$ 12 mois).
     \item \textbf{Q3 --- Pourquoi ne pas réutiliser l'ESB/Keycloak/Odoo du rapport de l'an dernier comme As-Is ?}\\

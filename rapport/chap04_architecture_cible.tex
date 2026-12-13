@@ -141,6 +141,38 @@ La vue fonctionnelle cible est structurée selon le \keyterm{Plan d'Occupation d
 \caption{Plan d'Occupation des Sols (POS) cible en 6 zones avec Bus d'échanges (Modèle City Planning MEGA HOPEX)}
 \end{figure}
 
+\subsection{Décomposition stricte du POS à six niveaux et propriété des îlots}
+Conformément aux règles méthodologiques d'urbanisation, le Plan d'Occupation des Sols cible respecte la hiérarchie stricte à six niveaux \textbf{SI $\to$ Zones $\to$ Quartiers $\to$ Îlots $\to$ Blocs applicatifs $\to$ Composants}, en garantissant un \keyterm{propriétaire unique par îlot fonctionnel}.
+
+{\scriptsize
+\begin{longtable}{L{1.75cm} L{2.15cm} L{2.55cm} L{2.10cm} L{3.15cm} L{2.85cm}}
+\caption{Hiérarchie complète du POS cible AUAH (6 niveaux et propriétaire unique par îlot)}\\
+\toprule
+\thead{Zone POS} & \thead{Quartier} & \thead{Îlot fonctionnel} & \thead{Propriétaire} & \thead{Bloc applicatif} & \thead{Composants clés} \\
+\midrule
+\endfirsthead
+\toprule
+\thead{Zone POS} & \thead{Quartier} & \thead{Îlot fonctionnel} & \thead{Propriétaire} & \thead{Bloc applicatif} & \thead{Composants clés} \\
+\midrule
+\endhead
+Échange & Portail Usagers & Portail \texttt{auah.ma} \& Paiement & Direction / Sce IT & {\tiny\texttt{EXG\_Portail\_AUAH}} & 11 e-services, CMI, RDV \\
+Échange & Plateformes Nat. & Interfaces État \& Tutelle & Service IT & {\tiny\texttt{SOC\_Integration\_APIGW}} & Connecteurs ROKHAS, TAAMIR, Chikaya \\
+Échange & Portail Partenaires & Dépôt Études \& Communes & DET (Études) & {\tiny\texttt{EXG\_Portail\_Partenaires}} & Moulinette DWG, espace BET \\
+Opération & Planification & Documents d'urbanisme & DET (Études) & {\tiny\texttt{SIG\_DAO\_AutoCAD}} & PA, SDAU, PDAR, CAUA sismique \\
+Opération & Gestion Urbaine & Instruction \& Commissions & DGUR (Gestion Urb.) & {\tiny\texttt{URB\_SI\_Metier\_Mutualise}} & Workflow ROKHAS, Facturation \\
+Opération & Info. Foncière & Délivrance E-Note $<$ 24h & DET (Topographie) & {\tiny\texttt{URB\_NoteRens\_ENote}} & Intersection BDU, PDF QR-Code \\
+Opération & Contrôle \& Jurid. & Infractions Loi 66-12 & DGUR (Juridique) & {\tiny\texttt{URB\_Controle\_Contentieux}} & PV chantiers, contentieux \\
+Référentiel & Patrimoine Spatial & Référentiel Foncier BDU & DET (Foncier) & {\tiny\texttt{SIG\_RefFoncier\_BDU}} & PostGIS Lambert, ArcGIS, ANCFCC \\
+Référentiel & Identités \& Normes & Annuaire IAM \& Textes & Service IT / RSSI & {\tiny\texttt{SOC\_Securite\_IAM\_SSO}} & Keycloak OIDC/MFA, RGC \\
+Ressources & Confiance Doc. & GED, GEC \& Archives 10 ans & DAAF (Doc. / BO) & {\tiny\texttt{SUP\_GED\_SAE\_Parapheur}} & NF Z42-013, Parapheur 43-20 \\
+Ressources & Admin. \& Finance & ERP Budget, Marchés, SIRH & DAAF (Budget/RH) & {\tiny\texttt{SUP\_ERP\_SIRH\_Mutualise}} & Compta publique, paie, formation \\
+Ressources & Env. de Travail & Messagerie Souveraine & Service IT & {\tiny\texttt{SUP\_Messagerie\_Souveraine}} & Mail MFA, suite collaborative \\
+Décisionnel & Intell. Territoriale & DWH \& Veille Urbaine & Direction / CM & {\tiny\texttt{DEC\_VeilleUrbaine\_DWH}} & Entrepôt ETL, imagerie 10 m, BI \\
+Pilotage & Gouvernance SI & Pilotage COSI \& HOPEX & Directeur / Archi & {\tiny\texttt{PIL\_Gouvernance\_HOPEX}} & KPIs COSI, CNDP, MEGA HOPEX \\
+\bottomrule
+\end{longtable}
+}
+
 \subsection{Vue applicative et données cible}
 Contrairement à l'existant où les 12 flux s'entrecroisent manuellement, la vue applicative cible applique strictement le principe P2 de couplage faible. Toutes les applications métier, référentielles et supports exposent des contrats API REST et OGC sur la passerelle d'échanges. Les cinq MCD officiels de l'AUAH convergent autour d'une \textbf{clé parcellaire unique} \texttt{ID\_Parcelle\_BDU} synchronisée avec l'ANCFCC, mettant fin à la duplication des dossiers et alimentant automatiquement l'entrepôt décisionnel par pipelines nocturnes.
 
@@ -204,11 +236,20 @@ Le portail \texttt{auah.ma} est refondu sur le socle mutualisé afin de couvrir 
 \subsection{Brique 6 : Identité unifiée, cybersécurité et PRA}
 Un annuaire d'identité unifié Keycloak impose l'authentification unique SSO et la double authentification MFA à tous les agents et partenaires. Associé au chiffrement AES-256, à la supervision SOC/SIEM et au PRA distant hors zone sismique, il répond intégralement aux exigences de la \textbf{loi 05-20} et de la \textbf{loi 09-08}.
 
+\subsection{Dépendances externes et prérequis de mise en œuvre}
+Les technologies citées ci-dessus constituent des \textbf{propositions d'architecture cible} et non des composants existants. Leur mise en œuvre repose sur quatre prérequis externes qui doivent être contractualisés avant les lots de Vague 2 :
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Convention API ROKHAS (DGCT)} : aucune API n'est ouverte à ce jour aux AU (BROME p. 30). Le portage par le MATNUHPV est indispensable, doublé d'un connecteur d'import/export structuré transitoire en cas de retard (\texttt{RS2}).
+  \item \textbf{Protocole d'échange cadastral ANCFCC} : conditionne la synchronisation périodique de la clé parcellaire \texttt{ID\_Parcelle\_BDU} du lot \texttt{L06}.
+  \item \textbf{Catalogue Cloud Souverain qualifié DGSSI} : le choix de l'hébergeur (lot \texttt{L04}) dépend des prestataires officiellement qualifiés au Maroc selon la loi 05-20 et de la mutualisation contractuelle MATNUHPV.
+  \item \textbf{Cofinancement ministériel et décisions tarifaires} : le taux de couverture propre de 2,49 \% (3 \% BROME) impose un cofinancement réseau pour le CAPEX, tandis que la facturation des dossiers défavorables (+203,1 kMAD/an) requiert une délibération du Conseil d'Administration.
+\end{itemize}
+
 \section{Comparaison multicritères des trois scénarios et sensibilité}
 
 Trois trajectoires contrastées ont été formulées et évaluées sur une échelle de 1, très défavorable, à 5, excellent :
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-  \item \textbf{Scénario S1, Fil de l'eau} : correctifs de sécurité minimaux sur l'existant, maintien des serveurs locaux et des silos applicatifs, pour un CAPEX de 950 kMAD et un OPEX cumulé de 6 608 kMAD sur 4 ans.
+  \item \textbf{Scénario S1, Fil de l'eau} : correctifs de sécurité minimaux sur l'existant, maintien des serveurs locaux et des silos applicatifs, pour un CAPEX de 950 kMAD et un OPEX cumulé exact de 6 607,4 kMAD sur 4 ans.
   \item \textbf{Scénario S2, Modernisation hybride mutualisée} : adoption du socle mutualisé MATNUHPV comprenant Cloud souverain, passerelle API, GED, ERP support et annuaire IAM, complété par des extensions locales paramétrables pour la CAUA et la BDU en quatre vagues, pour un CAPEX de 3 790 kMAD et un OPEX de 4 480 kMAD sur 4 ans.
   \item \textbf{Scénario S3, Refonte complète autonome} : reconstruction spécifique et isolée à l'échelle de l'AUAH seule, sans mutualisation réseau, pour un CAPEX de 7 800 kMAD et un OPEX de 6 400 kMAD sur 4 ans.
 \end{itemize}

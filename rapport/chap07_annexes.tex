@@ -2,7 +2,7 @@
 
 \section{Annexe A : Guide d'importation du kit MEGA HOPEX}
 
-Ce référentiel constitue le livrable L5. Afin de rendre la démarche immédiatement exploitable dans \textbf{MEGA HOPEX} ainsi que dans des outils standards ouverts, l'ensemble des modèles est généré automatiquement à partir de la source canonique \texttt{data/auah\_gusi\_data.json} dans le répertoire \texttt{hopex/} :
+Ce référentiel constitue le livrable L5. L'ensemble des modèles standardisés est généré de manière reproductible par \texttt{scripts/generate\_hopex\_kit.py} à partir de la source canonique \texttt{data/auah\_gusi\_data.json} et vérifié par \texttt{scripts/validate\_project.py}. \textbf{Transparence de validation} : en l'absence d'installation locale du logiciel propriétaire MEGA HOPEX, aucun fichier natif \texttt{.mgr} ni capture d'écran HOPEX n'a été fabriqué ; le kit ci-dessous respecte les standards ouverts BPMN 2.0, ArchiMate 3.1 Open Exchange et CSV UTF-8 BOM, et la procédure exacte d'importation manuelle est documentée dans \texttt{docs/VALIDATION\_HOPEX.md}.
 
 \begin{table}[H]
 \centering
@@ -10,23 +10,24 @@ Ce référentiel constitue le livrable L5. Afin de rendre la démarche immédiat
 \scriptsize
 \begin{tabularx}{\textwidth}{L{3.5cm} L{3.6cm} X}
 \toprule
-\thead{Fichier livré} & \thead{Import MEGA HOPEX} & \thead{Visualisation hors HOPEX} \\
+\thead{Fichier livré} & \thead{Import MEGA HOPEX} & \thead{Contenu vérifié et visualisation ouverte} \\
 \midrule
-{\tiny\texttt{bpmn/P01\_Instruction\_}}\\ {\tiny\texttt{Autorisations\_AsIs.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML avec coordonnées graphiques DI & \texttt{demo.bpmn.io}, Camunda Modeler, Bizagi Modeler ou onglet \textbf{Modèles} de \texttt{web/index.html}. \\
-{\tiny\texttt{bpmn/P02\_Note\_}}\\ {\tiny\texttt{Renseignement\_ToBe.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML avec coordonnées graphiques DI & \texttt{demo.bpmn.io}, Camunda Modeler, Bizagi Modeler ou onglet \textbf{Modèles} de \texttt{web/index.html}. \\
-\texttt{archimate/}\\ \texttt{AUAH\_Urbanisation\_}\\ \texttt{SI\_ArchiMate31.xml} & \textit{HOPEX EA / ITA}, import ArchiMate 3.1 Open Exchange & \textbf{Archi} via le menu \textit{File $\to$ Import $\to$ Model From Open Exchange File}, ou onglet \textbf{Modèles} du portail web. \\
-\texttt{csv/01\_applications\_...}\\ \texttt{à 05\_indicateurs\_...csv} & \textit{HOPEX Excel / CSV Import Wizard}, encodage UTF-8 BOM, séparateur \texttt{;} & Microsoft Excel, LibreOffice Calc ou importation directe dans les tables HOPEX ITBM et ITA. \\
+{\tiny\texttt{bpmn/P01\_Instruction\_}}\\ {\tiny\texttt{Autorisations\_AsIs.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML + DI & Collaboration bi-pools (Pool externe ROKHAS $\leftrightarrow$ 2 MessageFlows $\leftrightarrow$ Pool AUAH). Visualisable via \texttt{web/index.html}, Camunda ou \texttt{demo.bpmn.io}. \\
+{\tiny\texttt{bpmn/P02\_Note\_}}\\ {\tiny\texttt{Renseignement\_ToBe.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML + DI & Collaboration bi-pools Note de Renseignement ($<$ 24h cible / 48h légal, Loi 43-20). Visualisable via \texttt{web/index.html}, Bizagi ou Camunda. \\
+\texttt{archimate/}\\ \texttt{AUAH\_Urbanisation\_}\\ \texttt{SI\_ArchiMate31.xml} & \textit{HOPEX EA / ITA}, ArchiMate 3.1 Open Exchange & \textbf{47 éléments}, \textbf{44 relations} et \textbf{2 vues graphiques} (As-Is et To-Be 4 couches). Ouvrable dans \textbf{Archi} ou l'onglet Modèles du portail web. \\
+\texttt{csv/01\_applications\_...}\\ \texttt{à 06\_matrice\_...csv} & \textit{HOPEX Import Wizard}, UTF-8 BOM, séparateur \texttt{;} & 6 tables : Applications TIME/6R, Flux (\texttt{F04}/\texttt{F06} alignés), Capacités, Lots complets, KPIs et Traçabilité bout-en-bout. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{methodbox}{Contenu détaillé des 5 fichiers CSV d'import en masse}
+\begin{methodbox}{Contenu détaillé des 6 fichiers CSV d'import en masse}
 \begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
-  \item \texttt{01\_applications\_portfolio\_TIME\_6R.csv} : 14 applications, dénomination HOPEX, coûts, notes Valeur/Qualité/Risque, quadrant TIME, stratégie 6R et zone POS ;
-  \item \texttt{02\_flux\_interfaces\_AsIs\_ToBe.csv} : 12 flux inter-applicatifs (\texttt{F01}--\texttt{F12}), modes actuels, anomalies et mode cible API/Bus ;
+  \item \texttt{01\_applications\_portfolio\_TIME\_6R.csv} : 14 applications, dénomination HOPEX, statut de preuve, coûts, notes Valeur/Qualité/Risque, TIME, 6R, lot et zone POS ;
+  \item \texttt{02\_flux\_interfaces\_AsIs\_ToBe.csv} : 12 flux (\texttt{F01}--\texttt{F12}), modes alignés (\texttt{F04=FICHIER}, \texttt{F06=SEMI-AUTO}), anomalies et mode cible API/OGC ;
   \item \texttt{03\_capacites\_metier\_maturite.csv} : 10 capacités métier, propriétaires, importance, maturité As-Is, écart et priorité ;
-  \item \texttt{04\_lots\_projets\_roadmap\_SDSI.csv} : 12 lots SDSI (\texttt{L01}--\texttt{L12}), vagues V1--V4, CAPEX en kMAD, dépendances et responsables ;
-  \item \texttt{05\_indicateurs\_gouvernance\_KPI.csv} : 10 indicateurs de gouvernance (\texttt{KPI-01}--\texttt{KPI-10}), valeurs As-Is, cibles 2030 et fréquences.
+  \item \texttt{04\_lots\_projets\_roadmap\_SDSI.csv} : 12 lots SDSI (\texttt{L01}--\texttt{L12}) avec objectifs, composants, bénéfices, critères d'acceptation, risques et KPIs ;
+  \item \texttt{05\_indicateurs\_gouvernance\_KPI.csv} : 10 indicateurs (\texttt{KPI-01}--\texttt{KPI-10}), valeurs As-Is, cibles 2030, fréquences et objectifs liés ;
+  \item \texttt{06\_matrice\_tracabilite\_bout\_en\_bout.csv} : 12 chaînes complètes reliant sources primaires, constats, objectifs, lots, budgets et critères d'acceptation.
 \end{enumerate}
 \end{methodbox}
 
@@ -45,12 +46,40 @@ Ce référentiel constitue le livrable L5. Afin de rendre la démarche immédiat
 \textbf{H-03} & Cofinancement MATNUHPV et mutualisation pour l'enveloppe CAPEX de 3 790 kMAD. & Autonomie financière de l'AUAH limitée à 3\%. & MATNUHPV et DAAF \\
 \textbf{H-04} & Conventions API interministérielles obtenues avec la DGCT et l'ANCFCC. & Prérequis à la fin des ressaisies ROKHAS et au référentiel parcellaire. & MATNUHPV et DGCT \\
 \textbf{H-05} & Coût annuel estimé des 14 applications locales à 1 460 kMAD, avec dérive de 5\% par an en inaction. & Ventilation réaliste basée sur le budget de fonctionnement de 20,66 MDH. & Contrôle de gestion \\
-\textbf{H-06--08} & Détail des progiciels locaux Archives, Comptabilité et Paie à confirmer par inventaire des licences. & Informations absentes des documents sources publics. & DAAF et Service IT \\
+\textbf{H-06--08} & Détail des progiciels locaux Archives, Comptabilité et Paie à confirmer par inventaire des licences. & Informations absentes des documents sources publics (\texttt{SM-01}). & DAAF et Service IT \\
+\textbf{H-09} & Qualification de travail des flux \texttt{F04} (\texttt{FICHIER}) et \texttt{F06} (\texttt{SEMI-AUTO}). & Non précisé littéralement dans les PDF primaires ; aligné sur tous les livrables. & Audit flux IT \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Annexe C : Sources documentaires et références réglementaires}
+\section{Annexe C : Synthèse de la matrice de traçabilité bout-en-bout}
+La matrice complète est maintenue dans \texttt{data/traceability.json} et dans le registre Markdown \texttt{docs/\allowbreak MATRICE\_\allowbreak TRACABILITE.md}. Elle couvre 100 \% du budget (3 790 kMAD), les 5 objectifs SMART, les 10 principes TOGAF et les 10 KPIs.
+
+\begin{table}[H]
+\centering
+\caption{Chaînes de traçabilité bout-en-bout (Source $\to$ Constat $\to$ Objectif $\to$ Lot $\to$ KPI)}
+\scriptsize
+\begin{tabularx}{\textwidth}{l L{2.2cm} X c c c}
+\toprule
+\thead{ID} & \thead{Source (Preuve)} & \thead{Problème As-Is et réponse cible} & \thead{Obj.} & \thead{Lot (kMAD)} & \thead{KPIs} \\
+\midrule
+\textbf{TRC-01} & BROME p. 29--30 & Double saisie ROKHAS (F01/F02) $\to$ API Gateway + Connecteur & OBJ-1 & L05 (450) & KPI-01 \\
+\textbf{TRC-02} & BROME p. 25 & APP-06 fragmenté, -203 kMAD, Shadow IT $\to$ SI Métier mutualisé & OBJ-1 & L09 (380) & KPI-01, 09, 10 \\
+\textbf{TRC-03} & BROME p. 34, 45 & Absence registre CNDP / PSSI $\to$ Conformité 09-08 et 05-20 & OBJ-4 & L01 (220) & KPI-04 \\
+\textbf{TRC-04} & BROME p. 34 & Messagerie sans MFA / WhatsApp $\to$ Mail souverain + IAM/SSO & OBJ-4 & L02 (260) & KPI-04, 05 \\
+\textbf{TRC-05} & BROME p. 34 & Serveurs locaux zone sismique, 0 PRA $\to$ Cloud DGSSI + PRA & OBJ-4 & L04 (480) & KPI-05 \\
+\textbf{TRC-06} & Carto p. 65--70 & 5 MCD isolés, pas de sync ANCFCC $\to$ BDU Vecteur unique & OBJ-2 & L06 (420) & KPI-03 \\
+\textbf{TRC-07} & BROME p. 33 & Archives locales non probantes (H-06) $\to$ GED 10 ans + 43-20 & OBJ-3 & L07 (320) & KPI-04, 09 \\
+\textbf{TRC-08} & BROME p. 31--32 & 8/11 e-services, NR est. 72h $\to$ Refonte portail + E-Note $<$ 24h & OBJ-3 & L08 (340) & KPI-02, 09 \\
+\textbf{TRC-09} & BROME p. 33, 54 & Culture 29/100, 14 \% mobilité $\to$ DWG + 15 PC + Formation & OBJ-5 & L03 (240) & KPI-03, 08 \\
+\textbf{TRC-10} & BROME p. 22, 25 & 33,9 \% Run en silos support $\to$ ERP Budget/Marchés/SIRH & OBJ-5 & L10 (260) & KPI-01, 07, 10 \\
+\textbf{TRC-11} & BROME p. 30, 180 & Consolidations Excel, zéro BI $\to$ DWH + Veille imagerie 10 m & OBJ-5 & L11 (240) & KPI-06, 08, 10 \\
+\textbf{TRC-12} & BROME p. 30 & PA Raster sur TAAMIR $\to$ Flux vecteur OGC + ISO 27001 & OBJ-2 & L12 (180) & KPI-03, 05, 08 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Annexe D : Sources documentaires et références réglementaires}
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
   \item \textbf{Pr. Redouan ABAKOUY}, \textit{Cours de Gouvernance et Urbanisation des Systèmes d'Information} (321 diapositives) et \textit{Cours de Cartographie des SI} (239 diapositives), ENSAH, Université Abdelmalek Essaâdi, 2025--2027.
