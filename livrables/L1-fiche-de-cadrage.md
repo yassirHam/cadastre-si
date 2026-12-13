@@ -1,7 +1,7 @@
 # Livrable L1 — Fiche de Cadrage de la Démarche d'Urbanisation (Volet A)
 
 **Projet** : Urbanisation du Système d'Information et Schéma Directeur des Agences Urbaines (Cas d'étude : Agence Urbaine d'Al Hoceima — AUAH)  
-**Module** : Gouvernance et Urbanisation des Systèmes d'Information (TDIA3 – S5, ENSAH)  
+**Module** : Gouvernance et Urbanisation des Systèmes d'Information (ENSA Al Hoceima — Filière TDIA3)  
 **Rôle** : Équipe d'architectes et de conseil en urbanisation mandatée par la Direction  
 **Outil de modélisation** : MEGA HOPEX  
 
@@ -16,7 +16,7 @@ Le diagnostic national réalisé par **BROME / MATNUHPV (v6.1, avril 2024)** met
 - Rupture d'interopérabilité avec les plateformes nationales : **ROKHAS (`rokhas.ma`)** n'offre aucune API vers les SI internes (obligeant à des ressaisies manuelles, avec un accès aux archives limité à 6 mois et aucun historique parcellaire), et **TAAMIR (`taamir.gov.ma`)** diffuse les PA uniquement en format Raster sans couche cadastrale.
 - Fragilité technique et sécuritaire généralisée : **100%** des AU hébergent des serveurs en local sans salle machine conforme aux standards, seules **27%** disposent d'une sécurité complète (réseau/serveur/client) et **35%** n'ont pas de messagerie professionnelle.
 
-À l'échelle de l'**Agence Urbaine d'Al Hoceima (AUAH)** — créée par le **Décret n° 2-03-221** (4 mai 2004), 50 collaborateurs, budget moyen de **40,44 MDH** (2019–2021) pour un chiffre d'affaires propre de **1,01 MDH** (taux de couverture de **3%**, dernier rang national) et située en **zone à risque sismique élevé** (CAUA) — le diagnostic BROME révèle un contraste marquant :
+À l'échelle de l'**Agence Urbaine d'Al Hoceima (AUAH)** — créée par le **Décret n° 2-03-221** (4 mai 2004), 50 collaborateurs, budget moyen de **40,44 MDH** (`40 435,0 kDH` sur 2019–2021, dont `20 664,73 kDH` de fonctionnement) pour un chiffre d'affaires propre de **1,01 MDH** (`1 008,05 kDH`, soit un taux de couverture exact de **2,49 %**, arrondi à **3 %** par BROME — dernier rang national) et située en **zone à risque sismique élevé** (CAUA) — le diagnostic BROME révèle un contraste marquant :
 - Une volonté directionnelle élevée (**Leadership & Stratégie : 74/100**) et une couverture SI métier déclarative de **90%** (manque le module E-Instruction),
 - Mais une **maturité digitale globale de 49/100** (parmi les 7 derniers scores nationaux), tirée vers le bas par l'**Organisation et Culture digitale (29/100 — dernier rang sur 29 AU)**, l'**Innovation (30/100)**, la **Technologie (43/100)** et l'**Expérience client (44/100)**, avec un parc peu mobile (7 PC portables pour 50 agents).
 
@@ -36,11 +36,11 @@ Ce projet prolonge la cartographie SI réalisée l'année précédente pour pass
 ### 2.2 Objectifs d'urbanisation (précis, mesurables et datés)
 | Code | Objectif d'urbanisation | Cible mesurable | Horizon |
 |---|---|---|---|
-| **OBJ-1** | Interopérabilité & fin des ressaisies | 100% des flux critiques (ROKHAS, SIG, GED, Facturation) échangés via API/Bus d'intégration (0 ressaisie manuelle sur l'instruction) | Fin Année 2 (Vague 2) |
-| **OBJ-2** | Référentiel foncier & SIG intégré | 100% des PA en format vecteur reliés au référentiel parcellaire unique (BDU) avec historique des autorisations par parcelle | Fin Année 2 (Vague 2) |
-| **OBJ-3** | Dématérialisation bout-en-bout | 100% des e-services prioritaires (NR en <48h, Pré-instruction, Vente docs, Réclamations, Suivi commissions) dématérialisés et accessibles en ligne | Fin Année 3 (Vague 3) |
-| **OBJ-4** | Sécurité, continuité et conformité | 100% des traitements déclarés CNDP (Loi 09-08), hébergement en Cloud souverain conforme DGSSI (Loi 05-20), RTO ≤ 4h / RPO ≤ 1h sur les services critiques | Fin Année 2 (Vague 2) |
-| **OBJ-5** | Gouvernance et acculturation | Mise en place des instances de gouvernance SI, 100% des nouveaux projets soumis au « permis de construire » d'architecture, score culture digitale AUAH porté de 29 à ≥ 65/100 | Fin Année 3 (Vague 3) |
+| **OBJ-1** | Interopérabilité & fin des ressaisies | 100 % des flux critiques (ROKHAS, SIG, GED, Facturation) échangés via passerelle API/Bus d'intégration (0 ressaisie manuelle sur l'instruction) | Fin 2028 (Vague 2) |
+| **OBJ-2** | Référentiel foncier & SIG intégré | 100 % des PA en format vecteur OGC (Lambert Maroc) reliés au référentiel parcellaire unique (BDU) et à la CAUA sismique avec historique des autorisations | Fin 2028 (Vague 2) |
+| **OBJ-3** | Dématérialisation bout-en-bout | 100 % des 11 e-services en ligne ; délai moyen de délivrance Note de Renseignement **< 24h** (plafond légal : 48h) avec signature électronique Loi 43-20 | Fin 2029 (Vague 3) |
+| **OBJ-4** | Sécurité, continuité et conformité | 100 % des traitements déclarés CNDP (Loi 09-08), hébergement en Cloud souverain conforme DGSSI (Loi 05-20), RTO ≤ 4h / RPO ≤ 1h sur les services critiques | Fin 2028 (Vague 2) |
+| **OBJ-5** | Gouvernance et acculturation | 4 instances de gouvernance actives, 100 % des nouveaux projets soumis au « permis de construire » d'architecture, score Culture Digitale AUAH porté de 29 à **≥ 65/100** (jalons : 45 en V1, 55 en V3), ratio BUILD/RUN 35 % / 65 % | Fin 2030 (Vague 4) |
 
 ---
 
@@ -93,7 +93,7 @@ La démarche comparera de manière argumentée trois modèles cibles (Volet E) :
 | **Tutelle & Direction** | Directeur de l'AUAH & Chargé de Mission | Sponsor local, arbitrages métiers, image institutionnelle, pilotage par indicateurs | Fort | Forte | **Gérer étroitement** (Sponsor local) |
 | **IT** | Service de l'Informatique (AUAH) | Exploitation BDU/SIG, maintenance parc, portage technique de la cible | Fort | Moyenne | **Gérer étroitement** (Équipe cœur) |
 | **Métiers cœur** | Département Gestion Urbaine & Réglementation (Instruction, Contrôle, Juridique) | Réduction des délais, fin de double saisie ROKHAS, sécurité juridique des avis | Fort | Forte | **Gérer étroitement** (Data/Process Owners) |
-| **Métiers cœur** | Département Études & Topographie (Études, Urbanisme, Foncier, Topo) | Fiabilité SIG/BDU, couches vecteurs, historique parcellaire, délivrance NR <48h | Fort | Forte | **Gérer étroitement** (Data/Process Owners) |
+| **Métiers cœur** | Département Études & Topographie (Études, Urbanisme, Foncier, Topo) | Fiabilité SIG/BDU, couches vecteurs, historique parcellaire, délivrance NR < 24h (légal 48h) | Fort | Forte | **Gérer étroitement** (Data/Process Owners) |
 | **Support** | Division Affaires Administratives & Financières (Personnel/Doc, Budget/Marchés) | Exécution budgétaire, marchés IT, formation digitale, archivage/GEC | Moyen | Moyenne | **Maintenir informé / Associer** |
 | **Partenaires clés** | Communes, Wilaya/Province, CRI, DGCT (`ROKHAS`) | Fluidité des commissions, interopérabilité ROKHAS, délais d'autorisation | Moyen | Forte | **Maintenir satisfait** (Conventions API) |
 | **Partenaires données** | ANCFCC (Conservation Foncière / Cadastre), ABH, ONEE | Échange de couches cadastrales, statuts fonciers, servitudes | Faible à Moyen | Forte | **Maintenir satisfait** (Protocoles d'échange) |
@@ -134,11 +134,13 @@ Influence
 | Activité projet | Sponsor (Directeur) | COPIL | Équipe Urbanisation | Service IT | Métiers (DET/DGUR/DAAF) |
 |---|---|---|---|---|---|
 | Valider la fiche de cadrage (L1) | **A** | C | **R** | C | C |
-| Réaliser l'état des lieux As-Is & modèles HOPEX (L2/L5) | I | I | **R** | **R** | C |
+| Réaliser l'état des lieux As-Is & modèles HOPEX (L2/L5) | I | **A** | **R** | **R** | C |
 | Valider le diagnostic et la matrice TIME (L2) | I | **A** | **R** | C | C |
 | Concevoir la cible To-Be et comparer les scénarios (L3) | I | **A** | **R** | C | C |
 | Approuver le Schéma Directeur SI et le budget (L4) | **A** | C | **R** | C | I |
 | Valider le dispositif de gouvernance et la RACI cible (L4) | **A** | C | **R** | C | C |
+
+*Justification du rôle `A` sur la ligne 2* : le **COPIL** (réunissant DET, DGUR, DAAF et Service IT) détient l'autorité collégiale d'approbation de la photographie factuelle As-Is (L2/L5) co-réalisée (`R`) par l'Équipe d'Urbanisation et le Service Informatique avant l'engagement du diagnostic. Chaque ligne respecte strictement la règle d'unicité (`1 seul A par ligne`).
 
 ### 6.3 Calendrier prévisionnel (Démarche en 5 phases — 12 semaines)
 | Phase | Volets / Livrables | Semaines | Jalon clé |

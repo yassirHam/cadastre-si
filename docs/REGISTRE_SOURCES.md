@@ -1,0 +1,50 @@
+# Registre Structuré des Sources Primaires et Preuves — Projet GUSI AUAH
+
+Ce registre associe chaque affirmation structurante du projet à sa source primaire vérifiée, sa pagination exacte lorsqu'elle est disponible, son **statut épistémologique** et ses limites de fiabilité. Aucune référence de page n'a été extrapolée ; chaque page BROME et Cartographie a été vérifiée directement dans les fichiers PDF sources.
+
+## Légende des statuts épistémologiques
+
+- **Fait vérifié** : donnée établie par texte réglementaire officiel, document institutionnel publié ou constat matériel directement vérifiable.
+- **Donnée déclarative** : donnée issue d'un diagnostic officiel reposant sur les déclarations et formulaires renseignés par les Agences Urbaines (ex. BROME 2024).
+- **Hypothèse à valider** : paramètre ou qualification technique non corroboré par une source primaire indépendante, nécessitant un audit terrain (ex. `H-01` à `H-09`).
+- **Estimation financière** : chiffrage analytique construit par analogie sectorielle ou paramétrage transparent et reproductible (ex. Run 1 460 kMAD, CAPEX 3 790 kMAD).
+- **Proposition d'architecture cible** : choix de conception To-Be (ex. WSO2/Kong, Keycloak, Cloud souverain DGSSI, ERP mutualisé) ne décrivant pas l'existant.
+
+---
+
+## 1. Sources primaires institutionnelles et académiques disponibles localement
+
+| ID | Titre du document | Auteur / Institution | Date | Pagination / Volume | Usage & Limites |
+|---|---|---|---|---|---|
+| **SRC-01** | *Projet GUSI — Urbanisation du SI et Schéma Directeur des Agences Urbaines* | Pr. Redouan ABAKOUY (ENSAH) | 2026 | 5 pages | Autorité méthodologique suprême (Volets A–F, L1–L6, 40–50 p. hors annexes, soutenance 20 min + 10 min Q&R). |
+| **SRC-02** | *Cours de Gouvernance et Urbanisation des Systèmes d'Information* | Pr. Redouan ABAKOUY (ENSAH) | 2026 | 321 diapositives | Cadres TOGAF, POS 6 zones, Henderson & Venkatraman, TIME, 6R, ISO 38500, RACI (1 seul A), permis de construire. |
+| **SRC-03** | *Cours de Cartographie des Systèmes d'Information* (+ TD2, TD3, TD4) | Pr. Redouan ABAKOUY (ENSAH) | 2025–2026 | 239 diapositives + 3 TDs | 5 vues, formules écart capacités, priorité maturité, seuils TIME (`Val ≥ 4`, `Qual ≥ 3`), MEGA HOPEX. |
+| **SRC-04** | *Étude relative à la mise en place des Agences Urbaines Numériques 2.0 — Rapport diagnostique général et spécifique (V6.1)* | Cabinet BROME pour MATNUHPV | 19 avril 2024 | 183 pages | Source empirique principale sur les 29 AU (hors Casablanca). **Limite** : données 2019–2022 majoritairement déclaratives (entrevue AUAH par visioconférence le 28/10/2022, p. 7). |
+| **SRC-05** | *Organigramme de l'Agence Urbaine d'Al Hoceima* | Agence Urbaine d'Al Hoceima (Décret n° 2-03-221) | 4 mai 2004 (effet 25/04/2005) | 11 pages (PDF scanné) | Structure officielle (2e génération, DET, DGUR, DAAF, Service IT rattaché Direction, sans Division DSI). |
+| **SRC-06** | *Rapport de Cartographie du Système d'Information de l'AUAH* | Promotion précédente ENSAH (TDIA) | 2025 | 87 pages | 19 processus, carte fonctionnelle (p. 62–65), 5 MCD (p. 70–76). **Limite majeure** : présente des briques cibles (Keycloak, Odoo, Veeam, ENVI, DroneDeploy, p. 78–82) comme si elles étaient en production ; isolées en hypothèse `H-02`. |
+| **SRC-07** | *Cadre législatif et réglementaire marocain* | Bulletin Officiel du Royaume du Maroc | 1993–2020 | Textes en vigueur | Dahir 1-93-51 (AU), Lois 12-90 & 25-90, Loi 66-12 (contrôle), Loi 55-19 (simplification), Loi 09-08 (CNDP), Loi 05-20 (cybersécurité DGSSI), Loi 43-20 (confiance numérique). |
+
+---
+
+## 2. Traçabilité des affirmations clés aux sources et pages vérifiées
+
+| Claim ID | Affirmation soutenue | Source ID | Page / Section vérifiée | Classification | Limites de fiabilité | Statut validation | Sections rapport |
+|---|---|---|---|---|---|---|---|
+| **CLM-01** | Périmètre national BROME : 29 AU sous tutelle MATNUHPV (hors AU Casablanca), entretien AUAH tenu le 28/10/2022. | SRC-04 | p. 7 (Section 2) | Fait vérifié | Photographie 2022–2024 à réactualiser au lancement. | Vérifié | Ch. 1, Ch. 2 |
+| **CLM-02** | Chiffre d'affaires propre AUAH : `1 347,32` (2019), `819,94` (2020), `856,90` (2021), moyenne **`1 008,05 kDH`**. | SRC-04 | p. 18 (Section 3.2.1) | Donnée déclarative | Période marquée par le COVID-19 (2020–2021). | Vérifié | Ch. 1, Ch. 5 |
+| **CLM-03** | Budget moyen AUAH (2019–2021) : fonctionnement **`20 664,73 kDH`**, total **`40 435,0 kDH`** (investissement `19 770,27 kDH`). Taux de couverture exact : **`2,49 %`** (arrondi à **`3 %`** par BROME). | SRC-04 | p. 22 (Tableau 4), p. 23 (Fig. 8), p. 25 | Donnée déclarative | Moyenne historique 2019–2021 ; arrondi BROME à l'entier. | Vérifié | Ch. 1, Ch. 4, Ch. 5 |
+| **CLM-04** | Manque à gagner annuel sur les avis défavorables non facturés à l'AUAH : **`203 121,19 DH`** (`203,12 kMAD/an`, arrondi `203 kMAD/an`). | SRC-04 | p. 25 (Tableau recouvrement) | Donnée déclarative | Soumis à décision tarifaire / Conseil d'Administration. | Vérifié (hypothèse d'activation) | Ch. 2, Ch. 5 |
+| **CLM-05** | `70 %` des AU développent leurs propres modules SI métier sans SDSI commun ; seules `9/29` (`31 %`) disposent d'un contrat de maintenance pérenne. | SRC-04 | p. 29, p. 30 | Donnée déclarative | Déclaratif sur les 29 AU. | Vérifié | Ch. 1, Ch. 3 |
+| **CLM-06** | `rokhas.ma` est utilisé par 100 % des AU mais sans interfaçage API vers les SI internes (facturation/suivi) et avec accès archives limité à **6 mois**. | SRC-04 | p. 29, p. 30 (Section 3.3) | Fait vérifié | Peut évoluer selon les versions ultérieures de ROKHAS (DGCT). | Vérifié | Ch. 1, Ch. 2, Ch. 3 |
+| **CLM-07** | Parc matériel et effectif AUAH : **50 collaborateurs**, **46 PC fixes**, **7 portables** (mobilité 14 %), **21 imprimantes**, **6 scanners**, **2 traceurs**. | SRC-04 | p. 33 (Section 3.3.4) | Donnée déclarative | Effectif et parc 2022–2024 à vérifier en audit terrain (`H-01`). | Vérifié | Ch. 1, Ch. 2, Ch. 6 |
+| **CLM-08** | Seules **30 %** des AU ont une politique d'archivage documentée ; **27 %** ont une couverture sécurité complète ; hébergement local hors salle machine normée. | SRC-04 | p. 33, p. 34 | Donnée déclarative | Niveau agrégé réseau ; détail salle serveur AUAH à auditer. | Vérifié | Ch. 1, Ch. 2, Ch. 3 |
+| **CLM-09** | Score global maturité digitale AUAH : **`49/100`** (moyenne arithmétique des 7 axes : `49,29`) : Leadership `74`, Exp. Client `44`, Culture Digitale `29` (29e/29), Data & Analytique `72`, Technologie `43`, Innovation `30`, Comm. Digitale `53`. | SRC-04 | p. 40–54 (Figures 20–21, p. 53–54) | Donnée déclarative | Auto-évaluation guidée BROME (échelle 0–100 distincte de l'échelle 1–5). | Vérifié | Ch. 1, Ch. 3, Ch. 6 |
+| **CLM-10** | 14 processus métiers normalisés réseau (80 % des AU certifiées ISO 9000) ; délai légal Note de Renseignement **48 heures** ; veille urbaine par imagerie satellitaire **10 m**. | SRC-04 | p. 110, p. 135, p. 180, p. 182 | Fait vérifié | Imagerie 10 m issue du scénario cible veille urbaine BROME. | Vérifié | Ch. 1, Ch. 2, Ch. 4 |
+| **CLM-11** | Structure organisationnelle AUAH : Directeur, Chargé de Mission, Service Informatique rattaché Direction (pas de Division DSI), DET, DGUR, DAAF. | SRC-05 | Pages 1–11 (Décret 2-03-221) | Fait vérifié | Organigramme réglementaire de 2004 (2e génération). | Vérifié | Ch. 1, Ch. 2, Ch. 6 |
+| **CLM-12** | Cartographie N-1 : 19 processus décrits, 4 domaines fonctionnels initiaux (p. 63), 5 MCD (Instruction, Études Urbaines, Études Foncières, Infractions 66-12, GED/Courrier, p. 70–76). | SRC-06 | p. 3–5, p. 33–57, p. 62–76 | Donnée déclarative | Travail académique N-1 ; les attributs SQL détaillés ne sont pas inventés. | Vérifié | Ch. 2 |
+| **CLM-13** | Présence non confirmée en production de Keycloak, Odoo, WSO2/ESB, Zabbix, Pentaho, DroneDeploy, ENVI, Veeam cités dans le rapport N-1. | SRC-06 vs SRC-04 | SRC-06 p. 78–82 vs SRC-04 p. 34, 54 | Hypothèse à valider (`H-02`) | Contradiction documentée avec score Tech BROME 43/100 et absence de salle normée. | En attente audit IT | Ch. 2, Ch. 4, Ch. 7 |
+| **CLM-14** | Inventaire consolidé de 14 groupes applicatifs (`APP-01` à `APP-14`) pour un coût Run estimé de **`1 460 kMAD/an`** et une dérive d'inaction de **`+5 %/an`**. | Analytique (sur SRC-04 p. 22) | `data/auah_gusi_data.json` & `Modele_Financier_SDSI_AUAH.xlsx` | Estimation financière (`H-05`) | Aucune facture ni grand livre DAAF disponible (voir `SOURCES_MANQUANTES.md`). | Hypothèse paramétrée | Ch. 2, Ch. 3, Ch. 5 |
+| **CLM-15** | Qualification technique des flux `F04` (`FICHIER`) et `F06` (`SEMI-AUTO`) parmi les 12 flux inter-applicatifs (`F01`–`F12`). | Analytique (sur SRC-04 & SRC-06) | `data/auah_gusi_data.json` | Hypothèse à valider (`H-09`) | Non spécifié littéralement dans les PDF sources ; aligné entre rapport et JSON. | En attente audit IT | Ch. 2, Ch. 7 |
+| **CLM-16** | Enveloppe CAPEX SDSI S2 **`3 790 kMAD`** (4 169 kMAD avec réserve 10 %), OPEX cible **`4 480 kMAD`** sur 4 ans, économie OPEX **`+2 128 kMAD`** (exact `+2 127,42`), VAN/ROI/Payback. | Analytique | `livrables/Modele_Financier_SDSI_AUAH.xlsx` | Estimation financière (`H-03`, `H-05`) | Sensible au taux d'actualisation (6 %), au cofinancement MATNUHPV et à l'activation recettes. | Reproductible par formules Excel | Ch. 4, Ch. 5 |
+| **CLM-17** | Briques cibles : API Gateway (WSO2/Kong), IAM/SSO (Keycloak + MFA), Cloud Souverain DGSSI, GED NF Z42-013, Parapheur Loi 43-20, DWH/BI, ERP mutualisé. | Conception équipe | Ch. 4 & `hopex/archimate/` | Proposition d'architecture cible | Technologies cibles soumises à appel d'offres et qualification DGSSI (non en production As-Is). | Proposition validée méthodologiquement | Ch. 4, Ch. 5, Ch. 7 |
+| **CLM-18** | Conformité réglementaire requise : Loi 09-08 (CNDP), Loi 05-20 (DGSSI), Loi 43-20 (confiance numérique), Loi 55-19 (simplification), Loi 66-12 (contrôle). | SRC-07 & SRC-04 | SRC-04 p. 45, 168 ; textes BO | Fait vérifié | Niveau réel de déclaration CNDP de l'AUAH non public (estimé à 15 % à auditer). | Vérifié (cadre légal) | Ch. 1, Ch. 3, Ch. 4, Ch. 5, Ch. 6 |
