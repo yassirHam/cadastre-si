@@ -30,8 +30,9 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="action-link" href="../rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf" target="_blank">Rapport PDF (51 p.)</a>
-        <a class="action-link secondary" href="../hopex/archimate/AUAH_Urbanisation_SI_ArchiMate31.xml" download>Export ArchiMate XML</a>
+        <a class="action-link" href="../rapport/Rapport_GUSI_Urbanisation_SI_AUAH.pdf" target="_blank">Rapport PDF consolidé</a>
+        <a class="action-link secondary" href="../livrables/Modele_Financier_SDSI_AUAH.xlsx" download>Modèle Excel (.xlsx)</a>
+        <a class="action-link secondary" href="../hopex/archimate/AUAH_Urbanisation_SI_ArchiMate31.xml" download>ArchiMate XML</a>
       </div>
     </div>
     <div class="dual-rule" aria-hidden="true">
@@ -44,6 +45,7 @@
       <button class="tab-btn" role="tab" data-tab="pos">POS cible et flux</button>
       <button class="tab-btn" role="tab" data-tab="scenarios">Scénarios et TCO</button>
       <button class="tab-btn" role="tab" data-tab="roadmap">Feuille de route et RACI</button>
+      <button class="tab-btn" role="tab" data-tab="trace">Traçabilité et hypothèses</button>
       <button class="tab-btn" role="tab" data-tab="models">Modèles BPMN et ArchiMate</button>
     </nav>
   </header>
@@ -133,7 +135,7 @@
             <p class="sheet-note">Réduction de la complexité théorique de 91 liaisons point-à-point à 14 prises normalisées (-84,6%).</p>
           </div>
           <div class="segmented" id="topo-toggle">
-            <button class="seg-btn active" data-mode="asis">Existant As-Is (83% manuel/fichier)</button>
+            <button class="seg-btn active" data-mode="asis">Existant As-Is (83,3 % manuel/fichier)</button>
             <button class="seg-btn" data-mode="tobe">Cible To-Be (Bus API / ESB)</button>
           </div>
         </div>
@@ -180,8 +182,8 @@
 
         <article class="sheet">
           <div class="sheet-head">
-            <h2>Trajectoire financière 2027–2030 : Scénario S2 vs Inaction</h2>
-            <p class="sheet-note">Économie OPEX cumulée de 2 128 kMAD sur 4 ans. Retour sur investissement en 4,3 ans (payback) avec +203 kMAD/an de potentiel recettes propres.</p>
+            <h2>Trajectoire financière 2027–2032 : Scénario S2 vs Inaction (Estimation financière)</h2>
+            <p class="sheet-note">Modèle reproductible sous <code class="mono">livrables/Modele_Financier_SDSI_AUAH.xlsx</code> (351 formules). Économie OPEX 4 ans : 2 127,4 kMAD. Payback consolidé : 4,40 ans (ROI 5 ans +21,9 %, VAN 6 % +422,0 kMAD) | Vue budgétaire stricte hors ETP : 5,19 ans (VAN 6 ans +385,7 kMAD).</p>
           </div>
           <div id="tco-chart" class="svg-stage"></div>
           <div class="table-wrap" style="margin-top:16px">
@@ -189,6 +191,16 @@
           </div>
         </article>
       </div>
+
+      <article class="sheet" style="margin-top:18px">
+        <div class="sheet-head">
+          <h2>Sensibilité financière en 3 cas et séparation cash budgétaire vs productivité ETP</h2>
+          <p class="sheet-note">Taux d'actualisation secteur public r = 6 %. Aucune double comptabilisation entre flux budgétaires directs et gains de productivité valorisés (2,5 ETP).</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="fin-cases-table"></table>
+        </div>
+      </article>
     </section>
 
     <!-- TAB 5: FEUILLE DE ROUTE & GOUVERNANCE -->
@@ -233,7 +245,40 @@
       </div>
     </section>
 
-    <!-- TAB 6: MODELES BPMN / ARCHIMATE / MEGA HOPEX -->
+    <!-- TAB 6: TRACABILITE & HYPOTHESES -->
+    <section id="tab-trace" class="tab-panel">
+      <article class="sheet">
+        <div class="sheet-head row-between">
+          <div>
+            <h2>Matrice de traçabilité bout-en-bout (Source → Constat → Objectif → Lot → KPI)</h2>
+            <p class="sheet-note">12 chaînes couvrant 100 % des lots SDSI (3 790 kMAD), les 5 objectifs SMART, les 10 principes TOGAF et les 10 KPIs.</p>
+          </div>
+          <div class="filter-group" id="trace-filters">
+            <button class="filter-btn active" data-obj="ALL">Tous (12)</button>
+            <button class="filter-btn" data-obj="OBJ-1">OBJ-1</button>
+            <button class="filter-btn" data-obj="OBJ-2">OBJ-2</button>
+            <button class="filter-btn" data-obj="OBJ-3">OBJ-3</button>
+            <button class="filter-btn" data-obj="OBJ-4">OBJ-4</button>
+            <button class="filter-btn" data-obj="OBJ-5">OBJ-5</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="trace-table"></table>
+        </div>
+      </article>
+
+      <article class="sheet" style="margin-top:18px">
+        <div class="sheet-head">
+          <h2>Registre des hypothèses à valider et classification des preuves (H-01 à H-09)</h2>
+          <p class="sheet-note">Distinction explicite entre faits vérifiés, données déclaratives (BROME 2024), hypothèses techniques à auditer sur site et estimations financières.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="hypotheses-table"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 7: MODELES BPMN / ARCHIMATE / MEGA HOPEX -->
     <section id="tab-models" class="tab-panel">
       <article class="sheet">
         <div class="sheet-head row-between">
@@ -265,7 +310,7 @@
           <div class="sheet-head row-between">
             <div>
               <h2>Explorateur du modèle ArchiMate 3.1 Open Exchange</h2>
-              <p class="sheet-note">44 éléments et 20 relations extraits directement de <code class="mono">AUAH_Urbanisation_SI_ArchiMate31.xml</code>.</p>
+              <p class="sheet-note" id="archi-summary">47 éléments, 44 relations et 2 vues (As-Is &amp; To-Be) extraits directement de <code class="mono">AUAH_Urbanisation_SI_ArchiMate31.xml</code>.</p>
             </div>
             <div class="filter-group" id="archi-filters">
               <button class="filter-btn active" data-layer="ALL">Tout</button>
@@ -283,37 +328,37 @@
 
         <article class="sheet">
           <div class="sheet-head">
-            <h2>Kit d'import MEGA HOPEX et guide d'ouverture</h2>
-            <p class="sheet-note">Tous les artefacts prêts à l'importation dans MEGA HOPEX, Archi, Camunda Modeler ou Excel.</p>
+            <h2>Kit d'import MEGA HOPEX et statut de validation</h2>
+            <p class="sheet-note">Standards XML/CSV vérifiés automatiquement (<code class="mono">scripts/validate_project.py</code>). L'import natif dans le logiciel MEGA HOPEX demeure une action manuelle documentée (<code class="mono">docs/VALIDATION_HOPEX.md</code>).</p>
           </div>
           <ul class="artifact-list">
             <li>
               <div>
                 <strong class="mono">hopex/bpmn/P01_Instruction_Autorisations_AsIs.bpmn</strong>
-                <p>Processus d'instruction As-Is (3 couloirs, rupture manuelle ROKHAS). Ouvrir dans <code class="mono">demo.bpmn.io</code>, Camunda Modeler ou HOPEX BPA.</p>
+                <p>Collaboration multi-pools BPMN 2.0 (Pool externe ROKHAS ↔ Message Flows ↔ Pool AUAH). Ouvrir dans <code class="mono">demo.bpmn.io</code>, Camunda ou HOPEX BPA.</p>
               </div>
               <a class="action-link secondary" href="../hopex/bpmn/P01_Instruction_Autorisations_AsIs.bpmn" download>XML</a>
             </li>
             <li>
               <div>
                 <strong class="mono">hopex/bpmn/P02_Note_Renseignement_ToBe.bpmn</strong>
-                <p>Processus cible Note de Renseignement (&lt;24h, signature Loi 43-20). Ouvrir dans <code class="mono">demo.bpmn.io</code>, Bizagi ou HOPEX BPA.</p>
+                <p>Collaboration multi-pools Note de Renseignement (&lt; 24h cible / 48h légal, Loi 43-20). Ouvrir dans <code class="mono">demo.bpmn.io</code>, Bizagi ou HOPEX BPA.</p>
               </div>
               <a class="action-link secondary" href="../hopex/bpmn/P02_Note_Renseignement_ToBe.bpmn" download>XML</a>
             </li>
             <li>
               <div>
                 <strong class="mono">hopex/archimate/AUAH_Urbanisation_SI_ArchiMate31.xml</strong>
-                <p>Modèle ArchiMate 3.1 Open Exchange. Ouvrir dans <strong>Archi</strong> (File &gt; Import &gt; Open Exchange File) ou HOPEX EA/ITA.</p>
+                <p>Modèle ArchiMate 3.1 Open Exchange (47 éléments, 44 relations, 2 vues As-Is/To-Be). Ouvrir dans <strong>Archi</strong> ou HOPEX EA/ITA.</p>
               </div>
               <a class="action-link secondary" href="../hopex/archimate/AUAH_Urbanisation_SI_ArchiMate31.xml" download>XML</a>
             </li>
             <li>
               <div>
-                <strong class="mono">hopex/csv/01..05_*.csv</strong>
-                <p>5 tables UTF-8 BOM (séparateur <code class="mono">;</code>) : Applications TIME/6R, Flux, Capacités, Lots SDSI et KPIs. Import direct via HOPEX Import Wizard ou Excel.</p>
+                <strong class="mono">hopex/csv/01..06_*.csv</strong>
+                <p>6 tables UTF-8 BOM (séparateur <code class="mono">;</code>) : Applications TIME/6R, Flux, Capacités, Lots SDSI complets, KPIs et Traçabilité.</p>
               </div>
-              <a class="action-link secondary" href="../hopex/csv/01_applications_portfolio_TIME_6R.csv" download>CSV</a>
+              <a class="action-link secondary" href="../hopex/csv/06_matrice_tracabilite_bout_en_bout.csv" download>CSV</a>
             </li>
           </ul>
         </article>

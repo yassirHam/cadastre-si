@@ -6,14 +6,15 @@
                   id="Defs_P01_Instruction_AsIs"
                   targetNamespace="http://auah.ma/gusi/bpmn">
   <bpmn:collaboration id="Collab_Instruction_AsIs">
-    <bpmn:participant id="Part_AUAH" name="AUAH — Processus Instruction des Autorisations (As-Is avec rupture ROKHAS)" processRef="Proc_Instruction_AsIs"/>
+    <bpmn:participant id="Part_Externe_ROKHAS" name="Demandeur / Architecte &amp; Plateforme Nationale ROKHAS (DGCT — Externe)"/>
+    <bpmn:participant id="Part_AUAH" name="Agence Urbaine d'Al Hoceima (AUAH) — Processus P01 Instruction As-Is" processRef="Proc_Instruction_AsIs"/>
+    <bpmn:messageFlow id="MsgFlow_Depot" name="Dépôt dossier rokhas.ma (sans API)" sourceRef="Part_Externe_ROKHAS" targetRef="Start_Reception"/>
+    <bpmn:messageFlow id="MsgFlow_Notif" name="Notification avis sur rokhas.ma (Archives 6 mois)" sourceRef="End_Notif" targetRef="Part_Externe_ROKHAS"/>
   </bpmn:collaboration>
   <bpmn:process id="Proc_Instruction_AsIs" isExecutable="false">
-    <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_Usager" name="Demandeur / Architecte (ROKHAS)">
-        <bpmn:flowNodeRef>Start_Depot</bpmn:flowNodeRef>
-      </bpmn:lane>
+    <bpmn:laneSet id="LaneSet_P01">
       <bpmn:lane id="Lane_Suivi" name="Bureau de Suivi (Rupture Manuelle)">
+        <bpmn:flowNodeRef>Start_Reception</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_ImpParaphe</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Ressaisie</bpmn:flowNodeRef>
       </bpmn:lane>
@@ -25,18 +26,19 @@
         <bpmn:flowNodeRef>End_Notif</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="Start_Depot" name="Dépôt dossier sur rokhas.ma">
+    <bpmn:startEvent id="Start_Reception" name="Réception dossier sur rokhas.ma">
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_Start_P01"/>
     </bpmn:startEvent>
     <bpmn:manualTask id="Task_ImpParaphe" name="Imprimer et parapher la fiche ROKHAS (Rupture papier)">
       <bpmn:incoming>Flow_1</bpmn:incoming>
       <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:manualTask>
-    <bpmn:userTask id="Task_Ressaisie" name="Ressaisir manuellement le dossier dans le SI interne AUAH">
+    <bpmn:userTask id="Task_Ressaisie" name="Ressaisir manuellement le dossier dans le SI interne (APP-06)">
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_3</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Task_VerifSIG" name="Vérifier emprise foncière et règlement PA dans ArcGIS (sans lien ROKHAS)">
+    <bpmn:userTask id="Task_VerifSIG" name="Vérifier emprise foncière, PA et CAUA sismique sous ArcGIS (sans lien ROKHAS)">
       <bpmn:incoming>Flow_3</bpmn:incoming>
       <bpmn:outgoing>Flow_4</bpmn:outgoing>
     </bpmn:userTask>
@@ -45,19 +47,20 @@
       <bpmn:outgoing>Flow_Fav</bpmn:outgoing>
       <bpmn:outgoing>Flow_Defav</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="Task_AvisFav" name="Émettre Avis Favorable + Facturation manuelle">
+    <bpmn:userTask id="Task_AvisFav" name="Émettre Avis Favorable + Facturation manuelle (F09)">
       <bpmn:incoming>Flow_Fav</bpmn:incoming>
       <bpmn:outgoing>Flow_5</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Task_AvisDefav" name="Émettre Avis Défavorable (Non facturé, perte CA)">
+    <bpmn:userTask id="Task_AvisDefav" name="Émettre Avis Défavorable (Non facturé : -203 kMAD/an)">
       <bpmn:incoming>Flow_Defav</bpmn:incoming>
       <bpmn:outgoing>Flow_6</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:endEvent id="End_Notif" name="Notification sur rokhas.ma (Archives limitées à 6 mois)">
+    <bpmn:endEvent id="End_Notif" name="Saisie décision sur rokhas.ma">
       <bpmn:incoming>Flow_5</bpmn:incoming>
       <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MsgDef_End_P01"/>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Depot" targetRef="Task_ImpParaphe"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Reception" targetRef="Task_ImpParaphe"/>
     <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ImpParaphe" targetRef="Task_Ressaisie"/>
     <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Ressaisie" targetRef="Task_VerifSIG"/>
     <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_VerifSIG" targetRef="Gw_Avis"/>
@@ -68,86 +71,94 @@
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_P01">
     <bpmndi:BPMNPlane id="BPMNPlane_P01" bpmnElement="Collab_Instruction_AsIs">
-      <bpmndi:BPMNShape id="Shape_Part_AUAH" bpmnElement="Part_AUAH" isHorizontal="true">
-        <dc:Bounds x="120" y="60" width="1060" height="470"/>
+      <bpmndi:BPMNShape id="Shape_Part_Externe_ROKHAS" bpmnElement="Part_Externe_ROKHAS" isHorizontal="true">
+        <dc:Bounds x="120" y="40" width="1080" height="75"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Lane_Usager" bpmnElement="Lane_Usager" isHorizontal="true">
-        <dc:Bounds x="150" y="60" width="1030" height="120"/>
+      <bpmndi:BPMNShape id="Shape_Part_AUAH" bpmnElement="Part_AUAH" isHorizontal="true">
+        <dc:Bounds x="120" y="160" width="1080" height="390"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_Suivi" bpmnElement="Lane_Suivi" isHorizontal="true">
-        <dc:Bounds x="150" y="180" width="1030" height="130"/>
+        <dc:Bounds x="150" y="160" width="1050" height="145"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_Instruction" bpmnElement="Lane_Instruction" isHorizontal="true">
-        <dc:Bounds x="150" y="310" width="1030" height="220"/>
+        <dc:Bounds x="150" y="305" width="1050" height="245"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_Start_Depot" bpmnElement="Start_Depot">
-        <dc:Bounds x="212" y="102" width="36" height="36"/>
-        <bpmndi:BPMNLabel><dc:Bounds x="180" y="142" width="100" height="28"/></bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Shape_Start_Reception" bpmnElement="Start_Reception">
+        <dc:Bounds x="202" y="214" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="172" y="256" width="96" height="28"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_ImpParaphe" bpmnElement="Task_ImpParaphe">
-        <dc:Bounds x="310" y="205" width="150" height="80"/>
+        <dc:Bounds x="300" y="192" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_Ressaisie" bpmnElement="Task_Ressaisie">
-        <dc:Bounds x="510" y="205" width="150" height="80"/>
+        <dc:Bounds x="515" y="192" width="165" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_VerifSIG" bpmnElement="Task_VerifSIG">
-        <dc:Bounds x="510" y="375" width="160" height="80"/>
+        <dc:Bounds x="515" y="385" width="165" height="84"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Gw_Avis" bpmnElement="Gw_Avis" isMarkerVisible="true">
-        <dc:Bounds x="725" y="390" width="50" height="50"/>
-        <bpmndi:BPMNLabel><dc:Bounds x="705" y="446" width="90" height="28"/></bpmndi:BPMNLabel>
+        <dc:Bounds x="735" y="402" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="714" y="458" width="92" height="28"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_AvisFav" bpmnElement="Task_AvisFav">
-        <dc:Bounds x="840" y="325" width="160" height="75"/>
+        <dc:Bounds x="850" y="330" width="165" height="75"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Task_AvisDefav" bpmnElement="Task_AvisDefav">
-        <dc:Bounds x="840" y="435" width="160" height="75"/>
+        <dc:Bounds x="850" y="445" width="165" height="75"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_End_Notif" bpmnElement="End_Notif">
-        <dc:Bounds x="1082" y="397" width="36" height="36"/>
-        <bpmndi:BPMNLabel><dc:Bounds x="1040" y="438" width="120" height="40"/></bpmndi:BPMNLabel>
+        <dc:Bounds x="1095" y="409" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1062" y="452" width="104" height="30"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_MsgFlow_Depot" bpmnElement="MsgFlow_Depot">
+        <di:waypoint x="220" y="115"/>
+        <di:waypoint x="220" y="214"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="230" y="124" width="180" height="24"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_MsgFlow_Notif" bpmnElement="MsgFlow_Notif">
+        <di:waypoint x="1113" y="409"/>
+        <di:waypoint x="1113" y="115"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="915" y="124" width="190" height="26"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
-        <di:waypoint x="248" y="120"/>
-        <di:waypoint x="278" y="120"/>
-        <di:waypoint x="278" y="245"/>
-        <di:waypoint x="310" y="245"/>
+        <di:waypoint x="238" y="232"/>
+        <di:waypoint x="300" y="232"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
-        <di:waypoint x="460" y="245"/>
-        <di:waypoint x="510" y="245"/>
+        <di:waypoint x="460" y="232"/>
+        <di:waypoint x="515" y="232"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
-        <di:waypoint x="585" y="285"/>
-        <di:waypoint x="585" y="375"/>
+        <di:waypoint x="597" y="272"/>
+        <di:waypoint x="597" y="385"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
-        <di:waypoint x="670" y="415"/>
-        <di:waypoint x="725" y="415"/>
+        <di:waypoint x="680" y="427"/>
+        <di:waypoint x="735" y="427"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_Fav" bpmnElement="Flow_Fav">
-        <di:waypoint x="750" y="390"/>
-        <di:waypoint x="750" y="362"/>
-        <di:waypoint x="840" y="362"/>
-        <bpmndi:BPMNLabel><dc:Bounds x="760" y="344" width="60" height="14"/></bpmndi:BPMNLabel>
+        <di:waypoint x="760" y="402"/>
+        <di:waypoint x="760" y="367"/>
+        <di:waypoint x="850" y="367"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="772" y="348" width="60" height="14"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_Defav" bpmnElement="Flow_Defav">
-        <di:waypoint x="750" y="440"/>
-        <di:waypoint x="750" y="472"/>
-        <di:waypoint x="840" y="472"/>
-        <bpmndi:BPMNLabel><dc:Bounds x="755" y="476" width="70" height="14"/></bpmndi:BPMNLabel>
+        <di:waypoint x="760" y="452"/>
+        <di:waypoint x="760" y="482"/>
+        <di:waypoint x="850" y="482"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="768" y="486" width="70" height="14"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
-        <di:waypoint x="1000" y="362"/>
-        <di:waypoint x="1040" y="362"/>
-        <di:waypoint x="1040" y="415"/>
-        <di:waypoint x="1082" y="415"/>
+        <di:waypoint x="1015" y="367"/>
+        <di:waypoint x="1055" y="367"/>
+        <di:waypoint x="1055" y="427"/>
+        <di:waypoint x="1095" y="427"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
-        <di:waypoint x="1000" y="472"/>
-        <di:waypoint x="1040" y="472"/>
-        <di:waypoint x="1040" y="415"/>
-        <di:waypoint x="1082" y="415"/>
+        <di:waypoint x="1015" y="482"/>
+        <di:waypoint x="1055" y="482"/>
+        <di:waypoint x="1055" y="427"/>
+        <di:waypoint x="1095" y="427"/>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

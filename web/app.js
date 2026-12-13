@@ -4,9 +4,9 @@
 
   const fmt = (n) => Number(n).toLocaleString('fr-FR');
   const tagClass = (val) => {
-    if (['Investir', 'Auto', 'Automatique', 'Conserver', 'Replateformer'].includes(val)) return 'tag-teal';
-    if (['Migrer', 'Fichier', 'Semi-auto', 'Refondre', 'Racheter', 'Haute'].includes(val)) return 'tag-orange';
-    if (['Éliminer', 'Manuel', 'Retirer', 'Critique'].includes(val)) return 'tag-magenta';
+    if (['Investir', 'Auto', 'AUTO', 'Automatique', 'Conserver', 'Replateformer', 'Fait vérifié'].includes(val)) return 'tag-teal';
+    if (['Migrer', 'Fichier', 'FICHIER', 'Semi-auto', 'SEMI-AUTO', 'Refondre', 'Racheter', 'Haute', 'Donnée déclarative', 'Estimation financière'].includes(val)) return 'tag-orange';
+    if (['Éliminer', 'Manuel', 'MANUEL', 'Retirer', 'Critique', 'Hypothèse à valider'].includes(val)) return 'tag-magenta';
     return 'tag-blue';
   };
 
@@ -32,12 +32,16 @@
   function renderSynthese() {
     const runTotal = D.applications.reduce((s, a) => s + a.cost_kmad, 0);
     const capexTotal = D.lots.reduce((s, l) => s + l.cost_kmad, 0);
+    const fm = D.financial_model;
+    const cen = fm.cases.central_consolidated;
+    const bud = fm.cases.budgetary_strict;
+    const manFileCnt = D.flows_as_is.filter((f) => f.mode === 'MANUEL' || f.mode === 'FICHIER').length;
     const ledger = [
-      { label: 'Maturité digitale AUAH', val: D.brome_benchmark.global_auah + ' / 100', sub: 'Culture digitale : 29/100 (29e/29)', cls: 'accent-magenta' },
-      { label: 'Portefeuille applicatif As-Is', val: D.applications.length + ' applis', sub: fmt(runTotal) + ' kMAD/an de Run (83% flux non auto)', cls: 'accent-blue' },
-      { label: 'Scénario retenu (S2 Hybride)', val: '4,24 / 5', sub: '4,16/5 au test de sensibilité Coût 35%', cls: 'accent-teal' },
-      { label: 'Investissement SDSI (12 lots)', val: fmt(capexTotal) + ' kMAD', sub: '4 vagues (2027–2030), +10% réserve', cls: 'accent-orange' },
-      { label: 'Économie OPEX vs Inaction', val: '2 128 kMAD', sub: 'Payback 4,3 ans (Inaction : 6 608 kMAD)', cls: 'accent-teal' }
+      { label: 'Maturité digitale AUAH [Déclaratif]', val: D.brome_benchmark.global_auah + ' / 100', sub: 'Culture : 29/100 (29e/29) | CA propre 2,49 % (~3 %)', cls: 'accent-magenta' },
+      { label: 'Portefeuille As-Is [Estimation H-05]', val: D.applications.length + ' applis', sub: fmt(runTotal) + ' kMAD/an Run (' + manFileCnt + '/12 manuels/fichiers)', cls: 'accent-blue' },
+      { label: 'Scénario retenu S2 [Proposition]', val: '4,24 / 5', sub: '4,16/5 au test de sensibilité Coût 35 %', cls: 'accent-teal' },
+      { label: 'Investissement SDSI [Estimation]', val: fmt(capexTotal) + ' kMAD', sub: '12 lots, 4 vagues (2027–2030), +10 % réserve', cls: 'accent-orange' },
+      { label: 'Économie OPEX 4 ans [Modèle Excel]', val: fmt(Math.round(fm.opex_savings_4y_kmad)) + ' kMAD', sub: 'Payback ' + cen.payback_years.toFixed(2).replace('.', ',') + ' ans (cash strict : ' + bud.payback_years.toFixed(2).replace('.', ',') + ' ans)', cls: 'accent-teal' }
     ];
     document.getElementById('kpi-ledger').innerHTML = ledger.map((k) => `
       <div class="ledger-cell">
@@ -333,7 +337,7 @@
     updateDetail('Échange');
 
     document.getElementById('flows-table').innerHTML = `
-      <thead><tr><th>Flux</th><th>Source</th><th>Cible</th><th>Objet échangé</th><th>Mode As-Is</th><th>Anomalie constatée</th></tr></thead>
+      <thead><tr><th>Flux</th><th>Source</th><th>Cible</th><th>Objet échangé</th><th>Mode As-Is</th><th>Preuve</th><th>Anomalie constatée</th></tr></thead>
       <tbody>${D.flows_as_is.map((f) => `
         <tr>
           <td class="mono"><strong>${f.code}</strong></td>
@@ -341,6 +345,7 @@
           <td class="mono">${f.target}</td>
           <td>${f.object}</td>
           <td><span class="tag ${tagClass(f.mode)}">${f.mode}</span></td>
+          <td><span class="tag ${tagClass(f.evidence_class)}">${f.evidence_class}</span></td>
           <td>${f.violation}</td>
         </tr>
       `).join('')}</tbody>
@@ -410,16 +415,34 @@
     `;
 
     document.getElementById('tco-table').innerHTML = `
-      <thead><tr><th>Année</th><th>Inaction</th><th>CAPEX S2</th><th>OPEX S2</th><th>Économie OPEX</th></tr></thead>
+      <thead><tr><th>Année</th><th>Inaction (+5 %/an)</th><th>CAPEX S2</th><th>OPEX S2</th><th>Économie OPEX</th></tr></thead>
       <tbody>${D.waves.map((w) => `
         <tr>
           <td class="mono"><strong>${w.year} (${w.wave})</strong></td>
-          <td class="mono">${fmt(w.inaction_opex_kmad)}</td>
+          <td class="mono">${w.inaction_opex_kmad.toFixed(1).replace('.', ',')}</td>
           <td class="mono">${fmt(w.capex_kmad)}</td>
           <td class="mono">${fmt(w.opex_target_kmad)}</td>
-          <td class="mono" style="color:var(--teal)"><strong>+${fmt(w.inaction_opex_kmad - w.opex_target_kmad)}</strong></td>
+          <td class="mono" style="color:var(--teal)"><strong>+${(w.inaction_opex_kmad - w.opex_target_kmad).toFixed(1).replace('.', ',')}</strong></td>
         </tr>
       `).join('')}</tbody>
+    `;
+
+    const casesOrder = ['conservative', 'central_consolidated', 'budgetary_strict', 'optimistic'];
+    document.getElementById('fin-cases-table').innerHTML = `
+      <thead><tr><th>Cas financier (2027–2032, r = 6 %)</th><th>CAPEX</th><th>ROI 5 ans</th><th>VAN 5 ans</th><th>ROI 6 ans</th><th>VAN 6 ans</th><th>Payback</th></tr></thead>
+      <tbody>${casesOrder.map((k) => {
+        const c = D.financial_model.cases[k];
+        const cls = k === 'central_consolidated' ? 'font-weight:700;background:#EAF4F4' : '';
+        return `<tr style="${cls}">
+          <td>${c.label}</td>
+          <td class="mono">${fmt(c.capex_kmad)}</td>
+          <td class="mono">${c.roi_5y_pct >= 0 ? '+' : ''}${c.roi_5y_pct.toFixed(1).replace('.', ',')} %</td>
+          <td class="mono">${c.npv_5y_kmad >= 0 ? '+' : ''}${c.npv_5y_kmad.toFixed(1).replace('.', ',')}</td>
+          <td class="mono">${c.roi_6y_pct >= 0 ? '+' : ''}${c.roi_6y_pct.toFixed(1).replace('.', ',')} %</td>
+          <td class="mono">${c.npv_6y_kmad >= 0 ? '+' : ''}${c.npv_6y_kmad.toFixed(1).replace('.', ',')}</td>
+          <td class="mono"><strong>${c.payback_years.toFixed(2).replace('.', ',')} ans</strong></td>
+        </tr>`;
+      }).join('')}</tbody>
     `;
   }
 
@@ -493,57 +516,109 @@
     `;
   }
 
-  // --- TAB 6: BPMN & ARCHIMATE ---
+  // --- TAB 6: TRACABILITE & HYPOTHESES ---
+  function renderTraceability(objFilter = 'ALL') {
+    const rows = objFilter === 'ALL' ? D.traceability : D.traceability.filter((t) => t.objective_id === objFilter);
+    document.getElementById('trace-table').innerHTML = `
+      <thead><tr><th>ID</th><th>Source &amp; Preuve</th><th>Constat As-Is</th><th>Obj.</th><th>Composants To-Be</th><th>Lot &amp; CAPEX</th><th>KPIs</th><th>Critère d'acceptation</th></tr></thead>
+      <tbody>${rows.map((t) => `
+        <tr>
+          <td class="mono"><strong>${t.id}</strong></td>
+          <td><div class="mono" style="font-size:11px">${t.source_id}</div><span class="tag ${tagClass(t.evidence_class)}">${t.evidence_class}</span></td>
+          <td>${t.constat_asis}</td>
+          <td class="mono"><strong>${t.objective_id}</strong></td>
+          <td>${t.tobe_components.join(', ')}</td>
+          <td class="mono"><strong>${t.lot_id}</strong> (${fmt(t.budget_kmad)} kMAD)</td>
+          <td class="mono">${t.kpis.join(', ')}</td>
+          <td>${t.acceptance_criteria}</td>
+        </tr>
+      `).join('')}</tbody>
+    `;
+
+    document.getElementById('hypotheses-table').innerHTML = `
+      <thead><tr><th>ID</th><th>Classe</th><th>Énoncé de l'hypothèse</th><th>Justification factuelle</th><th>Validation requise</th></tr></thead>
+      <tbody>${D.hypotheses.map((h) => `
+        <tr>
+          <td class="mono"><strong>${h.id}</strong></td>
+          <td><span class="tag ${tagClass(h.evidence_class)}">${h.evidence_class}</span></td>
+          <td>${h.statement}</td>
+          <td>${h.justification}</td>
+          <td>${h.validation}</td>
+        </tr>
+      `).join('')}</tbody>
+    `;
+  }
+
+  document.querySelectorAll('#trace-filters .filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#trace-filters .filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTraceability(btn.dataset.obj);
+    });
+  });
+
+  // --- TAB 7: BPMN & ARCHIMATE ---
   function renderFallbackBpmnSvg(key) {
     const canvas = document.getElementById('bpmn-canvas');
     if (key === 'p01') {
       canvas.innerHTML = `
-        <svg viewBox="0 0 1040 360" style="width:100%;height:auto;padding:14px" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="10" width="1020" height="100" fill="#F6F8FA" stroke="#B4C3D3" />
-          <rect x="10" y="110" width="1020" height="110" fill="#FCE8F0" fill-opacity="0.45" stroke="#B4C3D3" />
-          <rect x="10" y="220" width="1020" height="130" fill="#EAF2FA" fill-opacity="0.55" stroke="#B4C3D3" />
-          <text x="26" y="65" font-size="11" font-weight="700" fill="#1E6FB8">ROKHAS</text>
-          <text x="26" y="170" font-size="11" font-weight="700" fill="#D81B60">B. Suivi</text>
-          <text x="26" y="290" font-size="11" font-weight="700" fill="#2E6B6B">Instruction</text>
-          <circle cx="130" cy="60" r="16" fill="#EAF4F4" stroke="#2E6B6B" stroke-width="2.5" />
-          <rect x="210" y="135" width="150" height="60" rx="6" fill="#FFFFFF" stroke="#D81B60" stroke-width="1.8" />
-          <text x="285" y="162" text-anchor="middle" font-size="11.5" font-weight="600">Imprimer &amp; parapher</text>
-          <text x="285" y="178" text-anchor="middle" font-size="10.5" fill="#D81B60">(Rupture papier)</text>
-          <rect x="410" y="135" width="155" height="60" rx="6" fill="#FFFFFF" stroke="#D81B60" stroke-width="1.8" />
-          <text x="487" y="162" text-anchor="middle" font-size="11.5" font-weight="600">Ressaisie manuelle</text>
-          <text x="487" y="178" text-anchor="middle" font-size="10.5" fill="#D81B60">dans SI interne</text>
-          <rect x="410" y="255" width="155" height="60" rx="6" fill="#FFFFFF" stroke="#1E6FB8" stroke-width="1.8" />
-          <text x="487" y="289" text-anchor="middle" font-size="11.5" font-weight="600">Vérif. PA/CAUA ArcGIS</text>
-          <polygon points="640,260 665,285 640,310 615,285" fill="#FEF2E8" stroke="#EA7D24" stroke-width="2" />
-          <text x="640" y="290" text-anchor="middle" font-size="13" font-weight="700">X</text>
-          <rect x="720" y="228" width="160" height="48" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.6" />
-          <text x="800" y="256" text-anchor="middle" font-size="11" font-weight="600">Avis Favorable + Fact.</text>
-          <rect x="720" y="292" width="160" height="48" rx="6" fill="#FFFFFF" stroke="#D81B60" stroke-width="1.6" />
-          <text x="800" y="320" text-anchor="middle" font-size="11" font-weight="600">Avis Défavorable (0 CA)</text>
-          <circle cx="965" cy="285" r="16" fill="#FCE8F0" stroke="#D81B60" stroke-width="3.5" />
-          <path d="M146,60 H180 V165 H210 M360,165 H410 M487,195 V255 M565,285 H615 M640,260 V252 H720 M640,310 V316 H720 M880,252 H920 V285 H949 M880,316 H920 V285" fill="none" stroke="#13202E" stroke-width="1.8" />
+        <svg viewBox="0 0 1060 390" style="width:100%;height:auto;padding:14px" xmlns="http://www.w3.org/2000/svg">
+          <!-- External Pool ROKHAS -->
+          <rect x="10" y="10" width="1040" height="58" fill="#EAF2FA" stroke="#1E6FB8" stroke-width="1.6" />
+          <text x="530" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#1E6FB8">POOL EXTERNE : Demandeur / Architecte &amp; Plateforme Nationale ROKHAS (DGCT)</text>
+          <!-- Internal Pool AUAH -->
+          <rect x="10" y="110" width="1040" height="120" fill="#FCE8F0" fill-opacity="0.40" stroke="#B4C3D3" />
+          <rect x="10" y="230" width="1040" height="145" fill="#EAF2FA" fill-opacity="0.45" stroke="#B4C3D3" />
+          <text x="24" y="175" font-size="11" font-weight="700" fill="#D81B60">B. Suivi</text>
+          <text x="24" y="305" font-size="11" font-weight="700" fill="#2E6B6B">Instruction</text>
+          <circle cx="130" cy="170" r="16" fill="#EAF4F4" stroke="#2E6B6B" stroke-width="2.5" />
+          <rect x="210" y="140" width="155" height="60" rx="6" fill="#FFFFFF" stroke="#D81B60" stroke-width="1.8" />
+          <text x="287" y="167" text-anchor="middle" font-size="11.5" font-weight="600">Imprimer &amp; parapher</text>
+          <text x="287" y="183" text-anchor="middle" font-size="10.5" fill="#D81B60">(Rupture papier)</text>
+          <rect x="415" y="140" width="160" height="60" rx="6" fill="#FFFFFF" stroke="#D81B60" stroke-width="1.8" />
+          <text x="495" y="167" text-anchor="middle" font-size="11.5" font-weight="600">Ressaisie manuelle</text>
+          <text x="495" y="183" text-anchor="middle" font-size="10.5" fill="#D81B60">dans SI interne (APP-06)</text>
+          <rect x="415" y="272" width="160" height="60" rx="6" fill="#FFFFFF" stroke="#1E6FB8" stroke-width="1.8" />
+          <text x="495" y="306" text-anchor="middle" font-size="11.5" font-weight="600">Vérif. PA/CAUA ArcGIS</text>
+          <polygon points="650,277 675,302 650,327 625,302" fill="#FEF2E8" stroke="#EA7D24" stroke-width="2" />
+          <text x="650" y="307" text-anchor="middle" font-size="13" font-weight="700">X</text>
+          <rect x="730" y="242" width="165" height="48" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.6" />
+          <text x="812" y="270" text-anchor="middle" font-size="11" font-weight="600">Avis Favorable + Fact.</text>
+          <rect x="730" y="310" width="165" height="48" rx="6" fill="#FFFFFF" stroke="#D81B60" stroke-width="1.6" />
+          <text x="812" y="338" text-anchor="middle" font-size="11" font-weight="600">Défavorable (-203 kMAD)</text>
+          <circle cx="975" cy="302" r="16" fill="#FCE8F0" stroke="#D81B60" stroke-width="3.5" />
+          <!-- Message Flows (dashed) -->
+          <line x1="130" y1="68" x2="130" y2="154" stroke="#1E6FB8" stroke-width="1.8" stroke-dasharray="5 4" />
+          <text x="142" y="96" font-size="10.5" fill="#1E6FB8">MessageFlow : Dépôt rokhas.ma</text>
+          <line x1="975" y1="286" x2="975" y2="68" stroke="#1E6FB8" stroke-width="1.8" stroke-dasharray="5 4" />
+          <text x="775" y="96" font-size="10.5" fill="#1E6FB8">MessageFlow : Notif. (Arch. 6 mois)</text>
+          <path d="M146,170 H210 M365,170 H415 M495,200 V272 M575,302 H625 M650,277 V266 H730 M650,327 V334 H730 M895,266 H932 V302 H959 M895,334 H932 V302" fill="none" stroke="#13202E" stroke-width="1.8" />
         </svg>
       `;
     } else {
       canvas.innerHTML = `
-        <svg viewBox="0 0 1000 340" style="width:100%;height:auto;padding:14px" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="10" width="980" height="95" fill="#F6F8FA" stroke="#B4C3D3" />
-          <rect x="10" y="105" width="980" height="115" fill="#EAF4F4" fill-opacity="0.55" stroke="#B4C3D3" />
-          <rect x="10" y="220" width="980" height="110" fill="#EAF2FA" fill-opacity="0.55" stroke="#B4C3D3" />
-          <text x="26" y="60" font-size="11" font-weight="700" fill="#1E6FB8">Usager</text>
-          <text x="26" y="165" font-size="11" font-weight="700" fill="#2E6B6B">API / BDU</text>
-          <text x="26" y="280" font-size="11" font-weight="700" fill="#EA7D24">Topographie</text>
-          <circle cx="130" cy="57" r="16" fill="#EAF4F4" stroke="#2E6B6B" stroke-width="2.5" />
-          <rect x="200" y="132" width="165" height="60" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.8" />
-          <text x="282" y="166" text-anchor="middle" font-size="11.5" font-weight="600">SSO &amp; Paiement CMI</text>
-          <rect x="415" y="132" width="175" height="60" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.8" />
-          <text x="502" y="166" text-anchor="middle" font-size="11.5" font-weight="600">Intersection BDU + ANCFCC</text>
-          <rect x="415" y="245" width="175" height="60" rx="6" fill="#FFFFFF" stroke="#EA7D24" stroke-width="1.8" />
-          <text x="502" y="279" text-anchor="middle" font-size="11.5" font-weight="600">Contrôle &amp; Signature 43-20</text>
-          <rect x="655" y="132" width="175" height="60" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.8" />
-          <text x="742" y="166" text-anchor="middle" font-size="11.5" font-weight="600">PDF QR-Code + GED 10 ans</text>
-          <circle cx="915" cy="57" r="16" fill="#EAF2FA" stroke="#1E6FB8" stroke-width="3.5" />
-          <path d="M146,57 H172 V162 H200 M365,162 H415 M502,192 V245 M590,275 H742 V192 M830,162 H875 V57 H899" fill="none" stroke="#13202E" stroke-width="1.8" />
+        <svg viewBox="0 0 1020 365" style="width:100%;height:auto;padding:14px" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="1000" height="58" fill="#EAF2FA" stroke="#1E6FB8" stroke-width="1.6" />
+          <text x="510" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#1E6FB8">POOL EXTERNE : Usager / Architecte / Notaire (Portail E-Services auah.ma)</text>
+          <rect x="10" y="110" width="1000" height="125" fill="#EAF4F4" fill-opacity="0.55" stroke="#B4C3D3" />
+          <rect x="10" y="235" width="1000" height="115" fill="#EAF2FA" fill-opacity="0.55" stroke="#B4C3D3" />
+          <text x="24" y="176" font-size="11" font-weight="700" fill="#2E6B6B">API / BDU</text>
+          <text x="24" y="298" font-size="11" font-weight="700" fill="#EA7D24">Topographie</text>
+          <circle cx="130" cy="172" r="16" fill="#EAF4F4" stroke="#2E6B6B" stroke-width="2.5" />
+          <rect x="200" y="142" width="165" height="60" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.8" />
+          <text x="282" y="176" text-anchor="middle" font-size="11.5" font-weight="600">SSO &amp; Paiement CMI</text>
+          <rect x="415" y="142" width="175" height="60" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.8" />
+          <text x="502" y="176" text-anchor="middle" font-size="11.5" font-weight="600">Intersection BDU + ANCFCC</text>
+          <rect x="415" y="262" width="175" height="60" rx="6" fill="#FFFFFF" stroke="#EA7D24" stroke-width="1.8" />
+          <text x="502" y="296" text-anchor="middle" font-size="11.5" font-weight="600">Contrôle &amp; Signature 43-20</text>
+          <rect x="655" y="142" width="175" height="60" rx="6" fill="#FFFFFF" stroke="#2E6B6B" stroke-width="1.8" />
+          <text x="742" y="176" text-anchor="middle" font-size="11.5" font-weight="600">PDF QR-Code + GED 10 ans</text>
+          <circle cx="915" cy="172" r="16" fill="#EAF2FA" stroke="#1E6FB8" stroke-width="3.5" />
+          <line x1="130" y1="68" x2="130" y2="156" stroke="#1E6FB8" stroke-width="1.8" stroke-dasharray="5 4" />
+          <text x="142" y="96" font-size="10.5" fill="#1E6FB8">MessageFlow : Demande NR WebSIG</text>
+          <line x1="915" y1="156" x2="915" y2="68" stroke="#1E6FB8" stroke-width="1.8" stroke-dasharray="5 4" />
+          <text x="710" y="96" font-size="10.5" fill="#1E6FB8">MessageFlow : NR signée (&lt; 24h)</text>
+          <path d="M146,172 H200 M365,172 H415 M502,202 V262 M590,292 H742 V202 M830,172 H899" fill="none" stroke="#13202E" stroke-width="1.8" />
         </svg>
       `;
     }
@@ -634,5 +709,6 @@
   renderTcoChart();
   renderRoadmap('ALL');
   renderGovernance();
+  renderTraceability('ALL');
   renderArchiTable('ALL');
 })();

@@ -1,11 +1,11 @@
-﻿Code;Indicateur;Axe;Valeur_Depart_AsIs;Cible_ToBe;Frequence;Responsable
-KPI-01;Part des flux critiques passant par API/Bus (0 ressaisie);Architecture;8% (1/12);100%;Trimestrielle;Urbaniste / IT
-KPI-02;Délai moyen de délivrance Note de Renseignement;Valeur Métier;72h (estimé);< 24h (légal 48h);Mensuelle;DET / Topographie
-KPI-03;Taux de PA en format vecteur reliés au référentiel foncier;Données & SIG;35% (estimé);100%;Trimestrielle;DET / Foncier
-KPI-04;Taux de conformité Loi 09-08 (traitements déclarés CNDP);Conformité;15% (estimé);100%;Semestrielle;DPO / Juridique
-KPI-05;Disponibilité & RTO des services critiques (Cloud souverain);Sécurité;95% / RTO > 48h;≥ 99,5% / RTO ≤ 4h;Mensuelle;RSSI / IT
-KPI-06;Taux de projets soumis au permis de construire d'architecture;Gouvernance;0%;100%;Trimestrielle;Comité Architecture
-KPI-07;Ratio budget BUILD / RUN du SI AUAH;Finances;15% / 85%;35% / 65%;Annuelle;DAAF / Sponsor
-KPI-08;Score de maturité Organisation & Culture Digitale (BROME);Humain;29 / 100;≥ 65 / 100;Annuelle;Direction / DAAF
-KPI-09;Taux de dématérialisation bout-en-bout des e-services;Usagers;45%;100%;Semestrielle;DGUR / IT
-KPI-10;Nombre d'applications redondantes / Shadow IT actives;Rationalisation;4+;0;Semestrielle;Service IT
+﻿Code;Indicateur;Axe;Valeur_Depart_AsIs;Cible_ToBe;Frequence;Responsable;Objectifs_SMART
+KPI-01;Part des flux critiques passant par API / Bus (0 ressaisie);Architecture;8,3 % (1/12);100 % (2029);Trimestriel;Urbaniste / IT;OBJ-1
+KPI-02;Délai moyen de délivrance Note de Renseignement;Métier;72h (est.);< 24h (plafond légal 48h);Mensuel;DET / Topographie;OBJ-3
+KPI-03;Taux de PA homologués en format vecteur reliés BDU;Données;35 % (est.);100 % (2028);Semestriel;DET / Foncier;OBJ-2
+KPI-04;Conformité Loi 09-08 (traitements déclarés CNDP);Conformité;15 % (est.);100 % (2027);Semestriel;DPO / Juridique;OBJ-4
+KPI-05;Disponibilité & RTO des services critiques (Cloud + PRA);Sécurité;95 % / >48h;>= 99,5 % / <= 4h;Mensuel;RSSI / Service IT;OBJ-4
+KPI-06;Taux de projets SI soumis au permis de construire d'architecture;Gouvernance;0 %;100 % (dès 2027);Trimestriel;Comité Archi;OBJ-5
+KPI-07;Ratio budget BUILD / RUN du SI;Finances;15 % / 85 %;35 % / 65 % (2030);Annuel;DAAF / Sponsor;OBJ-5
+KPI-08;Score Culture Digitale AUAH (référentiel BROME);Humain;29 / 100;>= 65 / 100 (2030);Annuel;Direction / DAAF;OBJ-5
+KPI-09;Taux de dématérialisation bout-en-bout des 11 e-services;Usagers;45 % (est.);100 % (2029);Semestriel;DGUR / IT;OBJ-3
+KPI-10;Nombre d'applications redondantes / Shadow IT actives;Rationalisation;4+;0 (2030);Annuel;Service IT;OBJ-1, OBJ-5

@@ -1,58 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-model-auah-gusi-2026" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
-  <name xml:lang="fr">AUAH — Urbanisation SI et Schéma Directeur (MEGA HOPEX Import)</name>
+  <name xml:lang="fr">AUAH — Urbanisation SI et Schéma Directeur 2027–2030 (ArchiMate 3.1)</name>
   <elements>
-    <element identifier="id-CAP-01" xsi:type="Capability">
-      <name xml:lang="fr">CAP-01 - Planification urbaine (SDAU, PA, PDAR, PZ)</name>
-      <documentation xml:lang="fr">Domaine: Planification | Importance: 5/5 | Maturité: 3/5 | Owner: DET / Div. Études</documentation>
+    <element identifier="id-GRP-ASIS" xsi:type="Grouping">
+      <name xml:lang="fr">Architecture Existante (As-Is 2026)</name>
+      <documentation xml:lang="fr">Portefeuille actuel de 14 applications (1 460 kMAD/an) et 12 flux dominés par les ruptures manuelles.</documentation>
+    </element>
+    <element identifier="id-GRP-TOBE" xsi:type="Grouping">
+      <name xml:lang="fr">Architecture Cible Urbanisée (To-Be 2030 — Scénario S2)</name>
+      <documentation xml:lang="fr">Socle hybride mutualisé MATNUHPV (Cloud DGSSI, API Gateway, BDU Vecteur, GED 43-20, IAM/SSO, BI).</documentation>
+    </element>
+    <element identifier="id-CAP-10" xsi:type="Capability">
+      <name xml:lang="fr">CAP-10 - Sécurité, conformité (Lois 09-08 / 05-20) &amp; continuité SI</name>
+      <documentation xml:lang="fr">Domaine: Support IT | Importance: 5/5 | Maturité: 1/5 | Écart: +4 | Owner: Service IT / RSSI</documentation>
     </element>
     <element identifier="id-CAP-02" xsi:type="Capability">
       <name xml:lang="fr">CAP-02 - Gestion foncière, cadastrale &amp; topographique (BDU)</name>
-      <documentation xml:lang="fr">Domaine: Foncier &amp; SIG | Importance: 5/5 | Maturité: 2/5 | Owner: DET / Div. Foncier &amp; Topo</documentation>
+      <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 5/5 | Maturité: 2/5 | Écart: +3 | Owner: DET / Foncier-Topo</documentation>
     </element>
     <element identifier="id-CAP-03" xsi:type="Capability">
       <name xml:lang="fr">CAP-03 - Instruction des autorisations (construire, lotir, morceler)</name>
-      <documentation xml:lang="fr">Domaine: Gestion Urbaine | Importance: 5/5 | Maturité: 2/5 | Owner: DGUR / Div. Gestion Urbaine</documentation>
-    </element>
-    <element identifier="id-CAP-04" xsi:type="Capability">
-      <name xml:lang="fr">CAP-04 - Délivrance des Notes de Renseignements (&lt;48h)</name>
-      <documentation xml:lang="fr">Domaine: Gestion Urbaine | Importance: 5/5 | Maturité: 3/5 | Owner: DET / Sce Topographie</documentation>
-    </element>
-    <element identifier="id-CAP-05" xsi:type="Capability">
-      <name xml:lang="fr">CAP-05 - Suivi des grands projets &amp; gestion des infractions (Loi 66-12)</name>
-      <documentation xml:lang="fr">Domaine: Gestion Urbaine | Importance: 4/5 | Maturité: 2/5 | Owner: DGUR / Sce Contrôle</documentation>
+      <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 5/5 | Maturité: 2/5 | Écart: +3 | Owner: DGUR / Instruction</documentation>
     </element>
     <element identifier="id-CAP-06" xsi:type="Capability">
       <name xml:lang="fr">CAP-06 - Relation usagers, e-services &amp; réclamations</name>
-      <documentation xml:lang="fr">Domaine: Relation Usagers | Importance: 5/5 | Maturité: 2/5 | Owner: Direction / DAAF</documentation>
-    </element>
-    <element identifier="id-CAP-07" xsi:type="Capability">
-      <name xml:lang="fr">CAP-07 - Gestion juridique, réglementaire &amp; contentieux</name>
-      <documentation xml:lang="fr">Domaine: Juridique | Importance: 4/5 | Maturité: 2/5 | Owner: DGUR / Div. Juridique</documentation>
+      <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 5/5 | Maturité: 2/5 | Écart: +3 | Owner: Direction / DAAF</documentation>
     </element>
     <element identifier="id-CAP-08" xsi:type="Capability">
       <name xml:lang="fr">CAP-08 - Veille territoriale, BI &amp; pilotage stratégique</name>
-      <documentation xml:lang="fr">Domaine: Pilotage | Importance: 4/5 | Maturité: 1/5 | Owner: Direction / Chargé Mission</documentation>
+      <documentation xml:lang="fr">Domaine: Pilotage | Importance: 4/5 | Maturité: 1/5 | Écart: +3 | Owner: Direction / Chargé de Mission</documentation>
+    </element>
+    <element identifier="id-CAP-01" xsi:type="Capability">
+      <name xml:lang="fr">CAP-01 - Planification urbaine (SDAU, PA, PDAR, PZ, CAUA)</name>
+      <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 5/5 | Maturité: 3/5 | Écart: +2 | Owner: DET / Div. Études</documentation>
+    </element>
+    <element identifier="id-CAP-04" xsi:type="Capability">
+      <name xml:lang="fr">CAP-04 - Délivrance des Notes de Renseignements (&lt; 24h cible / 48h légal)</name>
+      <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 5/5 | Maturité: 3/5 | Écart: +2 | Owner: DET / Topographie</documentation>
+    </element>
+    <element identifier="id-CAP-05" xsi:type="Capability">
+      <name xml:lang="fr">CAP-05 - Suivi des grands projets &amp; infractions (Loi 66-12)</name>
+      <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 4/5 | Maturité: 2/5 | Écart: +2 | Owner: DGUR / Contrôle</documentation>
+    </element>
+    <element identifier="id-CAP-07" xsi:type="Capability">
+      <name xml:lang="fr">CAP-07 - Gestion juridique, réglementaire &amp; contentieux</name>
+      <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 4/5 | Maturité: 2/5 | Écart: +2 | Owner: DGUR / Juridique</documentation>
     </element>
     <element identifier="id-CAP-09" xsi:type="Capability">
       <name xml:lang="fr">CAP-09 - Fonctions support (RH, Budget, Marchés, GEC, Archives)</name>
-      <documentation xml:lang="fr">Domaine: Support | Importance: 3/5 | Maturité: 2/5 | Owner: DAAF</documentation>
-    </element>
-    <element identifier="id-CAP-10" xsi:type="Capability">
-      <name xml:lang="fr">CAP-10 - Sécurité, conformité (09-08/05-20) &amp; continuité SI</name>
-      <documentation xml:lang="fr">Domaine: Socle SI | Importance: 5/5 | Maturité: 1/5 | Owner: Service IT / RSSI</documentation>
+      <documentation xml:lang="fr">Domaine: Support | Importance: 3/5 | Maturité: 2/5 | Écart: +1 | Owner: DAAF</documentation>
     </element>
     <element identifier="id-PROC-01" xsi:type="BusinessProcess">
       <name xml:lang="fr">P01 - Instruction des autorisations d'urbanisme</name>
     </element>
     <element identifier="id-PROC-02" xsi:type="BusinessProcess">
-      <name xml:lang="fr">P02 - Délivrance Note de Renseignements (&lt;48h)</name>
+      <name xml:lang="fr">P02 - Délivrance Note de Renseignements (&lt; 24h cible / 48h légal)</name>
     </element>
     <element identifier="id-PROC-03" xsi:type="BusinessProcess">
-      <name xml:lang="fr">P03 - Planification urbaine (PA, SDAU, PDAR, PZ)</name>
+      <name xml:lang="fr">P03 - Planification urbaine (PA, SDAU, PDAR, PZ, CAUA)</name>
     </element>
     <element identifier="id-PROC-04" xsi:type="BusinessProcess">
-      <name xml:lang="fr">P04 - Gestion foncière, cadastrale &amp; topographique</name>
+      <name xml:lang="fr">P04 - Gestion foncière, cadastrale &amp; topographique (BDU)</name>
     </element>
     <element identifier="id-PROC-05" xsi:type="BusinessProcess">
       <name xml:lang="fr">P05 - Suivi grands projets &amp; infractions (Loi 66-12)</name>
@@ -64,190 +72,285 @@
       <name xml:lang="fr">P07 - Support administratif, budget, marchés &amp; RH</name>
     </element>
     <element identifier="id-APP-01" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">URB_Instruction_Rokhas (ROKHAS (rokhas.ma))</name>
-      <documentation xml:lang="fr">TIME: Investir | 6R: Conserver | Valeur: 5/5 | Qualité: 3/5 | Coût: 0 kMAD/an | Zone POS: Zone Échange</documentation>
+      <name xml:lang="fr">[As-Is] URB_Instruction_Rokhas (ROKHAS (rokhas.ma))</name>
+      <documentation xml:lang="fr">TIME: Investir | 6R: Conserver | Valeur: 5/5 | Qualité: 3/5 | Risque: 4/5 | Coût: 0 kMAD/an | Zone POS: Zone Échange | Preuve: Fait vérifié</documentation>
     </element>
     <element identifier="id-APP-02" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SIG_BDU_ArcGIS (ArcGIS Enterprise / Desktop + PostGIS (BDU))</name>
-      <documentation xml:lang="fr">TIME: Investir | 6R: Replateformer | Valeur: 5/5 | Qualité: 3/5 | Coût: 320 kMAD/an | Zone POS: Zone Référentiel</documentation>
+      <name xml:lang="fr">[As-Is] SIG_BDU_ArcGIS (ArcGIS Enterprise + PostGIS (BDU))</name>
+      <documentation xml:lang="fr">TIME: Investir | 6R: Replateformer | Valeur: 5/5 | Qualité: 3/5 | Risque: 3/5 | Coût: 320 kMAD/an | Zone POS: Zone Référentiel | Preuve: Donnée déclarative</documentation>
     </element>
     <element identifier="id-APP-03" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SIG_DAO_AutoCAD (AutoCAD / AutoCAD Map 3D)</name>
-      <documentation xml:lang="fr">TIME: Investir | 6R: Conserver | Valeur: 4/5 | Qualité: 3/5 | Coût: 110 kMAD/an | Zone POS: Zone Opération</documentation>
+      <name xml:lang="fr">[As-Is] SIG_DAO_AutoCAD (AutoCAD Map 3D)</name>
+      <documentation xml:lang="fr">TIME: Investir | 6R: Conserver | Valeur: 4/5 | Qualité: 3/5 | Risque: 2/5 | Coût: 110 kMAD/an | Zone POS: Zone Opération | Preuve: Donnée déclarative</documentation>
     </element>
     <element identifier="id-APP-04" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">EXG_Portail_AUAH (Portail Web &amp; E-Services AUAH (auah.ma))</name>
-      <documentation xml:lang="fr">TIME: Migrer | 6R: Refondre | Valeur: 5/5 | Qualité: 2/5 | Coût: 140 kMAD/an | Zone POS: Zone Échange</documentation>
+      <name xml:lang="fr">[As-Is] EXG_Portail_AUAH (Portail institutionnel auah.ma)</name>
+      <documentation xml:lang="fr">TIME: Migrer | 6R: Refondre | Valeur: 5/5 | Qualité: 2/5 | Risque: 3/5 | Coût: 140 kMAD/an | Zone POS: Zone Échange | Preuve: Fait vérifié</documentation>
     </element>
     <element identifier="id-APP-05" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">URB_NoteRens_ENote (Module E-Note &amp; Géoportail Local)</name>
-      <documentation xml:lang="fr">TIME: Migrer | 6R: Refondre | Valeur: 5/5 | Qualité: 2/5 | Coût: 90 kMAD/an | Zone POS: Zone Opération</documentation>
+      <name xml:lang="fr">[As-Is] URB_NoteRens_ENote (Module E-Note (Note de Renseignement))</name>
+      <documentation xml:lang="fr">TIME: Migrer | 6R: Refondre | Valeur: 5/5 | Qualité: 2/5 | Risque: 4/5 | Coût: 90 kMAD/an | Zone POS: Zone Opération | Preuve: Donnée déclarative</documentation>
     </element>
     <element identifier="id-APP-06" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">URB_Suivi_Interne (SI Métier Interne AUAH (Suivi dossiers, Études, Infractions, Facturation))</name>
-      <documentation xml:lang="fr">TIME: Migrer | 6R: Racheter | Valeur: 5/5 | Qualité: 2/5 | Coût: 260 kMAD/an | Zone POS: Zone Opération</documentation>
+      <name xml:lang="fr">[As-Is] URB_Suivi_Interne (SI Métier Interne (Suivi Instruction / 9 modules))</name>
+      <documentation xml:lang="fr">TIME: Migrer | 6R: Racheter | Valeur: 5/5 | Qualité: 2/5 | Risque: 4/5 | Coût: 260 kMAD/an | Zone POS: Zone Opération | Preuve: Hypothèse à valider</documentation>
     </element>
     <element identifier="id-APP-07" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">EXG_Geoportail_Taamir (TAAMIR (taamir.gov.ma))</name>
-      <documentation xml:lang="fr">TIME: Migrer | 6R: Conserver | Valeur: 4/5 | Qualité: 2/5 | Coût: 0 kMAD/an | Zone POS: Zone Échange</documentation>
+      <name xml:lang="fr">[As-Is] EXG_Geoportail_Taamir (TAAMIR (taamir.gov.ma))</name>
+      <documentation xml:lang="fr">TIME: Migrer | 6R: Conserver | Valeur: 4/5 | Qualité: 2/5 | Risque: 3/5 | Coût: 0 kMAD/an | Zone POS: Zone Échange | Preuve: Fait vérifié</documentation>
     </element>
     <element identifier="id-APP-08" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">EXG_Reclamation_Chikaya (CHIKAYA (chikaya.ma))</name>
-      <documentation xml:lang="fr">TIME: Tolérer | 6R: Conserver | Valeur: 3/5 | Qualité: 3/5 | Coût: 0 kMAD/an | Zone POS: Zone Échange</documentation>
+      <name xml:lang="fr">[As-Is] EXG_Reclamation_Chikaya (CHIKAYA (chikaya.ma))</name>
+      <documentation xml:lang="fr">TIME: Tolérer | 6R: Conserver | Valeur: 3/5 | Qualité: 3/5 | Risque: 2/5 | Coût: 0 kMAD/an | Zone POS: Zone Échange | Preuve: Fait vérifié</documentation>
     </element>
     <element identifier="id-APP-09" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SUP_Courrier_GEC (Bureau d'Ordre Électronique / GEC)</name>
-      <documentation xml:lang="fr">TIME: Investir | 6R: Replateformer | Valeur: 4/5 | Qualité: 3/5 | Coût: 85 kMAD/an | Zone POS: Zone Ressources</documentation>
+      <name xml:lang="fr">[As-Is] SUP_Courrier_GEC (Bureau d'Ordre / GEC)</name>
+      <documentation xml:lang="fr">TIME: Investir | 6R: Replateformer | Valeur: 4/5 | Qualité: 3/5 | Risque: 3/5 | Coût: 85 kMAD/an | Zone POS: Zone Ressources | Preuve: Donnée déclarative</documentation>
     </element>
     <element identifier="id-APP-10" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SUP_Archives_GED (Archivage Électronique &amp; Dossiers Numérisés)</name>
-      <documentation xml:lang="fr">TIME: Migrer | 6R: Racheter | Valeur: 4/5 | Qualité: 1/5 | Coût: 70 kMAD/an | Zone POS: Zone Ressources</documentation>
+      <name xml:lang="fr">[As-Is] SUP_Archives_GED (Archives / GED locale)</name>
+      <documentation xml:lang="fr">TIME: Migrer | 6R: Racheter | Valeur: 4/5 | Qualité: 1/5 | Risque: 5/5 | Coût: 70 kMAD/an | Zone POS: Zone Ressources | Preuve: Hypothèse à valider</documentation>
     </element>
     <element identifier="id-APP-11" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SUP_Finance_Compta (Gestion Budgétaire, Comptable &amp; Marchés)</name>
-      <documentation xml:lang="fr">TIME: Migrer | 6R: Racheter | Valeur: 4/5 | Qualité: 2/5 | Coût: 180 kMAD/an | Zone POS: Zone Ressources</documentation>
+      <name xml:lang="fr">[As-Is] SUP_Finance_Compta (Gestion Budget, Comptabilité &amp; Marchés)</name>
+      <documentation xml:lang="fr">TIME: Migrer | 6R: Racheter | Valeur: 4/5 | Qualité: 2/5 | Risque: 3/5 | Coût: 180 kMAD/an | Zone POS: Zone Ressources | Preuve: Hypothèse à valider</documentation>
     </element>
     <element identifier="id-APP-12" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SUP_RH_Paie (Gestion RH &amp; Paie (50 agents))</name>
-      <documentation xml:lang="fr">TIME: Éliminer | 6R: Racheter | Valeur: 3/5 | Qualité: 2/5 | Coût: 95 kMAD/an | Zone POS: Zone Ressources</documentation>
+      <name xml:lang="fr">[As-Is] SUP_RH_Paie (Gestion RH &amp; Paie)</name>
+      <documentation xml:lang="fr">TIME: Éliminer | 6R: Racheter | Valeur: 3/5 | Qualité: 2/5 | Risque: 3/5 | Coût: 95 kMAD/an | Zone POS: Zone Ressources | Preuve: Hypothèse à valider</documentation>
     </element>
     <element identifier="id-APP-13" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SUP_Messagerie_Collab (Messagerie &amp; Outils Collaboratifs)</name>
-      <documentation xml:lang="fr">TIME: Éliminer | 6R: Racheter | Valeur: 3/5 | Qualité: 2/5 | Coût: 65 kMAD/an | Zone POS: Zone Ressources</documentation>
+      <name xml:lang="fr">[As-Is] SUP_Messagerie_Collab (Messagerie &amp; Collaboration)</name>
+      <documentation xml:lang="fr">TIME: Éliminer | 6R: Racheter | Valeur: 3/5 | Qualité: 2/5 | Risque: 4/5 | Coût: 65 kMAD/an | Zone POS: Zone Ressources | Preuve: Donnée déclarative</documentation>
     </element>
     <element identifier="id-APP-14" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">URB_Shadow_Bureautique (Outils Bureautiques &amp; Registres Manuels (Excel / Registres papier))</name>
-      <documentation xml:lang="fr">TIME: Éliminer | 6R: Retirer | Valeur: 2/5 | Qualité: 1/5 | Coût: 45 kMAD/an | Zone POS: Retiré (Éliminé)</documentation>
+      <name xml:lang="fr">[As-Is] URB_Shadow_Bureautique (Registres Excel / Papier (Shadow IT))</name>
+      <documentation xml:lang="fr">TIME: Éliminer | 6R: Retirer | Valeur: 2/5 | Qualité: 1/5 | Risque: 5/5 | Coût: 45 kMAD/an | Zone POS: Décommissionné | Preuve: Fait vérifié</documentation>
     </element>
     <element identifier="id-TOBE-ESB" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SOC_Integration_APIGW_ESB (Plateforme API &amp; Bus d'échanges)</name>
-      <documentation xml:lang="fr">Brique structurante de l'architecture cible To-Be</documentation>
+      <name xml:lang="fr">[To-Be] SOC_Integration_APIGW_ESB (Passerelle API &amp; Bus d'échanges)</name>
+      <documentation xml:lang="fr">Proposition d'architecture cible (Scénario S2 — Horizon 2030)</documentation>
     </element>
     <element identifier="id-TOBE-IAM" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SOC_Securite_IAM_SSO (Keycloak / MFA / Annuaire unifié)</name>
-      <documentation xml:lang="fr">Brique structurante de l'architecture cible To-Be</documentation>
+      <name xml:lang="fr">[To-Be] SOC_Securite_IAM_SSO (Keycloak / OIDC / MFA)</name>
+      <documentation xml:lang="fr">Proposition d'architecture cible (Scénario S2 — Horizon 2030)</documentation>
     </element>
     <element identifier="id-TOBE-MDM" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SIG_RefFoncier_BDU_Vecteur (Référentiel Foncier &amp; Parcellaire Unique)</name>
-      <documentation xml:lang="fr">Brique structurante de l'architecture cible To-Be</documentation>
+      <name xml:lang="fr">[To-Be] SIG_RefFoncier_BDU_Vecteur (Référentiel Foncier &amp; Parcellaire Unique)</name>
+      <documentation xml:lang="fr">Proposition d'architecture cible (Scénario S2 — Horizon 2030)</documentation>
     </element>
     <element identifier="id-TOBE-GED" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">SUP_GED_SAE_Parapheur (GED Normée &amp; Signature Loi 43-20)</name>
-      <documentation xml:lang="fr">Brique structurante de l'architecture cible To-Be</documentation>
+      <name xml:lang="fr">[To-Be] SUP_GED_SAE_Parapheur (GED NF Z42-013 &amp; Signature Loi 43-20)</name>
+      <documentation xml:lang="fr">Proposition d'architecture cible (Scénario S2 — Horizon 2030)</documentation>
     </element>
     <element identifier="id-TOBE-BI" xsi:type="ApplicationComponent">
-      <name xml:lang="fr">DEC_VeilleUrbaine_DWH_BI (Entrepôt de Données &amp; Tableaux de Bord)</name>
-      <documentation xml:lang="fr">Brique structurante de l'architecture cible To-Be</documentation>
+      <name xml:lang="fr">[To-Be] DEC_VeilleUrbaine_DWH_BI (Entrepôt DWH &amp; Veille Imagerie 10 m)</name>
+      <documentation xml:lang="fr">Proposition d'architecture cible (Scénario S2 — Horizon 2030)</documentation>
+    </element>
+    <element identifier="id-TOBE-ERP" xsi:type="ApplicationComponent">
+      <name xml:lang="fr">[To-Be] SUP_ERP_SIRH_Mutualise (ERP Budget, Marchés &amp; SIRH Réseau)</name>
+      <documentation xml:lang="fr">Proposition d'architecture cible (Scénario S2 — Horizon 2030)</documentation>
     </element>
     <element identifier="id-DATA-01" xsi:type="DataObject">
       <name xml:lang="fr">Dossier d'autorisation (ROKHAS / Instruction)</name>
     </element>
     <element identifier="id-DATA-02" xsi:type="DataObject">
-      <name xml:lang="fr">Parcelle &amp; Titre Foncier (Lambert Maroc / ANCFCC)</name>
+      <name xml:lang="fr">Parcelle &amp; Titre Foncier (ID_Parcelle_BDU / Lambert Maroc / ANCFCC)</name>
     </element>
     <element identifier="id-DATA-03" xsi:type="DataObject">
-      <name xml:lang="fr">Document d'Urbanisme (PA, SDAU, CAUA Vecteur)</name>
+      <name xml:lang="fr">Document d'Urbanisme (PA Vecteur, SDAU, CAUA Sismique)</name>
     </element>
     <element identifier="id-DATA-04" xsi:type="DataObject">
-      <name xml:lang="fr">Note de Renseignement Urbanistique (PDF signé)</name>
+      <name xml:lang="fr">Note de Renseignement Urbanistique (PDF signé Loi 43-20 + QR)</name>
     </element>
     <element identifier="id-DATA-05" xsi:type="DataObject">
-      <name xml:lang="fr">Données Usagers &amp; Identités (Loi 09-08 CNDP)</name>
+      <name xml:lang="fr">Données Usagers &amp; Identités (Registre CNDP Loi 09-08)</name>
     </element>
     <element identifier="id-TECH-01" xsi:type="Node">
-      <name xml:lang="fr">As-Is : Serveurs On-Premise AUAH (Salle non normée)</name>
+      <name xml:lang="fr">[As-Is] Serveurs On-Premise AUAH (Salle locale non normée, 0 PRA)</name>
     </element>
     <element identifier="id-TECH-02" xsi:type="Node">
-      <name xml:lang="fr">To-Be : Cloud Souverain Mutualisé MATNUHPV (Conforme DGSSI Loi 05-20)</name>
+      <name xml:lang="fr">[To-Be] Cloud Souverain Mutualisé MATNUHPV (Qualifié DGSSI Loi 05-20)</name>
     </element>
     <element identifier="id-TECH-03" xsi:type="Node">
-      <name xml:lang="fr">To-Be : Site PRA &amp; Sauvegarde Externalisée (RTO &lt;= 4h, RPO &lt;= 1h)</name>
+      <name xml:lang="fr">[To-Be] Site PRA Distant Hors Zone Sismique (RTO &lt;= 4h, RPO &lt;= 1h)</name>
     </element>
   </elements>
   <relationships>
     <relationship identifier="id-rel-001" source="id-APP-01" target="id-APP-06" xsi:type="Flow">
-      <name xml:lang="fr">F01: Dossiers d'instruction &amp; avis [MANUEL]</name>
+      <name xml:lang="fr">F01: Dossiers d'autorisation (métadonnées) [MANUEL]</name>
     </relationship>
     <relationship identifier="id-rel-002" source="id-APP-01" target="id-APP-02" xsi:type="Flow">
-      <name xml:lang="fr">F02: Localisation / emprise projets autorisés [MANUEL]</name>
+      <name xml:lang="fr">F02: Localisation / emprise projets SIG [MANUEL]</name>
     </relationship>
     <relationship identifier="id-rel-003" source="id-APP-03" target="id-APP-02" xsi:type="Flow">
-      <name xml:lang="fr">F03: Plans topo &amp; PA (DWG -&gt; SHP) [FICHIER]</name>
+      <name xml:lang="fr">F03: Plans DWG (BET / Topo) → BDU [FICHIER]</name>
     </relationship>
     <relationship identifier="id-rel-004" source="id-APP-02" target="id-APP-05" xsi:type="Flow">
-      <name xml:lang="fr">F04: Couches PA / Zonage pour NR [SEMI-AUTO]</name>
+      <name xml:lang="fr">F04: Couches PA / CAUA pour Notes Rens. [FICHIER]</name>
     </relationship>
     <relationship identifier="id-rel-005" source="id-APP-04" target="id-APP-05" xsi:type="Flow">
-      <name xml:lang="fr">F05: Demandes de Note de Renseignement [AUTO]</name>
+      <name xml:lang="fr">F05: Demandes E-Note usagers [AUTO]</name>
     </relationship>
     <relationship identifier="id-rel-006" source="id-APP-04" target="id-APP-06" xsi:type="Flow">
-      <name xml:lang="fr">F06: Paiements CB &amp; pré-instructions [FICHIER]</name>
+      <name xml:lang="fr">F06: Formulaires e-services usagers [SEMI-AUTO]</name>
     </relationship>
     <relationship identifier="id-rel-007" source="id-APP-02" target="id-APP-07" xsi:type="Flow">
-      <name xml:lang="fr">F07: Plans d'Aménagement homologués [FICHIER]</name>
+      <name xml:lang="fr">F07: Plans d'Aménagement → TAAMIR [FICHIER]</name>
     </relationship>
     <relationship identifier="id-rel-008" source="id-APP-08" target="id-APP-14" xsi:type="Flow">
-      <name xml:lang="fr">F08: Réclamations citoyennes [MANUEL]</name>
+      <name xml:lang="fr">F08: Réclamations citoyennes Chikaya [MANUEL]</name>
     </relationship>
     <relationship identifier="id-rel-009" source="id-APP-06" target="id-APP-11" xsi:type="Flow">
-      <name xml:lang="fr">F09: États de facturation / redevances [MANUEL]</name>
+      <name xml:lang="fr">F09: Ordres de recette &amp; facturation [MANUEL]</name>
     </relationship>
     <relationship identifier="id-rel-010" source="id-APP-06" target="id-APP-14" xsi:type="Flow">
-      <name xml:lang="fr">F10: Indicateurs et statistiques tutelle [MANUEL]</name>
+      <name xml:lang="fr">F10: Statistiques &amp; tableaux de bord [MANUEL]</name>
     </relationship>
     <relationship identifier="id-rel-011" source="id-APP-09" target="id-APP-10" xsi:type="Flow">
-      <name xml:lang="fr">F11: Courriers &amp; autorisations à archiver [MANUEL]</name>
+      <name xml:lang="fr">F11: Courriers &amp; pièces vers archives [MANUEL]</name>
     </relationship>
     <relationship identifier="id-rel-012" source="id-APP-12" target="id-APP-11" xsi:type="Flow">
-      <name xml:lang="fr">F12: Écritures de paie (50 agents) [FICHIER]</name>
+      <name xml:lang="fr">F12: États de paie &amp; engagements budget [FICHIER]</name>
     </relationship>
     <relationship identifier="id-rel-013" source="id-TOBE-ESB" target="id-APP-01" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
     </relationship>
     <relationship identifier="id-rel-014" source="id-TOBE-ESB" target="id-APP-02" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
     </relationship>
     <relationship identifier="id-rel-015" source="id-TOBE-ESB" target="id-APP-04" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
     </relationship>
     <relationship identifier="id-rel-016" source="id-TOBE-ESB" target="id-APP-07" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
     </relationship>
     <relationship identifier="id-rel-017" source="id-TOBE-ESB" target="id-APP-08" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
     </relationship>
     <relationship identifier="id-rel-018" source="id-TOBE-ESB" target="id-TOBE-MDM" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
     </relationship>
     <relationship identifier="id-rel-019" source="id-TOBE-ESB" target="id-TOBE-GED" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
     </relationship>
     <relationship identifier="id-rel-020" source="id-TOBE-ESB" target="id-TOBE-BI" xsi:type="Serving">
-      <name xml:lang="fr">Interface API REST sécurisée (To-Be)</name>
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
+    </relationship>
+    <relationship identifier="id-rel-021" source="id-TOBE-ESB" target="id-TOBE-ERP" xsi:type="Serving">
+      <name xml:lang="fr">Contrat API REST / OGC sécurisé (To-Be)</name>
+    </relationship>
+    <relationship identifier="id-rel-022" source="id-TOBE-IAM" target="id-TOBE-ESB" xsi:type="Serving">
+      <name xml:lang="fr">Fédération SSO / MFA (OIDC)</name>
+    </relationship>
+    <relationship identifier="id-rel-023" source="id-TOBE-IAM" target="id-TOBE-MDM" xsi:type="Serving">
+      <name xml:lang="fr">Fédération SSO / MFA (OIDC)</name>
+    </relationship>
+    <relationship identifier="id-rel-024" source="id-TOBE-IAM" target="id-TOBE-GED" xsi:type="Serving">
+      <name xml:lang="fr">Fédération SSO / MFA (OIDC)</name>
+    </relationship>
+    <relationship identifier="id-rel-025" source="id-TOBE-IAM" target="id-TOBE-BI" xsi:type="Serving">
+      <name xml:lang="fr">Fédération SSO / MFA (OIDC)</name>
+    </relationship>
+    <relationship identifier="id-rel-026" source="id-TOBE-IAM" target="id-TOBE-ERP" xsi:type="Serving">
+      <name xml:lang="fr">Fédération SSO / MFA (OIDC)</name>
+    </relationship>
+    <relationship identifier="id-rel-027" source="id-PROC-01" target="id-CAP-03" xsi:type="Realization">
+      <name xml:lang="fr">Réalise la capacité métier</name>
+    </relationship>
+    <relationship identifier="id-rel-028" source="id-PROC-02" target="id-CAP-04" xsi:type="Realization">
+      <name xml:lang="fr">Réalise la capacité métier</name>
+    </relationship>
+    <relationship identifier="id-rel-029" source="id-PROC-03" target="id-CAP-01" xsi:type="Realization">
+      <name xml:lang="fr">Réalise la capacité métier</name>
+    </relationship>
+    <relationship identifier="id-rel-030" source="id-PROC-04" target="id-CAP-02" xsi:type="Realization">
+      <name xml:lang="fr">Réalise la capacité métier</name>
+    </relationship>
+    <relationship identifier="id-rel-031" source="id-PROC-05" target="id-CAP-05" xsi:type="Realization">
+      <name xml:lang="fr">Réalise la capacité métier</name>
+    </relationship>
+    <relationship identifier="id-rel-032" source="id-PROC-06" target="id-CAP-06" xsi:type="Realization">
+      <name xml:lang="fr">Réalise la capacité métier</name>
+    </relationship>
+    <relationship identifier="id-rel-033" source="id-PROC-07" target="id-CAP-09" xsi:type="Realization">
+      <name xml:lang="fr">Réalise la capacité métier</name>
+    </relationship>
+    <relationship identifier="id-rel-034" source="id-TECH-02" target="id-TOBE-ESB" xsi:type="Serving">
+      <name xml:lang="fr">Hébergement Cloud Souverain DGSSI</name>
+    </relationship>
+    <relationship identifier="id-rel-035" source="id-TECH-02" target="id-TOBE-IAM" xsi:type="Serving">
+      <name xml:lang="fr">Hébergement Cloud Souverain DGSSI</name>
+    </relationship>
+    <relationship identifier="id-rel-036" source="id-TECH-02" target="id-TOBE-MDM" xsi:type="Serving">
+      <name xml:lang="fr">Hébergement Cloud Souverain DGSSI</name>
+    </relationship>
+    <relationship identifier="id-rel-037" source="id-TECH-02" target="id-TOBE-GED" xsi:type="Serving">
+      <name xml:lang="fr">Hébergement Cloud Souverain DGSSI</name>
+    </relationship>
+    <relationship identifier="id-rel-038" source="id-TECH-02" target="id-TOBE-BI" xsi:type="Serving">
+      <name xml:lang="fr">Hébergement Cloud Souverain DGSSI</name>
+    </relationship>
+    <relationship identifier="id-rel-039" source="id-TECH-02" target="id-TOBE-ERP" xsi:type="Serving">
+      <name xml:lang="fr">Hébergement Cloud Souverain DGSSI</name>
+    </relationship>
+    <relationship identifier="id-rel-040" source="id-TECH-03" target="id-TECH-02" xsi:type="Serving">
+      <name xml:lang="fr">Réplication PRA (RTO &lt;= 4h / RPO &lt;= 1h)</name>
+    </relationship>
+    <relationship identifier="id-rel-041" source="id-TOBE-MDM" target="id-DATA-02" xsi:type="Access">
+      <name xml:lang="fr">Source maître parcellaire</name>
+    </relationship>
+    <relationship identifier="id-rel-042" source="id-TOBE-MDM" target="id-DATA-03" xsi:type="Access">
+      <name xml:lang="fr">Source maître PA &amp; CAUA</name>
+    </relationship>
+    <relationship identifier="id-rel-043" source="id-TOBE-GED" target="id-DATA-04" xsi:type="Access">
+      <name xml:lang="fr">Archivage probant 10 ans</name>
+    </relationship>
+    <relationship identifier="id-rel-044" source="id-TOBE-IAM" target="id-DATA-05" xsi:type="Access">
+      <name xml:lang="fr">Gestion identités CNDP</name>
     </relationship>
   </relationships>
   <views>
     <diagrams>
+      <view identifier="id-view-auah-asis" xsi:type="Diagram">
+        <name xml:lang="fr">Vue 1 — Architecture Existante As-Is (Silos &amp; Serveurs Locaux)</name>
+        <node identifier="id-vasis-nat-0" elementRef="id-APP-01" xsi:type="Element" x="60" y="30" w="220" h="60"/>
+        <node identifier="id-vasis-nat-1" elementRef="id-APP-07" xsi:type="Element" x="380" y="30" w="220" h="60"/>
+        <node identifier="id-vasis-nat-2" elementRef="id-APP-08" xsi:type="Element" x="700" y="30" w="220" h="60"/>
+        <node identifier="id-vasis-met-0" elementRef="id-APP-02" xsi:type="Element" x="30" y="135" w="175" h="65"/>
+        <node identifier="id-vasis-met-1" elementRef="id-APP-03" xsi:type="Element" x="225" y="135" w="175" h="65"/>
+        <node identifier="id-vasis-met-2" elementRef="id-APP-04" xsi:type="Element" x="420" y="135" w="175" h="65"/>
+        <node identifier="id-vasis-met-3" elementRef="id-APP-05" xsi:type="Element" x="615" y="135" w="175" h="65"/>
+        <node identifier="id-vasis-met-4" elementRef="id-APP-06" xsi:type="Element" x="810" y="135" w="175" h="65"/>
+        <node identifier="id-vasis-sup-0" elementRef="id-APP-09" xsi:type="Element" x="20" y="245" w="150" h="65"/>
+        <node identifier="id-vasis-sup-1" elementRef="id-APP-10" xsi:type="Element" x="185" y="245" w="150" h="65"/>
+        <node identifier="id-vasis-sup-2" elementRef="id-APP-11" xsi:type="Element" x="350" y="245" w="150" h="65"/>
+        <node identifier="id-vasis-sup-3" elementRef="id-APP-12" xsi:type="Element" x="515" y="245" w="150" h="65"/>
+        <node identifier="id-vasis-sup-4" elementRef="id-APP-13" xsi:type="Element" x="680" y="245" w="150" h="65"/>
+        <node identifier="id-vasis-sup-5" elementRef="id-APP-14" xsi:type="Element" x="845" y="245" w="150" h="65"/>
+        <node identifier="id-vasis-tech" elementRef="id-TECH-01" xsi:type="Element" x="40" y="355" w="940" h="60"/>
+      </view>
       <view identifier="id-view-auah-tobe" xsi:type="Diagram">
-        <name xml:lang="fr">AUAH — Architecture Cible 4 Couches (Stratégie, Métier, Applicatif, Technique)</name>
+        <name xml:lang="fr">Vue 2 — Architecture Cible To-Be 4 Couches (Scénario S2)</name>
         <node identifier="id-vn-cap-0" elementRef="id-CAP-10" xsi:type="Element" x="40" y="30" w="180" h="60"/>
         <node identifier="id-vn-cap-1" elementRef="id-CAP-02" xsi:type="Element" x="240" y="30" w="180" h="60"/>
         <node identifier="id-vn-cap-2" elementRef="id-CAP-03" xsi:type="Element" x="440" y="30" w="180" h="60"/>
         <node identifier="id-vn-cap-3" elementRef="id-CAP-06" xsi:type="Element" x="640" y="30" w="180" h="60"/>
         <node identifier="id-vn-cap-4" elementRef="id-CAP-08" xsi:type="Element" x="840" y="30" w="180" h="60"/>
-        <node identifier="id-vn-proc-0" elementRef="id-PROC-01" xsi:type="Element" x="40" y="130" w="180" h="60"/>
-        <node identifier="id-vn-proc-1" elementRef="id-PROC-02" xsi:type="Element" x="240" y="130" w="180" h="60"/>
-        <node identifier="id-vn-proc-2" elementRef="id-PROC-03" xsi:type="Element" x="440" y="130" w="180" h="60"/>
-        <node identifier="id-vn-proc-3" elementRef="id-PROC-04" xsi:type="Element" x="640" y="130" w="180" h="60"/>
-        <node identifier="id-vn-proc-4" elementRef="id-PROC-06" xsi:type="Element" x="840" y="130" w="180" h="60"/>
-        <node identifier="id-vn-esb" elementRef="id-TOBE-ESB" xsi:type="Element" x="40" y="230" w="980" h="55"/>
-        <node identifier="id-vn-app-0" elementRef="id-APP-01" xsi:type="Element" x="40" y="325" w="180" h="65"/>
-        <node identifier="id-vn-app-1" elementRef="id-APP-02" xsi:type="Element" x="240" y="325" w="180" h="65"/>
-        <node identifier="id-vn-app-2" elementRef="id-TOBE-MDM" xsi:type="Element" x="440" y="325" w="180" h="65"/>
-        <node identifier="id-vn-app-3" elementRef="id-TOBE-GED" xsi:type="Element" x="640" y="325" w="180" h="65"/>
-        <node identifier="id-vn-app-4" elementRef="id-TOBE-BI" xsi:type="Element" x="840" y="325" w="180" h="65"/>
-        <node identifier="id-vn-tech-1" elementRef="id-TECH-02" xsi:type="Element" x="40" y="430" w="640" h="60"/>
-        <node identifier="id-vn-tech-2" elementRef="id-TECH-03" xsi:type="Element" x="710" y="430" w="310" h="60"/>
+        <node identifier="id-vn-proc-0" elementRef="id-PROC-01" xsi:type="Element" x="40" y="125" w="180" h="60"/>
+        <node identifier="id-vn-proc-1" elementRef="id-PROC-02" xsi:type="Element" x="240" y="125" w="180" h="60"/>
+        <node identifier="id-vn-proc-2" elementRef="id-PROC-03" xsi:type="Element" x="440" y="125" w="180" h="60"/>
+        <node identifier="id-vn-proc-3" elementRef="id-PROC-04" xsi:type="Element" x="640" y="125" w="180" h="60"/>
+        <node identifier="id-vn-proc-4" elementRef="id-PROC-06" xsi:type="Element" x="840" y="125" w="180" h="60"/>
+        <node identifier="id-vn-esb" elementRef="id-TOBE-ESB" xsi:type="Element" x="40" y="220" w="660" h="55"/>
+        <node identifier="id-vn-iam" elementRef="id-TOBE-IAM" xsi:type="Element" x="720" y="220" w="300" h="55"/>
+        <node identifier="id-vn-app-0" elementRef="id-APP-01" xsi:type="Element" x="40" y="310" w="180" h="65"/>
+        <node identifier="id-vn-app-1" elementRef="id-TOBE-MDM" xsi:type="Element" x="240" y="310" w="180" h="65"/>
+        <node identifier="id-vn-app-2" elementRef="id-TOBE-GED" xsi:type="Element" x="440" y="310" w="180" h="65"/>
+        <node identifier="id-vn-app-3" elementRef="id-TOBE-ERP" xsi:type="Element" x="640" y="310" w="180" h="65"/>
+        <node identifier="id-vn-app-4" elementRef="id-TOBE-BI" xsi:type="Element" x="840" y="310" w="180" h="65"/>
+        <node identifier="id-vn-tech-1" elementRef="id-TECH-02" xsi:type="Element" x="40" y="415" w="640" h="60"/>
+        <node identifier="id-vn-tech-2" elementRef="id-TECH-03" xsi:type="Element" x="710" y="415" w="310" h="60"/>
       </view>
     </diagrams>
   </views>
