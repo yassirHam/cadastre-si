@@ -61,13 +61,15 @@ def main():
         f"{len(app_ids)} applications",
     )
 
-    # 2. Capabilities & Gap formula
+    # 2. Capabilities & Gap formula (negative, zero, and positive gaps are all mathematically valid)
     cap_ids = [c["code"] for c in D["capabilities"]]
     cap_ok = len(cap_ids) == 10 and len(set(cap_ids)) == 10 and all(
-        1 <= c["importance"] <= 5 and 1 <= c["maturity"] <= 5 and (c["importance"] - c["maturity"]) >= 0
+        1 <= c["importance"] <= 5
+        and 1 <= c["maturity"] <= 5
+        and -4 <= (c["importance"] - c["maturity"]) <= 4
         for c in D["capabilities"]
     )
-    check("QA-02", "Capacités métier (10) & formule Écart = Importance - Maturité", cap_ok, f"{len(cap_ids)} capacités")
+    check("QA-02", "Capacités métier (10) & formule Écart = Importance - Maturité (écarts négatifs autorisés)", cap_ok, f"{len(cap_ids)} capacités")
 
     # 3. Flow endpoints & distribution
     app_set = set(app_ids)
@@ -119,15 +121,23 @@ def main():
         f"bad_deps={bad_deps}, cycle={has_cycle}, missing_fields={missing_fields}",
     )
 
-    # 5. RACI single Accountable (A) on BOTH project and governance matrices
-    def count_a(row, keys):
-        return sum(1 for k in keys if "A" in str(row.get(k, "")).upper().split("/"))
+    # 5. RACI strictly 1 Accountable (A) AND >=1 Responsible (R) on BOTH project and governance matrices
+    def count_role(row, keys, role):
+        return sum(1 for k in keys if role in str(row.get(k, "")).upper().split("/"))
 
-    raci_proj_bad = [r["activity"] for r in D["raci_project"] if count_a(r, ["sponsor", "copil", "equipe_urba", "it", "metier"]) != 1]
-    raci_gov_bad = [r["decision"] for r in D["raci"] if count_a(r, ["sponsor", "archi", "it", "rssi", "metier"]) != 1]
+    raci_proj_bad = [
+        r["activity"] for r in D["raci_project"]
+        if count_role(r, ["sponsor", "copil", "equipe_urba", "it", "metier"], "A") != 1
+        or count_role(r, ["sponsor", "copil", "equipe_urba", "it", "metier"], "R") < 1
+    ]
+    raci_gov_bad = [
+        r["decision"] for r in D["raci"]
+        if count_role(r, ["sponsor", "archi", "it", "rssi", "metier"], "A") != 1
+        or count_role(r, ["sponsor", "archi", "it", "rssi", "metier"], "R") < 1
+    ]
     check(
         "QA-05",
-        "Matrices RACI Projet & Gouvernance : strictement 1 seul A par ligne",
+        "Matrices RACI Projet & Gouvernance : strictement 1 A et >= 1 R par ligne",
         not raci_proj_bad and not raci_gov_bad and len(D["raci"]) >= 5,
         f"proj_bad={raci_proj_bad}, gov_bad={raci_gov_bad}",
     )
@@ -375,6 +385,28 @@ def main():
             if not os.path.exists(target):
                 broken_links.append((os.path.relpath(mf, ROOT), m))
     check("QA-16", "Intégrité des liens internes Markdown (README, docs/, livrables/)", not broken_links, f"cassés={broken_links}")
+
+    # 17. Audit regression checks (no conflated 45% (8/11), no conventional rounding of 2.49% to 3%, no ROKHAS deletion claim, 0-rev sensitivity present)
+    reg_errs = []
+    obj3 = next((o for o in D["objectives"] if o["code"] == "OBJ-3"), {})
+    if "45 %" in obj3.get("baseline", "") or "72,7 %" not in obj3.get("baseline", ""):
+        reg_errs.append("OBJ-3 baseline must separate 72,7 % (8/11) from 45 %")
+    for k_req in ("no_defavorables_economic", "no_defavorables_cash"):
+        if k_req not in fm["cases"]:
+            reg_errs.append(f"Missing financial sensitivity case: {k_req}")
+    for rel_f in ("rapport/chap01_cadrage.tex", "rapport/chap02_existant.tex", "rapport/chap03_diagnostic.tex", "rapport/chap05_sdsi.tex", "rapport/soutenance_L6.tex", "docs/GUIDE_SOUTENANCE_20MIN.md"):
+        fp = os.path.join(ROOT, rel_f)
+        if os.path.exists(fp):
+            txt = open(fp, "r", encoding="utf-8").read()
+            if re.search(r"45\s*\\?%\s*\(8/11\)", txt):
+                reg_errs.append(f"{rel_f}: conflated 45% (8/11)")
+            if re.search(r"arrondi\s+à\s+3\s*\\?%", txt, re.I):
+                reg_errs.append(f"{rel_f}: claims 3% is rounded from 2.49%")
+            if re.search(r"expire(?:nt)?\s+(?:après|au bout de)\s+6\s+mois", txt, re.I):
+                reg_errs.append(f"{rel_f}: claims ROKHAS archives expire/delete after 6 months")
+            if re.search(r"83\s*\\?%\s*(?:de\s+)?flux\s+non\s+automatisés", txt, re.I):
+                reg_errs.append(f"{rel_f}: conflated 83% manual/file with non-automated (91.7%)")
+    check("QA-17", "Tests de non-régression audit (72,7 % e-services, 2,49 % vs 3 %, ROKHAS, scénario 0 rev.)", not reg_errs, f"erreurs={reg_errs}")
 
     # Write automated QA report Markdown
     passed_cnt = sum(1 for r in results if r[2])

@@ -35,7 +35,7 @@
       <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 5/5 | Maturité: 3/5 | Écart: +2 | Owner: DET / Div. Études</documentation>
     </element>
     <element identifier="id-CAP-04" xsi:type="Capability">
-      <name xml:lang="fr">CAP-04 - Délivrance des Notes de Renseignements (&lt; 24h cible / 48h légal)</name>
+      <name xml:lang="fr">CAP-04 - Délivrance des Notes de Renseignements (&lt; 24h cible / 2 j. ouvrables RGC)</name>
       <documentation xml:lang="fr">Domaine: Cœur métier | Importance: 5/5 | Maturité: 3/5 | Écart: +2 | Owner: DET / Topographie</documentation>
     </element>
     <element identifier="id-CAP-05" xsi:type="Capability">
@@ -54,7 +54,7 @@
       <name xml:lang="fr">P01 - Instruction des autorisations d'urbanisme</name>
     </element>
     <element identifier="id-PROC-02" xsi:type="BusinessProcess">
-      <name xml:lang="fr">P02 - Délivrance Note de Renseignements (&lt; 24h cible / 48h légal)</name>
+      <name xml:lang="fr">P02 - Délivrance Note de Renseignements (&lt; 24h cible / 2 j. ouvrables RGC)</name>
     </element>
     <element identifier="id-PROC-03" xsi:type="BusinessProcess">
       <name xml:lang="fr">P03 - Planification urbaine (PA, SDAU, PDAR, PZ, CAUA)</name>

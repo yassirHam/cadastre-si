@@ -5,7 +5,7 @@ Réconciliation factuelle entre :
 2. `Organigramme de l'Agence Urbaine d'Al Hoceima.pdf` (Décret n° 2-03-221 du 04/05/2004, effectif 25/04/2005)
 3. `Rapport Cartographie de SI AUAH.pdf` (projet étudiant ENSAH année précédente — **à croiser avec vigilance**)
 
-> **Règle critique de fiabilité** : le rapport étudiant de l'an dernier (`Rapport Cartographie de SI AUAH.pdf`) mélange dans ses sections VI, VIII et IX l'existant réel de l'AUAH et une architecture cible idéalisée (ESB, WSO2, Keycloak, Zabbix, Veeam, Pentaho, Odoo, Payfit/Agirh) sans preuve de déploiement en production. Toute reprise de ces briques dans l'état des lieux (Volet B) doit être classée comme **hypothèse à valider** ou requalifiée en **brique cible (Volet D)** lorsque le rapport BROME contredit son existence.
+> **Règle critique de fiabilité** : le rapport étudiant de l'an dernier (`Rapport Cartographie de SI AUAH.pdf`) mélange dans ses sections VI, VIII et IX l'existant réel de l'AUAH et des briques d'architecture avancées (ESB, WSO2, Keycloak, Zabbix, Veeam, Pentaho, Odoo, Payfit/Agirh) sans preuve indépendante de déploiement en production. L'absence de confirmation dans BROME ne prouvant pas leur absence effective, ces briques doivent être classées en Volet B comme **« présence et niveau de déploiement en production non confirmés — à vérifier par audit technique (`H-02`) »** et positionnées proprement en **briques cibles (Volet D)**.
 
 ---
 
@@ -56,7 +56,7 @@ Réconciliation factuelle entre :
 | Budget total moyen (2019–2021) | **40 435 kMAD** (40,44 MDH) | Investissement : 19 770 kMAD ; Fonctionnement : 20 665 kMAD (413 kMAD/pers.) |
 | Chiffre d'affaires moyen (2019–2021) | **1 008,05 kMAD** (1,35M en 2019 ; 0,82M en 2020 ; 0,86M en 2021) | 3ème plus faible hors AU sans revenus |
 | CA / ressource | **20,16 kMAD/an** | Plus faible hors Laâyoune/Dakhla |
-| Taux de couverture CA / Budget | **3%** (reste 3% même avec +203 kMAD de dossiers défavorables) | **Dernier rang national** (dépendance quasi totale aux subventions) |
+| Taux de couverture CA / Budget | **2,49 % calculé** (`1 008,05 / 40 435`) ; **3 % publié BROME p. 25** (écart non expliqué) | **Dernier rang national** (financement majoritaire par dotations publiques) |
 | Couverture SI métier (déclaratif) | **90%** (9/10 modules ; manque **E-Instruction**) | Au-dessus de la moyenne (65%) |
 | Services portail `auah.ma` | **8/11** (manque : Géoportail investissement, Prise de RDV, Suivi commissions) | Bon niveau déclaratif mais parcours non bout-en-bout |
 | Parc matériel 2022 | **46 PC fixes, 7 PC portables (14%), 21 imprimantes, 6 scanners, 2 traceurs** | Très faible mobilité terrain |
@@ -77,5 +77,5 @@ Réconciliation factuelle entre :
   - Outils SIG/DAO métier réels : **ArcGIS**, **AutoCAD**, **PostgreSQL/PostGIS** (BDU), portail **`auah.ma`**, **E-Note / Géoportail**, intégration avec **ROKHAS** et **Chikaya.ma**, **Bureau d'ordre électronique (GEC)**.
   - Douleurs confirmées : double saisie ROKHAS ↔ SI interne, pertes de précision DWG ↔ SHP, absence d'historique parcellaire, échanges lourds non structurés avec BET, absence de tableau de bord consolidé, hébergement 100% On-Premise rigide sans PRA distant.
 - **Éléments du rapport de l'an dernier à traiter avec prudence (hypothèses / confusions As-Is vs To-Be)** :
-  - **ESB, WSO2 (API Management), Keycloak (SSO), Zabbix, Veeam/Bacula, Pentaho ETL, Odoo, Payfit/Agirh, DroneDeploy, ENVI, Application mobile tablettes** : présentés au présent dans les schémas ArchiMate du rapport étudiant, mais **contredits ou non confirmés** par le score Technologie BROME de **43/100**, l'absence de salle machine normée, le faible taux de mobilité (7 portables) et l'absence d'API ROKHAS.
+  - **ESB, WSO2 (API Management), Keycloak (SSO), Zabbix, Veeam/Bacula, Pentaho ETL, Odoo, Payfit/Agirh, DroneDeploy, ENVI, Application mobile tablettes** : présentés au présent dans les schémas ArchiMate du rapport étudiant, mais **présence et niveau de déploiement en production non confirmés — à vérifier par audit technique (`H-02`)** (un score Technologie BROME de 43/100 ou l'absence de salle normée ne suffisant pas à prouver leur absence).
   - **Décision méthodologique** : dans notre **Volet B (As-Is)**, nous distinguons clairement les applications **avérées** (confirmées par BROME / `auah.ma` / MCD officiels) et les briques **hypothétiques / partielles** (déclarées dans le tableau des hypothèses à valider), tandis que les briques d'intégration moderne (API Gateway/ESB, IAM/SSO, PRA Cloud souverain, Data Warehouse/BI, GED normée) sont positionnées proprement dans l'**Architecture cible (Volet D)**.

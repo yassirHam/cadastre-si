@@ -25,7 +25,7 @@ L'analyse croisée des entretiens, des flux et du diagnostic BROME montre que l'
 \end{table}
 
 \begin{methodbox}{Synthèse des vulnérabilités critiques}
-Trois défis présentent un risque immédiat de rupture d'activité : la \warnterm{cybersécurité et la résilience physique}, du fait des serveurs locaux non normés en zone sismique sans PRA ; la \warnterm{conformité réglementaire} aux lois 09-08 et 05-20 ; et la \warnterm{dette technique} marquée par 85\% de dépenses de fonctionnement et 83\% de flux non automatisés. Tout report de ces trois chantiers exposerait l'AUAH à un incident majeur.
+Trois défis présentent un risque immédiat de rupture d'activité : la \warnterm{cybersécurité et la résilience physique}, du fait des serveurs locaux non normés en zone sismique sans PRA ; la \warnterm{conformité réglementaire} aux lois 09-08 et 05-20 ; et la \warnterm{dette technique} marquée par 85 \% de dépenses de fonctionnement (estimation périmètre applicatif) et 83,3 \% (10/12) de flux manuels ou par fichiers (91,7 \%, soit 11/12, non entièrement automatisés). Tout report de ces trois chantiers exposerait l'AUAH à un incident majeur.
 \end{methodbox}
 
 \section{Symptômes d'un SI non urbanisé et complexité « spaghetti »}
@@ -41,11 +41,11 @@ L'AUAH cumule sept symptômes caractéristiques d'un système d'information qui 
   \item \textbf{Absence de cartographie vivante} : l'inventaire n'est pas relié à un processus de gestion des changements, entraînant son obsolescence rapide.
 \end{enumerate}
 
-\textbf{Démonstration mathématique de la complexité d'intégration} : dans une architecture point à point reliant $n = 14$ applications, le nombre maximal de liaisons à concevoir, sécuriser et maintenir croît de manière quadratique :
+\textbf{Comparaison topologique théorique de la complexité d'intégration} : pour $n = 14$ applications, le nombre maximal \emph{théorique} de liaisons point à point non orientées dans un maillage complet croît de manière quadratique :
 \[
-L_{\text{point-à-point}} = \frac{n(n-1)}{2} = \frac{14 \times 13}{2} = 91 \text{ liaisons potentielles}
+L_{\text{max, point-à-point}} = \frac{n(n-1)}{2} = \frac{14 \times 13}{2} = 91 \text{ liaisons théoriques maximales}
 \]
-L'introduction d'un \keyterm{gestionnaire de flux / plateforme API (Architecture cible)} ramène ce plafond à une croissance linéaire $L_{\text{bus}} = n = 14$ liaisons (une prise normalisée par application), soit une \keyterm{réduction de 84,6\% de la complexité d'intégration}, et jusqu'à 90\% si le portefeuille s'enrichit à 20 composants.
+Cette borne théorique ne signifie pas que l'AUAH exploite actuellement 91 interfaces — l'inventaire As-Is recense \textbf{12 flux effectifs} (\texttt{F01}--\texttt{F12}). À titre de comparaison topologique, une architecture en étoile via un \keyterm{gestionnaire de flux / passerelle API} ramène le plafond théorique à $L_{\text{bus}} = n = 14$ prises normalisées, soit une réduction théorique de \textbf{84,6 \%} du maillage maximal. Toutefois, un bus central n'élimine pas automatiquement toute complexité ni tout risque de sécurité : il requiert une gouvernance stricte des contrats d'API, de la haute disponibilité et des contrôles d'accès centralisés.
 
 \section{Alignement stratégique : modèle d'Henderson et Venkatraman}
 

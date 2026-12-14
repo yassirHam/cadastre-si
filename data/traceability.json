@@ -124,7 +124,7 @@
       "constat_asis": "Portail auah.ma limité à 8/11 e-services (APP-04) ; paiement CMI incomplet ; délai NR pouvant dépasser 48h (~72h est.) ; Expérience Client 44/100.",
       "diagnostic": "Défi Transformation digitale ; CAP-06 écart +3 (Critique), CAP-04 écart +2 ; APP-04/05 TIME Migrer (230 kMAD).",
       "objective_id": "OBJ-3",
-      "requirement": "EXG-08 : Refondre auah.ma (11/11 e-services + CMI) et automatiser la Note de Renseignement (< 24h cible / 48h légal, QR-Code).",
+      "requirement": "EXG-08 : Refondre auah.ma (11/11 e-services + CMI) et automatiser la Note de Renseignement (< 24h cible / 2 j. ouvrables RGC, QR-Code).",
       "principles": ["P3", "P7", "P8"],
       "tobe_components": ["EXG_Portail_AUAH (Refondu)", "URB_NoteRens_ENote (Automatisé)"],
       "lot_id": "L08",

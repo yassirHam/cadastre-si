@@ -5,7 +5,7 @@ CAP-03;Instruction des autorisations (construire, lotir, morceler);Cœur métier
 CAP-06;Relation usagers, e-services & réclamations;Cœur métier;Direction / DAAF;5;2;3;Critique
 CAP-08;Veille territoriale, BI & pilotage stratégique;Pilotage;Direction / Chargé de Mission;4;1;3;Critique
 CAP-01;Planification urbaine (SDAU, PA, PDAR, PZ, CAUA);Cœur métier;DET / Div. Études;5;3;2;Haute
-CAP-04;Délivrance des Notes de Renseignements (< 24h cible / 48h légal);Cœur métier;DET / Topographie;5;3;2;Haute
+CAP-04;Délivrance des Notes de Renseignements (< 24h cible / 2 j. ouvrables RGC);Cœur métier;DET / Topographie;5;3;2;Haute
 CAP-05;Suivi des grands projets & infractions (Loi 66-12);Cœur métier;DGUR / Contrôle;4;2;2;Haute
 CAP-07;Gestion juridique, réglementaire & contentieux;Cœur métier;DGUR / Juridique;4;2;2;Haute
 CAP-09;Fonctions support (RH, Budget, Marchés, GEC, Archives);Support;DAAF;3;2;1;Moderee

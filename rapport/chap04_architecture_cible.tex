@@ -20,7 +20,7 @@ Conformément au formalisme TOGAF, les \textbf{dix principes d'architecture} son
 \midrule
 \endhead
 \textbf{P1 : Donnée unique} & Chaque donnée métier dépend d'une seule application maître. & Supprimer les doublons et incohérences entre ROKHAS et le SI interne. & Désigner un propriétaire métier par donnée et interdire les bases parallèles. \\
-\textbf{P2 : Couplage faible} & Tout échange inter-applicatif transite par la passerelle API. & Ramener la complexité de 91 à 14 liaisons, soit une baisse de 84,6\%. & Interdire les accès directs en base de données et les exports manuels. \\
+\textbf{P2 : Couplage faible} & Tout échange inter-applicatif transite par la passerelle API. & Ramener la borne topologique théorique de 91 à 14 liaisons (-84,6 \%) et superviser les 12 flux inventoriés. & Interdire les accès directs en base de données et les exports manuels ; sécuriser et redonder le bus. \\
 \textbf{P3 : Mutualiser d'abord} & Réutiliser le socle réseau avant d'acheter ou de développer en local. & Éviter la duplication sur 29 agences et respecter la contrainte de 3\% de CA propre. & Consulter le catalogue MATNUHPV avant tout marché local. \\
 \textbf{P4 : Sécurité native} & La sécurité et la protection des données sont intégrées dès la conception. & Combler le déficit cyber et satisfaire les lois 05-20 et 09-08. & Imposer MFA, chiffrement, analyse d'impact et revue RSSI avant mise en production. \\
 \textbf{P5 : Identité unifiée} & Toute application s'authentifie sur l'annuaire SSO centralisé. & Supprimer les comptes locaux non maîtrisés et tracer les accès. & Exiger les protocoles OIDC ou SAML et bannir les comptes partagés. \\

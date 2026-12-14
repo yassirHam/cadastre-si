@@ -170,7 +170,7 @@ def generate_archimate_xml():
     # Business Processes (Business Layer)
     processes = [
         ("PROC-01", "P01 - Instruction des autorisations d'urbanisme"),
-        ("PROC-02", "P02 - Délivrance Note de Renseignements (< 24h cible / 48h légal)"),
+        ("PROC-02", "P02 - Délivrance Note de Renseignements (< 24h cible / 2 j. ouvrables RGC)"),
         ("PROC-03", "P03 - Planification urbaine (PA, SDAU, PDAR, PZ, CAUA)"),
         ("PROC-04", "P04 - Gestion foncière, cadastrale & topographique (BDU)"),
         ("PROC-05", "P05 - Suivi grands projets & infractions (Loi 66-12)"),
@@ -508,7 +508,7 @@ def generate_bpmn_files():
                   targetNamespace="http://auah.ma/gusi/bpmn">
   <bpmn:collaboration id="Collab_NR_ToBe">
     <bpmn:participant id="Part_Usager_NR" name="Usager / Architecte / Notaire (Portail E-Services auah.ma — Externe)"/>
-    <bpmn:participant id="Part_AUAH_NR" name="AUAH — Processus P02 Note de Renseignement Urbanistique (To-Be &lt; 24h cible / 48h légal)" processRef="Proc_NR_ToBe"/>
+    <bpmn:participant id="Part_AUAH_NR" name="AUAH — Processus P02 Note de Renseignement Urbanistique (To-Be &lt; 24h cible / 2 j. ouvrables RGC)" processRef="Proc_NR_ToBe"/>
     <bpmn:messageFlow id="MsgFlow_DemandeNR" name="Demande NR + localisation WebSIG" sourceRef="Part_Usager_NR" targetRef="Start_NR"/>
     <bpmn:messageFlow id="MsgFlow_LivraisonNR" name="PDF signé Loi 43-20 + QR-Code (&lt; 24h)" sourceRef="End_NR" targetRef="Part_Usager_NR"/>
   </bpmn:collaboration>

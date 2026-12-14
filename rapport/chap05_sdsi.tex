@@ -5,7 +5,7 @@ Ce chapitre correspond au volet E du livrable L4. Le Schéma Directeur du Systè
 \section{Synthèse exécutive et orientations stratégiques}
 
 \begin{execbox}{Synthèse : Vision et grands choix du SDSI 2027--2030}
-\textbf{Ambition} : Faire évoluer l'AUAH d'un SI local fragmenté, marqué par une maturité de 49/100, une culture digitale de 29/100, 83\% de flux non automatisés et l'absence de PRA, vers un SI \textbf{hybride mutualisé, souverain et piloté par la donnée}, sans interruption de service.\\[4pt]
+\textbf{Ambition} : Faire évoluer l'AUAH d'un SI local fragmenté, marqué par une maturité de 49/100, une culture digitale de 29/100, 83,3 \% (10/12) de flux manuels ou par fichiers (91,7 \% non entièrement automatisés) et l'absence de PRA, vers un SI \textbf{hybride mutualisé, souverain et piloté par la donnée}, sans interruption de service.\\[4pt]
 \textbf{Grands choix structurants} : adoption du \textbf{scénario S2 hybride} combinant socle mutualisé MATNUHPV et extensions locales pour la CAUA sismique ; bascule progressive en \textbf{quatre vagues de 2027 à 2030} selon le \textit{Strangler Pattern} ; enveloppe CAPEX de \textbf{3 790 kMAD}, portée à \textbf{4 169 kMAD} avec 10 \% de réserve, générant \textbf{2 127,4 kMAD d'économies OPEX cumulées} sur quatre ans face au coût de l'inaction, pour un retour sur investissement consolidé de \textbf{4,40 ans} (et \textbf{5,19 ans} en vue strictement budgétaire hors valorisation ETP).
 \end{execbox}
 
@@ -29,7 +29,7 @@ Cinq orientations stratégiques guident l'ensemble du portefeuille de projets :
 \thead{Couche} & \thead{Situation existante en 2026} & \thead{Cible en 2030} & \thead{Lots associés} \\
 \midrule
 \textbf{Métier} & Ressaisies manuelles ROKHAS, registres papier Chikaya, délai NR de 48 à 72h. & Parcours 100\% dématérialisés, signature loi 43-20, délai NR sous 24h. & L05, L07, L08, L09 \\
-\textbf{Applicative} & 14 applications en silos, 83\% de flux non automatisés, Shadow IT actif. & Socle mutualisé et passerelle API supervisant 100\% des flux, zéro Shadow IT. & L05, L08, L09, L10 \\
+\textbf{Applicative} & 14 applications en silos, 83,3 \% (10/12) de flux manuels/fichiers (91,7 \% non auto), Shadow IT actif. & Socle mutualisé et passerelle API supervisant 100 \% des flux critiques, zéro Shadow IT. & L05, L08, L09, L10 \\
 \textbf{Données} & Cinq MCD cloisonnés, Plans d'Aménagement en image sur TAAMIR, aucun historique parcellaire. & BDU vecteur unique en Lambert Maroc, flux ANCFCC et entrepôt veille urbaine. & L03, L06, L11, L12 \\
 \textbf{Technique} & Serveurs locaux non normés en zone sismique, 14\% de mobilité, aucun PRA. & Cloud souverain DGSSI haute disponibilité, IAM avec MFA et PRA distant sous 4h. & L01, L02, L03, L04 \\
 \bottomrule
@@ -82,7 +82,7 @@ Le programme est découpé en \textbf{12 lots cohérents} répartis en \textbf{4
 \textbf{L04} & Migration Cloud Souverain DGSSI \& PRA distant & V2 & 480 & 5 & 3 & L01, L02 \\
 \textbf{L05} & Socle d'intégration (API Gateway / ESB) \& Connecteur ROKHAS & V2 & 450 & 5 & 4 & L02, L04 \\
 \textbf{L06} & Référentiel Foncier \& Parcellaire Unique (BDU + ANCFCC) & V2 & 420 & 5 & 3 & L04, L05 \\
-\textbf{L07} & GED Normée, E-Parapheur (Loi 43-20) \& GEC / Archives 10 ans & V2 & 320 & 4 & 2 & L02, L04 \\
+\textbf{L07} & GED Normée, E-Parapheur (Loi 43-20) \& Archives probantes (10 ans, Loi 69-99) & V2 & 320 & 4 & 2 & L02, L04 \\
 \textbf{L08} & Refonte Portail \texttt{auah.ma} \& E-Note automatisée ($<$24h) & V3 & 340 & 5 & 2 & L05, L06, L07 \\
 \textbf{L09} & SI Métier Mutualisé (Instruction, CAUA, Factur.) \& Arrêt Shadow IT & V3 & 380 & 5 & 3 & L05, L06, L07 \\
 \textbf{L10} & Mutualisation ERP Support (Budget, Marchés, SIRH) & V3 & 260 & 4 & 2 & L02, L04 \\
@@ -126,7 +126,7 @@ Le programme est découpé en \textbf{12 lots cohérents} répartis en \textbf{4
 Chaque lot du Schéma Directeur est rattaché à ses objectifs SMART, ses indicateurs de performance et des critères d'acceptation vérifiables en recette avant clôture.
 
 {\scriptsize
-\begin{longtable}{l L{1.9cm} L{2.2cm} L{1.8cm} X}
+\begin{longtable}{l L{1.8cm} L{2.1cm} L{1.7cm} L{6.4cm}}
 \caption{Rattachement des 12 lots aux objectifs, KPIs et critères d'acceptation mesurables}\\
 \toprule
 \thead{Lot} & \thead{Objectifs} & \thead{Responsable} & \thead{KPIs} & \thead{Critères d'acceptation mesurables} \\
@@ -227,27 +227,29 @@ Coût Total S2 (CAPEX + OPEX) & 1 960,0 & 2 820,0 & 2 040,0 & 1 450,0 & 1 030,0 
 \caption{Trajectoire financière 2027--2030 : OPEX cible et coût total S2 vs dérive du coût de l'inaction}
 \end{figure}
 
-\begin{methodbox}{Rentabilité, séparation cash / productivité et sensibilité en 3 cas}
-\textbf{Alerte dette technique} : en 2026, le ratio \textbf{RUN / BUILD de 85 \% / 15 \%} dépasse le seuil critique du module fixé à 80 \%. Le SDSI ramène ce ratio à \textbf{65 \% / 35 \%} dès 2030, avec un OPEX réduit de \textbf{42,0 \%}, soit 1 030 contre 1 774,6 kMAD.\\[4pt]
-\textbf{Séparation anti-double comptage} : conformément aux bonnes pratiques financières publiques, le modèle distingue les \textbf{flux budgétaires directs}, constitués des économies OPEX et des recettes propres sur dossiers défavorables BROME de 203,12 kMAD par an dès 2029, de la \textbf{valorisation de productivité}, correspondant à 2,5 ETP libérés par la fin des ressaisies ROKHAS et évalués à 350 kMAD par an dès 2029 comme gain d'opportunité non encaissé. La valeur résiduelle est fixée prudemment à zéro et les bénéfices publics non financiers tels que l'évitement d'un sinistre sismique ou cyber, le délai NR inférieur à 24 heures et la conformité CNDP et DGSSI restent hors calcul monétaire.\\[4pt]
-En \textbf{cas central consolidé sur 5 ans de 2027 à 2031}, au taux d'actualisation public $r = 6\%$, les gains cumulés atteignent \textbf{4 620,2 kMAD} — soit 2 960,8 kMAD d'OPEX, 609,4 kMAD de recettes et 1 050,0 kMAD de productivité — pour un CAPEX de \textbf{3 790,0 kMAD} :
+\begin{methodbox}{Rentabilité, distinction RUN/BUILD vs CAPEX/OPEX, productivité et sensibilité}
+\textbf{Distinction conceptuelle et périmètre} : les notions de \textbf{RUN / BUILD} caractérisent la finalité de la dépense (maintien en condition opérationnelle vs évolution), tandis que \textbf{CAPEX / OPEX} relèvent de sa classification budgétaire et comptable (investissement vs fonctionnement). Les \textbf{1 460 kMAD/an} de baseline (\texttt{H-05}, dont 495 kMAD soit 33,9 \% pour les 5 applications support \texttt{APP-09}--\texttt{APP-13}) représentent le \emph{périmètre opérationnel applicatif estimé}, et non la totalité du budget IT de l'AUAH. Le ratio estimé \textbf{RUN / BUILD de 85 \% / 15 \%} dépasse le seuil d'alerte de 80 \% ; le SDSI vise un rééquilibrage à \textbf{65 \% / 35 \%} dès 2030, avec un OPEX réduit de \textbf{42,0 \%} (1 030 vs 1 774,6 kMAD en inaction).\\[4pt]
+\textbf{Séparation anti-double comptage (Économique vs Cash pur)} : le modèle sépare strictement (1) les \textbf{économies OPEX} directes, (2) les \textbf{recettes propres additionnelles potentielles} sur dossiers défavorables estimées par BROME à 203,12 kMAD/an (simulation 2021, p. 25, sous réserve de validation réglementaire, tarifaire et opérationnelle), et (3) la \textbf{valorisation de productivité} de \textbf{2,5 ETP} (350 kMAD/an dès 2029), qui représente une \emph{capacité de travail réallouée} — gain d'opportunité économique non encaissé en trésorerie et n'impliquant aucune suppression de postes. Le taux d'actualisation $r = 6\%$ constitue une \emph{hypothèse de modélisation} prudente ; la valeur résiduelle est fixée à zéro et les bénéfices publics non financiers (PRA sismique, délai NR $<$ 24 h, conformité CNDP/DGSSI) restent hors calcul monétaire.\\[4pt]
+En \textbf{cas central économique consolidé sur 5 ans (2027--2031)}, les gains cumulés atteignent \textbf{4 620,2 kMAD} (2 960,8 kMAD OPEX + 609,4 kMAD recettes potentielles + 1 050,0 kMAD productivité ETP) pour un CAPEX de \textbf{3 790,0 kMAD} :
 \[
 \text{ROI}_{5\text{ ans}} = \frac{4\,620,2 - 3\,790,0}{3\,790,0} = \mathbf{+21,9\%} \quad ; \quad \text{VAN}_{6\%} = \mathbf{+422,0\text{ kMAD}} \quad ; \quad \text{Payback} = \mathbf{4,40\text{ ans}}
 \]
-En \textbf{vue budgétaire stricte hors ETP}, l'équilibre est atteint au début de la sixième année avec un \textbf{Payback de 5,19 ans}, un $\text{ROI}_{6\text{ ans}}$ de \textbf{+24,0 \%} et une $\text{VAN}_{6\%,6\text{ ans}}$ de \textbf{+385,7 kMAD}.
+En \textbf{vue budgétaire stricte (cash uniquement, hors ETP)}, le ROI à 5 ans est négatif (\textbf{-5,8 \%}, VAN \textbf{-410,7 kMAD}) et l'équilibre est atteint en sixième année (\textbf{Payback 5,19 ans}, $\text{ROI}_{6\text{ ans}} = \mathbf{+24,0\%}$, $\text{VAN}_{6\%,6\text{ ans}} = \mathbf{+385,7\text{ kMAD}}$). Si les recettes potentielles BROME (203,12 kMAD/an) ne sont \textbf{pas réalisées (0 kMAD)}, le Payback passe à \textbf{4,81 ans} en vue économique ($\text{ROI}_{5\text{ ans}} = +5,8\%$, VAN $-61,3$ kMAD) et à \textbf{5,89 ans} en cash pur ($\text{ROI}_{5\text{ ans}} = -21,9\%$).
 \end{methodbox}
 
 \begin{table}[H]
 \centering
-\caption{Analyse de sensibilité financière en 3 cas et vue budgétaire stricte (2027--2032, $r = 6\%$)}
+\caption{Analyse de sensibilité financière complète incluant le scénario sans recettes défavorables (2027--2032, $r = 6\%$ hypothèse)}
 \scriptsize
 \begin{tabularx}{\textwidth}{X c c c c c c}
 \toprule
 \thead{Cas financier (source : \texttt{Modele\_Financier\_SDSI\_AUAH.xlsx})} & \thead{CAPEX} & \thead{ROI 5a} & \thead{VAN 5a} & \thead{ROI 6a} & \thead{VAN 6a} & \thead{Payback} \\
 \midrule
 \textbf{Cas Prudent} (+10 \% réserve CAPEX, +3 \% inact., 50 \% gains) & 4 169,0 & -20,8 \% & -961,0 & +3,0 \% & -263,2 & 5,87 ans \\
-\textbf{Cas Central consolidé} (Référence : OPEX + Recettes + ETP) & \textbf{3 790,0} & \textbf{+21,9 \%} & \textbf{+422,0} & \textbf{+60,9 \%} & \textbf{+1 465,1} & \textbf{4,40 ans} \\
+\textbf{Sans recettes défavorables — Cash pur} (0 rev., 0 ETP) & 3 790,0 & -21,9 \% & -893,9 & +2,6 \% & -240,7 & 5,89 ans \\
 \textbf{Vue Budgétaire Stricte} (Cash uniquement, hors ETP) & 3 790,0 & -5,8 \% & -410,7 & +24,0 \% & +385,7 & 5,19 ans \\
+\textbf{Sans recettes défavorables — Économique} (0 rev., +2,5 ETP) & 3 790,0 & +5,8 \% & -61,3 & +39,5 \% & +838,6 & 4,81 ans \\
+\textbf{Cas Central consolidé} (Référence : OPEX + Recettes + ETP) & \textbf{3 790,0} & \textbf{+21,9 \%} & \textbf{+422,0} & \textbf{+60,9 \%} & \textbf{+1 465,1} & \textbf{4,40 ans} \\
 \textbf{Cas Optimiste} (-5 \% CAPEX mutualisé, +6 \% inact., +50 sinistres) & 3 600,5 & +39,5 \% & +911,0 & +85,2 \% & +2 070,0 & 4,07 ans \\
 \bottomrule
 \end{tabularx}
@@ -265,7 +267,7 @@ L'une des questions centrales posées par le cahier des charges concerne l'organ
 \toprule
 \thead{Critère} & \thead{100\% Local, statu quo} & \thead{100\% Mutualisé central} & \thead{Hybride recommandé} \\
 \midrule
-\textbf{Coûts et TMA} & Duplication sur 29 agences, insoutenable pour une AUAH à 3\% de CA propre. & Économies d'échelle maximales selon le modèle ROKHAS. & Socle mutualisé sur 75 à 80\% du SI et partage des coûts Cloud et TMA. \\
+\textbf{Coûts et TMA} & Duplication sur 29 agences, insoutenable pour une AUAH à 2,49 \% de couverture propre calculée (3 \% publié BROME). & Économies d'échelle maximales selon le modèle ROKHAS. & Socle mutualisé sur 75 à 80\% du SI et partage des coûts Cloud et TMA. \\
 \textbf{Spécificités locales} & Forte liberté locale mais chaos applicatif et silos. & Rigidité face aux spécificités telles que la CAUA sismique ou le littoral. & Extensions locales paramétrables encadrées par les règles API. \\
 \textbf{Gouvernance} & Fonctionnement cloisonné sans standard commun. & Centralisme strict exposant au rejet par les agences. & \textbf{Gouvernance fédérale} associant le MATNUHPV et le comité des 29 agences. \\
 \textbf{Sécurité et PRA} & Salles locales non normées sur 100\% du réseau et exposition critique. & Sécurité homogène DGSSI et PRA centralisé. & Sécurité homogène DGSSI et PRA mutualisé pour toutes les agences. \\

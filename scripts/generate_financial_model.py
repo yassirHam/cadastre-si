@@ -101,15 +101,15 @@ def build_workbook():
     style_header(ws_h, 4, 6)
 
     params = [
-        ("P-01", "Taux d'actualisation secteur public (r)", 0.06, "%", "Estimation financière", "Taux prudent secteur public marocain (projets d'infrastructure / SI public)."),
+        ("P-01", "Taux d'actualisation (hypothèse de modélisation r)", 0.06, "%", "Hypothèse de modélisation", "Hypothèse prudente de modélisation financière (6 %) ; aucun taux réglementaire unique n'est imposé."),
         ("P-02", "Taux de dérive annuel en inaction (Central)", 0.05, "%", "Estimation financière (H-05)", "Obsolescence matérielle, pannes hors TMA (69 % AU sans contrat, BROME p. 30) et ressaisies."),
         ("P-03", "Réserve pour aléas CAPEX", 0.10, "%", "Estimation financière", "Standard de gestion de programme public (379 kMAD sur base 3 790 kMAD)."),
-        ("P-04", "Recettes propres défavorables (BROME p. 25)", 203.12, "kMAD/an", "Donnée déclarative", "BROME v6.1 p. 25 : 203 121,19 DH/an de manque à gagner dossiers défavorables AUAH."),
-        ("P-05", "Valorisation productivité fin ressaisies ROKHAS", 350.0, "kMAD/an", "Estimation financière", "2,5 ETP réalloués x 140 kMAD coût chargé moyen (gain d'opportunité, séparé du cash budgétaire)."),
+        ("P-04", "Recettes additionnelles potentielles défavorables (BROME p. 25)", 203.12, "kMAD/an", "Simulation BROME 2021 (à valider)", "Recettes propres additionnelles potentielles estimées par BROME (203 121,19 DH/an), sous réserve de validation réglementaire, tarifaire et opérationnelle."),
+        ("P-05", "Valorisation productivité fin ressaisies ROKHAS (non cash)", 350.0, "kMAD/an", "Estimation financière", "2,5 ETP de capacité libérée x 140 kMAD coût chargé moyen (gain d'opportunité économique, sans suppression de postes ni encaissement cash)."),
         ("P-06", "Année de démarrage des bénéfices (Recettes & ETP)", 2029, "Année", "Hypothèse à valider", "Effet plein après mise en production de L05 (API ROKHAS) et L09 (SI Métier/Facturation)."),
         ("P-07", "Budget fonctionnement annuel AUAH (2019–2021)", 20664.73, "kDH/an", "Donnée déclarative", "BROME v6.1 p. 22 (Tableau 4) : moyenne 2019–2021."),
         ("P-08", "Budget total annuel moyen AUAH (2019–2021)", 40435.0, "kDH/an", "Donnée déclarative", "BROME v6.1 p. 22 (Tableau 4) : fonctionnement + investissement."),
-        ("P-09", "Chiffre d'affaires propre moyen AUAH (2019–2021)", 1008.05, "kDH/an", "Donnée déclarative", "BROME v6.1 p. 18 : moyenne 2019–2021 (taux exact 2,49 %, arrondi 3 % par BROME)."),
+        ("P-09", "Chiffre d'affaires propre moyen AUAH (2019–2021)", 1008.05, "kDH/an", "Donnée déclarative", "BROME v6.1 p. 18 : moyenne 2019–2021 (taux calculé 2,493 % vs 3 % publié par BROME p. 25, écart non expliqué)."),
         ("P-10", "Valeur résiduelle des actifs en fin d'horizon", 0.0, "kMAD", "Estimation financière", "Convention prudente : valeur résiduelle fixée à zéro."),
         ("P-11", "Inflation générale implicite", 0.02, "%", "Estimation financière", "Déjà intégrée dans le taux d'actualisation nominal (6 %) et la dérive d'inaction (+5 %)."),
         ("P-12", "Cas Prudent : multiplicateur CAPEX (+10 % réserve)", 1.10, "ratio", "Sensibilité", "Intégration complète de la réserve pour aléas de 10 %."),
@@ -144,7 +144,7 @@ def build_workbook():
     ws_h["C24"] = "=C13/C12"
     ws_h["C24"].number_format = FMT_PCT
     ws_h["C24"].font = font_bold
-    ws_h["D24"] = "vs 3 % arrondi BROME"
+    ws_h["D24"] = "vs 3 % publié BROME p. 25 (non arrondi conv.)"
     ws_h["A25"] = "Poids du Run IT estimé (2026) dans le budget de fonctionnement"
     ws_h["C25"] = "=Baseline_AsIs!G19/C11"
     ws_h["C25"].number_format = FMT_PCT
@@ -544,8 +544,24 @@ def build_workbook():
         extra = "(Hypotheses!$C$8+Hypotheses!$C$9+Hypotheses!$C$21)" if y_idx >= 2 else "0"
         ws_sen.cell(row=8, column=c, value=f"=(Cout_Inaction!{inact_col}7-OPEX_Annuel!{opex_col}10)+{extra}-{cap_ref}")
 
-    # Fill ROI5, NPV5, ROI6, NPV6, Payback for rows 5..8 using pure live formulas
-    for r in range(5, 9):
+    # Row 9: Sans recettes défavorables (Économique: OPEX + ETP, 0 rev)
+    ws_sen.cell(row=9, column=1, value="Sans recettes défavorables — Vue économique (0 rev., +2,5 ETP)")
+    ws_sen.cell(row=9, column=2, value="=CAPEX_Lots!F17")
+    for y_idx in range(6):
+        c = 3 + y_idx
+        cf_col = get_column_letter(2 + y_idx)
+        ws_sen.cell(row=9, column=c, value=f"=CashFlows_TCO!{cf_col}7+CashFlows_TCO!{cf_col}14-CashFlows_TCO!{cf_col}6")
+
+    # Row 10: Sans recettes défavorables (Cash pur: OPEX seul, 0 rev, 0 ETP)
+    ws_sen.cell(row=10, column=1, value="Sans recettes défavorables — Cash pur (0 rev., 0 ETP)")
+    ws_sen.cell(row=10, column=2, value="=CAPEX_Lots!F17")
+    for y_idx in range(6):
+        c = 3 + y_idx
+        cf_col = get_column_letter(2 + y_idx)
+        ws_sen.cell(row=10, column=c, value=f"=CashFlows_TCO!{cf_col}7-CashFlows_TCO!{cf_col}6")
+
+    # Fill ROI5, NPV5, ROI6, NPV6, Payback for rows 5..10 using pure live formulas
+    for r in range(5, 11):
         ws_sen.cell(row=r, column=9, value=f"=SUM(C{r}:G{r})/B{r}").number_format = FMT_PCT
         ws_sen.cell(row=r, column=10, value=f"=NPV(Hypotheses!$C$5,C{r}:G{r})").number_format = FMT_KMAD
         ws_sen.cell(row=r, column=11, value=f"=SUM(C{r}:H{r})/B{r}").number_format = FMT_PCT
@@ -560,7 +576,7 @@ def build_workbook():
         for c in range(2, 9):
             ws_sen.cell(row=r, column=c).number_format = FMT_KMAD
 
-    style_table_rows(ws_sen, 5, 8, 13, total_row=6)
+    style_table_rows(ws_sen, 5, 10, 13, total_row=6)
     auto_width(ws_sen, {1: 48, 2: 14, 3: 12, 4: 12, 5: 12, 6: 12, 7: 12, 8: 12, 9: 12, 10: 15, 11: 12, 12: 15, 13: 14})
 
     # =========================================================================

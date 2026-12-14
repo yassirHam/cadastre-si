@@ -13,7 +13,7 @@ Ce référentiel constitue le livrable L5. L'ensemble des modèles standardisés
 \thead{Fichier livré} & \thead{Import MEGA HOPEX} & \thead{Contenu vérifié et visualisation ouverte} \\
 \midrule
 {\tiny\texttt{bpmn/P01\_Instruction\_}}\\ {\tiny\texttt{Autorisations\_AsIs.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML + DI & Collaboration bi-pools (Pool externe ROKHAS $\leftrightarrow$ 2 MessageFlows $\leftrightarrow$ Pool AUAH). Visualisable via \texttt{web/index.html}, Camunda ou \texttt{demo.bpmn.io}. \\
-{\tiny\texttt{bpmn/P02\_Note\_}}\\ {\tiny\texttt{Renseignement\_ToBe.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML + DI & Collaboration bi-pools Note de Renseignement ($<$ 24h cible / 48h légal, Loi 43-20). Visualisable via \texttt{web/index.html}, Bizagi ou Camunda. \\
+{\tiny\texttt{bpmn/P02\_Note\_}}\\ {\tiny\texttt{Renseignement\_ToBe.bpmn}} & \textit{HOPEX BPA}, import BPMN 2.0 XML + DI & Collaboration bi-pools Note de Renseignement ($<$ 24h cible / 2 j. ouvrables RGC, Loi 43-20). Visualisable via \texttt{web/index.html}, Bizagi ou Camunda. \\
 \texttt{archimate/}\\ \texttt{AUAH\_Urbanisation\_}\\ \texttt{SI\_ArchiMate31.xml} & \textit{HOPEX EA / ITA}, ArchiMate 3.1 Open Exchange & \textbf{47 éléments}, \textbf{44 relations} et \textbf{2 vues graphiques} (As-Is et To-Be 4 couches). Ouvrable dans \textbf{Archi} ou l'onglet Modèles du portail web. \\
 \texttt{csv/01\_applications\_...}\\ \texttt{à 06\_matrice\_...csv} & \textit{HOPEX Import Wizard}, UTF-8 BOM, séparateur \texttt{;} & 6 tables : Applications TIME/6R, Flux (\texttt{F04}/\texttt{F06} alignés), Capacités, Lots complets, KPIs et Traçabilité bout-en-bout. \\
 \bottomrule
@@ -41,11 +41,11 @@ Ce référentiel constitue le livrable L5. L'ensemble des modèles standardisés
 \toprule
 \thead{ID} & \thead{Hypothèse} & \thead{Justification} & \thead{Validation} \\
 \midrule
-\textbf{H-01} & Les indicateurs BROME 2024 de 50 agents, 40,44 MDH et maturité 49/100 servent de base 2026. & Source officielle MATNUHPV la plus récente, fondée sur des données déclaratives. & Direction AUAH \\
-\textbf{H-02} & Les briques ESB, WSO2, Keycloak, Zabbix, Pentaho et Odoo du rapport étudiant 2025 ne sont pas en production complète. & Incompatibilité avec le score Technologie de 43/100 et l'absence de salle normée. & Audit IT sur site \\
-\textbf{H-03} & Cofinancement MATNUHPV et mutualisation pour l'enveloppe CAPEX de 3 790 kMAD. & Autonomie financière de l'AUAH limitée à 3\%. & MATNUHPV et DAAF \\
-\textbf{H-04} & Conventions API interministérielles obtenues avec la DGCT et l'ANCFCC. & Prérequis à la fin des ressaisies ROKHAS et au référentiel parcellaire. & MATNUHPV et DGCT \\
-\textbf{H-05} & Coût annuel estimé des 14 applications locales à 1 460 kMAD, avec dérive de 5\% par an en inaction. & Ventilation réaliste basée sur le budget de fonctionnement de 20,66 MDH. & Contrôle de gestion \\
+\textbf{H-01} & Baseline de travail 2026 construite à partir des données historiques BROME (2019--2022, publiées avril 2024 : 50 agents, 40,44 MDH, 2,49 \% couv. calculée, maturité 49/100), sous réserve d'actualisation. & Source officielle MATNUHPV la plus récente, fondée sur des données déclaratives. & Direction AUAH \\
+\textbf{H-02} & Présence et niveau de déploiement en production non confirmés pour ESB, WSO2, Keycloak, Zabbix, Pentaho et Odoo (rapport étudiant 2025). & L'absence de preuve dans BROME (Tech 43/100, salle non normée, absence d'API ROKHAS) ne prouve pas leur absence ; vérification requise par audit technique. & Audit IT sur site \\
+\textbf{H-03} & Cofinancement MATNUHPV et mutualisation pour l'enveloppe CAPEX de 3 790 kMAD. & Taux de couverture propre calculé à 2,49 \% (3 \% publié par BROME p. 25, écart non expliqué). & MATNUHPV et DAAF \\
+\textbf{H-04} & Conventions API interministérielles obtenues avec la DGCT et l'ANCFCC. & Prérequis institutionnel à la fin des ressaisies ROKHAS et au référentiel parcellaire. & MATNUHPV et DGCT \\
+\textbf{H-05} & Périmètre opérationnel applicatif estimé à 1 460 kMAD/an (14 applications, dont 495 kMAD soit 33,9 \% support), dérivant de +5 \%/an (distinct du budget IT global). & Ventilation analytique basée sur le budget de fonctionnement de 20,66 MDH (\texttt{SM-01}). & Contrôle de gestion \\
 \textbf{H-06--08} & Détail des progiciels locaux Archives, Comptabilité et Paie à confirmer par inventaire des licences. & Informations absentes des documents sources publics (\texttt{SM-01}). & DAAF et Service IT \\
 \textbf{H-09} & Qualification de travail des flux \texttt{F04} (\texttt{FICHIER}) et \texttt{F06} (\texttt{SEMI-AUTO}). & Non précisé littéralement dans les PDF primaires ; aligné sur tous les livrables. & Audit flux IT \\
 \bottomrule
@@ -64,7 +64,7 @@ La matrice complète est maintenue dans \texttt{data/traceability.json} et dans 
 \thead{ID} & \thead{Source (Preuve)} & \thead{Problème As-Is et réponse cible} & \thead{Obj.} & \thead{Lot (kMAD)} & \thead{KPIs} \\
 \midrule
 \textbf{TRC-01} & BROME p. 29--30 & Double saisie ROKHAS (F01/F02) $\to$ API Gateway + Connecteur & OBJ-1 & L05 (450) & KPI-01 \\
-\textbf{TRC-02} & BROME p. 25 & APP-06 fragmenté, -203 kMAD, Shadow IT $\to$ SI Métier mutualisé & OBJ-1 & L09 (380) & KPI-01, 09, 10 \\
+\textbf{TRC-02} & BROME p. 25 & APP-06 fragmenté, pot. +203 kMAD à valider, Shadow IT $\to$ SI Métier mutualisé & OBJ-1 & L09 (380) & KPI-01, 09, 10 \\
 \textbf{TRC-03} & BROME p. 34, 45 & Absence registre CNDP / PSSI $\to$ Conformité 09-08 et 05-20 & OBJ-4 & L01 (220) & KPI-04 \\
 \textbf{TRC-04} & BROME p. 34 & Messagerie sans MFA / WhatsApp $\to$ Mail souverain + IAM/SSO & OBJ-4 & L02 (260) & KPI-04, 05 \\
 \textbf{TRC-05} & BROME p. 34 & Serveurs locaux zone sismique, 0 PRA $\to$ Cloud DGSSI + PRA & OBJ-4 & L04 (480) & KPI-05 \\
